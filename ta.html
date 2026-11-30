@@ -688,7 +688,6 @@ function mvShow(){const P=SHOP.menuPdf,box=$("mvBody");
   $("form").hidden=true;$("cxBar").hidden=true;$("mvBox").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
 $("mvOpen").onclick=mvShow;
 $("mvBack").onclick=$("mvBook").onclick=()=>{$("mvBox").hidden=true;$("mvBody").innerHTML="";$("mvCats").innerHTML="";$("form").hidden=false;$("cxBar").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
-}
 
 /* ---------- 👀 who came in (anonymous): visit → started → left a number → finished ----------
  * A random id kept on this phone (no name, no IP). The phone number is only sent after the customer
@@ -709,5 +708,27 @@ function leadNow(){const res=mode!=="del",ph=($(res?"rPhone":"dPhone").value||""
   const k=JSON.stringify(o);if(k===lastLead)return;lastLead=k;track("lead",{lead:o})}
 document.addEventListener("change",e=>{if(e.target.closest("#rPhone,#dPhone,#rName,#dName"))leadNow()});
 document.addEventListener("focusout",e=>{if(e.target.closest("#rPhone,#dPhone"))leadNow()});
+}
 
+// every date shows as day/month/year (01/12/2026), whatever language the phone is in.
+// The real <input type=date> stays (it opens the phone's calendar) but is invisible on top of our text.
+(function(){
+  const fmt=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?`${m[3]}/${m[2]}/${m[1]}`:""};
+  function wrap(inp){if(inp.dataset.dmy)return;inp.dataset.dmy="1";
+    const w=document.createElement("span");w.className="dmyw";
+    const t=document.createElement("span");t.className="dmyt";t.setAttribute("aria-hidden","true");
+    inp.parentNode.insertBefore(w,inp);w.appendChild(t);w.appendChild(inp);
+    const cs=inp.getAttribute("style");if(cs)w.setAttribute("style",cs);inp.removeAttribute("style");
+    inp.classList.add("dmyi");sync(inp)}
+  function sync(inp){const t=inp.previousSibling;if(!t)return;const v=fmt(inp.value);const s=v||"يوم / شهر / سنة";if(t.textContent!==s)t.textContent=s;t.classList.toggle("ph",!v)}
+  function all(){document.querySelectorAll('input[type="date"]').forEach(i=>{wrap(i);sync(i)})}
+  const st=document.createElement("style");
+  st.textContent='.dmyw{position:relative;display:inline-block;width:100%;vertical-align:middle}.dmyt{display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:inherit;font:inherit;direction:ltr;font-variant-numeric:tabular-nums}.dmyt::after{content:"📅";font-size:15px}.dmyt.ph{color:#9a8a7a}.dmyi{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;margin:0!important;padding:0!important}';
+  document.head.appendChild(st);
+  document.addEventListener("input",e=>{if(e.target.type==="date")sync(e.target)},true);
+  document.addEventListener("change",e=>{if(e.target.type==="date")sync(e.target)},true);
+  all();setInterval(all,400);   // also catches dates the page sets by itself
+  // tapping the box opens the calendar on browsers that need it
+  document.addEventListener("click",e=>{const i=e.target.closest&&e.target.closest(".dmyi");if(i&&i.showPicker){try{i.showPicker()}catch(_){}}});
+})();
 </script></body></html>
