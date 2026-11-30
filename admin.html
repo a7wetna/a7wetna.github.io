@@ -603,7 +603,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-op]");if(!
 document.querySelectorAll("nav [role=tab]").forEach(b=>b.onclick=()=>{if(ROLE==="staff"&&!(b.dataset.v==="res"||b.dataset.v==="sset"||(b.dataset.v==="ta"&&perm("ta"))||(b.dataset.v==="menu"&&perm("menu"))))return;if(ROLE!=="staff"&&b.dataset.v==="sset")return;view=b.dataset.v;
   if(view==="set"&&b.dataset.v!=="set"&&setDirty)toast("⚠ في تغييرات بالإعدادات ما انحفظت — ارجع واكبس 💾 حفظ");
   document.querySelectorAll("nav [role=tab]").forEach(x=>x.setAttribute("aria-selected",x===b));
-  ["res","ta","menu","set","sset"].forEach(v=>$("v-"+v).hidden=v!==view);topSaveBtn();render()});
+  ["res","ta","menu","set","sset"].forEach(v=>$("v-"+v).hidden=v!==view);if(view==="set")setTimeout(foldAllSet,0);topSaveBtn();render()});
 // 💾 one save button always at the top (left, under «خروج»): saves the page you are on
 function topSaveBtn(){$("topSave").hidden=!(view==="set"||view==="menu")}
 // settings: remember there are unsaved changes, light the save button
@@ -1312,8 +1312,9 @@ $("reset").onclick=e=>{if(!confirmInline(e.target))return;DB=seed();draft=null;p
 const FBOX=".lnkbox,.spbox,.pdfbox,.topbox,.discbox,.tgbox,.dayspane,.listpane,.statbox";
 const foldKey=h=>"a7w-fold:"+h.textContent.replace(/\s+/g," ").trim().slice(0,40);
 const inSet=h=>!!h.closest("#v-set");
-function foldGet(h){let v=null;try{v=localStorage.getItem(foldKey(h))}catch(e){}return v===null?inSet(h):v==="1"}
-function foldSet(h,v){try{localStorage.setItem(foldKey(h),v?"1":"0")}catch(e){}}
+function foldGet(h){if(inSet(h))return true;let v=null;try{v=localStorage.getItem(foldKey(h))}catch(e){}return v==="1"}   // settings: always start closed
+function foldSet(h,v){if(inSet(h))return;try{localStorage.setItem(foldKey(h),v?"1":"0")}catch(e){}}
+function foldAllSet(){document.querySelectorAll("#v-set [data-fold]").forEach(h=>foldApply(h,true));const sb=$("statBox");if(sb)sb.open=false}
 function foldApply(h,v){h.classList.toggle("folded",v);h.setAttribute("aria-expanded",String(!v));
   if(h.dataset.fold==="box"){const c=h.closest(FBOX);if(c)c.classList.toggle("fold",v)}
   else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".owngates,.statbox,.lnkbox,.spbox,.pdfbox,.savebar")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
