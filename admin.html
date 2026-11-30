@@ -158,11 +158,11 @@ body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbo
 .btn.sure,button.sure{background:#ff9d2e!important;color:#1C0F0A!important;border-color:#ff9d2e!important;font-weight:800;animation:pulse 1.2s infinite}
 .fh{cursor:pointer;user-select:none}.fh::after{content:"▾";display:inline-block;margin-inline-start:8px;font-size:.85em;opacity:.7;transition:transform .2s}.fh.folded::after{transform:rotate(90deg)}
 .fold>:not(.fhead){display:none!important}
-#v-set>h3.fh,#v-set .lnkbox>h3.fh,#v-set .spbox>h3.fh,#v-set .pdfbox>h3.fh,#v-set .statbox>summary{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0!important;padding:12px 14px!important;border-radius:14px;border:1px solid var(--line);background:#17100b;font-size:16px}
-#v-set>h3.fh::after,#v-set .lnkbox>h3.fh::after,#v-set .spbox>h3.fh::after,#v-set .pdfbox>h3.fh::after{content:"▾";font-size:18px;opacity:.9}
-#v-set>h3.fh:not(.folded){background:#2a1a10;border-color:var(--yel);border-bottom-left-radius:0;border-bottom-right-radius:0}
+section>h3.fh,.dayspane .dayhead>h3.fh,.listpane>h3.fh,.rep>summary,.maptog,#v-set .lnkbox>h3.fh,#v-set .spbox>h3.fh,#v-set .pdfbox>h3.fh,#v-set .statbox>summary{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0!important;padding:12px 14px!important;border-radius:14px;border:1px solid var(--line);background:#17100b;font-size:16px}
+section>h3.fh::after,#v-set .lnkbox>h3.fh::after,#v-set .spbox>h3.fh::after,#v-set .pdfbox>h3.fh::after{content:"▾";font-size:18px;opacity:.9}
+section>h3.fh:not(.folded){background:#2a1a10;border-color:var(--yel);border-bottom-left-radius:0;border-bottom-right-radius:0}
 #v-set .statbox:not([open]){padding:0!important;border:0!important;background:none!important}#v-set .statbox>summary{list-style:none;color:#9fd0ff}#v-set .statbox>summary::-webkit-details-marker{display:none}#v-set .statbox>summary::after{content:"◂";font-size:16px}#v-set .statbox[open]>summary::after{content:"▾"}
-#v-set .lnkbox.fold,#v-set .spbox.fold,#v-set .pdfbox.fold{padding:0!important;border:0!important;background:none!important;margin-bottom:0!important}.fhid{display:none!important}.fold{padding-bottom:10px!important}
+.dayspane.fold,.listpane.fold,#v-set .lnkbox.fold,#v-set .spbox.fold,#v-set .pdfbox.fold{padding:0!important;border:0!important;background:none!important;margin-bottom:0!important}.fhid{display:none!important}.fold{padding-bottom:10px!important}
 .spbox h4{margin:12px 0 2px;color:#c9b8ff;font-size:14px}.who{font-size:12px;color:#cdb9a3;margin-inline-start:auto;white-space:nowrap}#logout2{padding:4px 10px}
 /* bookings: tables on the left, list on the right, each in its own framed panel */
 .split{direction:ltr}.split>.pane{direction:rtl;min-width:0}
@@ -216,6 +216,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
 .lnkbox{margin:0 0 16px;padding:12px;border-radius:14px;border:2px solid #2EAD5B;background:rgba(46,173,91,.06)}.lnkrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed rgba(46,173,91,.35)}.lnkrow b{white-space:nowrap;min-width:92px}.lnkrow code{flex:1;min-width:0;direction:ltr;text-align:left;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,.05);padding:6px 8px;border-radius:8px}.lnkalt{display:block;margin:10px 0 0}.lnkalt input{margin:4px 0}.lnkalt span{display:block;font-size:12.5px}.qrwrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.qrwrap img{width:240px;height:300px;border-radius:14px;object-fit:contain;box-shadow:0 6px 24px rgba(0,0,0,.4)}.qrside{display:flex;flex-direction:column;gap:6px;max-width:300px}.qrside .mut{font-size:12.5px}
 .pdfbox{margin:0 0 16px;padding:12px;border-radius:14px;border:2px solid #FFC93C;background:rgba(255,201,60,.06)}
 .pdfsum{padding:10px;border-radius:12px;background:rgba(46,173,91,.08);border:1px solid #2EAD5B}.pdfsum details{margin-top:6px}.pdfsum summary{cursor:pointer;font-weight:700}
+.rep:not([open]){padding:0;border:0;background:none}.planbox.mapshut{padding:0;border:0;background:none}
 </style></head>
 <body>
 
@@ -287,12 +288,12 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
     </div>
   </div>
   <div class="reports">
-    <details class="rep" id="rRep" open><summary>📋 تقرير الطاولات المحجوزة بهالنهار</summary><div class="stats" id="rStats"></div><div id="rRepBody"></div></details>
-    <details class="rep up" id="rUp" open><summary>📅 الحجوزات الجاية (من اليوم ولقدّام)</summary><div id="rUpBody"></div></details>
-    <details class="rep arc" id="rArc" open><summary>🗂 أرشيف الحجوزات (يلي خلصت)</summary>
+    <details class="rep" id="rRep"><summary>📋 تقرير الطاولات المحجوزة بهالنهار</summary><div class="stats" id="rStats"></div><div id="rRepBody"></div></details>
+    <details class="rep up" id="rUp"><summary>📅 الحجوزات الجاية (من اليوم ولقدّام)</summary><div id="rUpBody"></div></details>
+    <details class="rep arc" id="rArc"><summary>🗂 أرشيف الحجوزات (يلي خلصت)</summary>
       <div class="row arcbar"><label>من <input type="date" id="arcFrom"></label><label>لـ <input type="date" id="arcTo"></label><button type="button" class="btn sm" id="arcY">امبارح</button><button type="button" class="btn sm" id="arc7">آخر 7 أيام</button><button type="button" class="btn sm" id="arcM">هالشهر</button></div>
       <div id="rArcBody"></div></details>
-    <details class="rep cx" id="rCx" open><summary>🚫 الحجوزات الملغية</summary><div id="rCxBody"></div></details>
+    <details class="rep cx" id="rCx"><summary>🚫 الحجوزات الملغية</summary><div id="rCxBody"></div></details>
   </div>
 </section>
 
@@ -300,18 +301,21 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
 <section id="v-sset" hidden>
   <h3 class="ph" style="margin-top:0">⚙️ الإعدادات</h3>
   <p class="mut" style="margin:0 0 12px">هون الشغلات يلي صاحب المحل سامحلك تشغّلها وتطفيها.</p>
+  <h3>⚡ الأزرار</h3>
   <div id="ssetBox"></div>
   <div id="ssetMap" class="ssetmap"></div>
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
-  <div class="row" style="margin-bottom:10px"><h2 style="margin:0">طلبات اليوم</h2><span class="sp"></span><div class="chips" id="oFilt"></div></div>
+  <h3>🥡 طلبات اليوم</h3>
+  <div class="row" style="margin-bottom:10px"><span class="sp"></span><div class="chips" id="oFilt"></div></div>
   <div class="list" id="oList"></div>
 </section>
 
 <!-- menu -->
 <section id="v-menu" hidden>
-  <div class="row"><h2 style="margin:0">المنيو</h2><span class="sp"></span><input id="mQ" placeholder="دوّر على صنف…" style="max-width:260px"></div>
+  <h3>📖 المنيو</h3>
+  <div class="row"><span class="sp"></span><input id="mQ" placeholder="دوّر على صنف…" style="max-width:260px"></div>
   <p class="mut">غيّر السعر، أو طفّي الصنف إذا خلص، أو شيلو من حجز الطاولات أو من التيك أواي. التغيير بيبيّن عند الزباين بعد ما تكبس «حفظ».</p>
   <div id="mList"></div>
   <div class="savebar"><button class="btn pri" id="mSave" disabled>حفظ التغييرات</button><button class="btn" id="mUndo" disabled>رجّع</button></div>
@@ -319,6 +323,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
 
 <!-- settings -->
 <section id="v-set" hidden>
+  <h3>⚡ تشغيل وتسكير سريع</h3>
   <div id="ownGates" class="owngates"></div>
   <details class="statbox owneronly" id="statBox"><summary>👀 مين فات عالموقع</summary>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><div class="chips" id="stRng"></div><button type="button" class="btn sm" id="stRef">🔄 حدّث</button></div>
@@ -339,7 +344,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
     <p class="mut" style="margin:0 0 8px">كل ما تتغيّر الأسعار، ارفع ملف المنيو الـ PDF (نفس «Items List With Last Prices»). بقراه كلّو لحالي: الأقسام والأصناف والأسعار، وبحطّو بلائحة الطعام بصفحة الحجز وبالتيك أواي. يلي كنت شايلو أو مطفّيه بيضل متل ما هو.</p>
     <div class="row"><input type="file" id="pdfFile" accept="application/pdf" style="max-width:260px"><button class="btn pri" id="pdfUp">⬆️ اقرا المنيو من الـ PDF</button></div>
     <div id="pdfRes" style="margin-top:10px"></div></div>
-  <h2>الإعدادات</h2>
+  <h3>⚙️ الحجز والتيك أواي</h3>
   <div class="card">
     <div class="setrow"><div class="tx"><b>الحجز مفتوح</b><span>إذا سكّرتو، الزباين ما بيقدروا يحجزوا من الموقع.</span></div><button class="tg" role="switch" data-set="resOpen"><span class="sw"></span></button></div>
     <div class="setrow"><div class="tx"><b>طاولة زيادة عالطرف (+2)</b><span>إذا كانوا 8 أو 9، بياخدو طاولة الـ 7 ومنزيدلن طاولة صغيرة عالطرف بكرسيين (بتطلع زرقا عالخريطة).</span></div><button class="tg" role="switch" data-set="extraChair"><span class="sw"></span></button></div>
@@ -598,12 +603,12 @@ $("logout").onclick=$("logout2").onclick=()=>{if(GA&&TOK)GA.adminLogout(TOK);try
 
 /* ---------- nav ---------- */
 let view="res";
-$("mapTog").onclick=()=>{try{localStorage.setItem("a7w-map",mapOpen()?"0":"1")}catch(e){}mapApply()};
+$("mapTog").onclick=()=>{MAPOPEN=!MAPOPEN;mapApply()};
 document.addEventListener("click",e=>{const o=e.target.closest("[data-op]");if(!o)return;const id=isNaN(+o.dataset.op)?o.dataset.op:+o.dataset.op;openBk.has(id)?openBk.delete(id):openBk.add(id);const a=o.closest(".bk");a.classList.toggle("open",openBk.has(id));o.setAttribute("aria-expanded",openBk.has(id))});
 document.querySelectorAll("nav [role=tab]").forEach(b=>b.onclick=()=>{if(ROLE==="staff"&&!(b.dataset.v==="res"||b.dataset.v==="sset"||(b.dataset.v==="ta"&&perm("ta"))||(b.dataset.v==="menu"&&perm("menu"))))return;if(ROLE!=="staff"&&b.dataset.v==="sset")return;view=b.dataset.v;
   if(view==="set"&&b.dataset.v!=="set"&&setDirty)toast("⚠ في تغييرات بالإعدادات ما انحفظت — ارجع واكبس 💾 حفظ");
   document.querySelectorAll("nav [role=tab]").forEach(x=>x.setAttribute("aria-selected",x===b));
-  ["res","ta","menu","set","sset"].forEach(v=>$("v-"+v).hidden=v!==view);if(view==="set")setTimeout(foldAllSet,0);topSaveBtn();render()});
+  ["res","ta","menu","set","sset"].forEach(v=>$("v-"+v).hidden=v!==view);setTimeout(()=>{foldify();foldAllIn(view)},0);topSaveBtn();render()});
 // 💾 one save button always at the top (left, under «خروج»): saves the page you are on
 function topSaveBtn(){$("topSave").hidden=!(view==="set"||view==="menu")}
 // settings: remember there are unsaved changes, light the save button
@@ -1036,8 +1041,8 @@ function activeAt(n,hh){const s=hh*60,e=s+60;
 const nextOn=b=>dayBookings().filter(x=>x.id!==b.id&&live(x)&&mins(x.time)>=mins(b.time)&&x.tables.some(n=>b.tables.includes(n))).sort((x,y)=>mins(x.time)-mins(y.time))[0];
 const openBk=new Set();
 const narrow=()=>matchMedia("(max-width:599px)").matches;
-function mapOpen(){let v=null;try{v=localStorage.getItem("a7w-map")}catch(e){}return v===null?!narrow():v==="1"}
-function mapApply(){const o=mapOpen();$("mapBody").hidden=!o;$("mapTog").setAttribute("aria-expanded",o);$("mapHint").textContent=o?"(كبوس لتطويها)":"(كبوس لتفتحها)"}
+let MAPOPEN=false;function mapOpen(){return MAPOPEN}
+function mapApply(){const o=mapOpen();$("mapBody").hidden=!o;$("mapTog").setAttribute("aria-expanded",o);$("mapHint").textContent=o?"(كبوس لتطويها)":"(كبوس لتفتحها)";const pb=$("mapTog").closest(".planbox");pb&&pb.classList.toggle("mapshut",!o)}
 function renderRes(){renderSecGate();mapApply();
   const d=new Date(day+"T12:00"),today=ymd(new Date());
   const rel=day===today?"اليوم":day===addDays(today,1)?"بكرا":day===addDays(today,-1)?"مبارح":"";
@@ -1312,14 +1317,15 @@ $("reset").onclick=e=>{if(!confirmInline(e.target))return;DB=seed();draft=null;p
 const FBOX=".lnkbox,.spbox,.pdfbox,.topbox,.discbox,.tgbox,.dayspane,.listpane,.statbox";
 const foldKey=h=>"a7w-fold:"+h.textContent.replace(/\s+/g," ").trim().slice(0,40);
 const inSet=h=>!!h.closest("#v-set");
-function foldGet(h){if(inSet(h))return true;let v=null;try{v=localStorage.getItem(foldKey(h))}catch(e){}return v==="1"}   // settings: always start closed
-function foldSet(h,v){if(inSet(h))return;try{localStorage.setItem(foldKey(h),v?"1":"0")}catch(e){}}
-function foldAllSet(){document.querySelectorAll("#v-set [data-fold]").forEach(h=>foldApply(h,true));const sb=$("statBox");if(sb)sb.open=false}
+function foldGet(h){return true}   // everything starts closed; the owner opens what he needs
+function foldSet(h,v){}
+function foldAllIn(v){const sec=$("v-"+v);if(!sec)return;sec.querySelectorAll("[data-fold]").forEach(h=>foldApply(h,true));sec.querySelectorAll("details").forEach(d=>d.open=false);if(sec.querySelector("#mapBody")){MAPOPEN=false;mapApply()}}
+function foldAllSet(){foldAllIn("set")}
 function foldApply(h,v){h.classList.toggle("folded",v);h.setAttribute("aria-expanded",String(!v));
   if(h.dataset.fold==="box"){const c=h.closest(FBOX);if(c)c.classList.toggle("fold",v)}
-  else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".owngates,.statbox,.lnkbox,.spbox,.pdfbox,.savebar")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
+  else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".statbox,.lnkbox,.spbox,.pdfbox,.savebar,.ssetmap")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
 function foldify(){
-  document.querySelectorAll("#v-set>h3,#v-ta>h3,#v-menu>h3").forEach(h=>{if(h.dataset.fold)return;h.dataset.fold="flat";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;foldApply(h,foldGet(h))});
+  document.querySelectorAll("#v-set>h3,#v-ta>h3,#v-menu>h3,#v-sset>h3").forEach(h=>{if(h.dataset.fold)return;h.dataset.fold="flat";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;foldApply(h,foldGet(h))});
   document.querySelectorAll(".lnkbox>h3,.spbox>h3,.pdfbox>h3,.topbox>h4,.discbox .dhd>h4,.tgbox>h4,.dayspane .dayhead>h3,.listpane>h3.ph").forEach(h=>{if(h.dataset.fold)return;const c=h.closest(FBOX);if(!c)return;
     h.dataset.fold="box";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;[...c.children].forEach(ch=>{if(ch.contains(h))ch.classList.add("fhead")});foldApply(h,foldGet(h))})}
 document.addEventListener("click",e=>{const h=e.target.closest("[data-fold]");if(!h||e.target.closest("button,a,input,select,label")&&!e.target.closest("[data-fold]>*:not(button)")&&e.target!==h)return;const v=!h.classList.contains("folded");foldApply(h,v);foldSet(h,v)});
