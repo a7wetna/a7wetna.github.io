@@ -310,6 +310,9 @@ const connected=L=>{if(L.length<2)return true;const seen=new Set([L[0]]),st=[L[0
 const SECTIONS0=[{id:"hall",name:["الصالة الرئيسية","Main hall"]},{id:"vip",name:["👑 VIP Room","👑 VIP Room"],sub:["مطلّة عالبحر","Sea view"]},{id:"t1",name:["تراس 1","Terrace 1"]},{id:"t2",name:["تراس 2","Terrace 2"],sub:["حدّ ألعاب الأطفال","By the kids' games"]},{id:"t3",name:["تراس 3","Terrace 3"],sub:["مطلّ عالبحر","Sea view"]}];
 const SECTIONS=new Proxy(SECTIONS0,{get(t,k){const v=t[k];return v&&v.id?{id:v.id,name:PL(...v.name),sub:v.sub?PL(...v.sub):""}:(typeof v==="function"?v.bind(t.map(x=>({id:x.id,name:PL(...x.name),sub:x.sub?PL(...x.sub):""}))):v)}});
 const SEC_NAME=new Proxy({},{get(_,k){const s=SECTIONS0.find(x=>x.id===k);return s?PL(...s.name).replace("👑 ",""):k}});
+// what a closed section says (the owner writes it in the admin; default «مسكّر بالشتوية»)
+const CNOTE=(id,ico)=>{let t="";try{const N=(typeof SHOP!=="undefined"&&SHOP.closedNote)||(typeof DB!=="undefined"&&DB.settings&&DB.settings.closedNote)||{};t=String(N[id]||"").trim()}catch(e){}
+  return t||(ico?PL("مسكّر بالشتوية ❄","Closed for winter ❄"):PL("مسكّر بالشتوية","Closed for winter"))};
 const spotName=n=>{const s=SPOTS[n];return (s.k==="t"?PL("طاولة ","Table "):PL("كاوتش ","Couch "))+n+(s.sec==="vip"?" (VIP)":s.sec.startsWith("t")?` (${SEC_NAME[s.sec]})`:"")};
 
 const chair=(x,y,w=16,h=14)=>`<rect class="ch" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4"/>`;
@@ -412,7 +415,7 @@ function planHTML(pid,stateOf,closedSecs=[],opts={}){
   for(const sec of SECTIONS){const d=SEC_DRAW[sec.id],closed=closedSecs.includes(sec.id);
     if(closed&&opts.hideClosed)continue;
     if(opts.only&&!opts.only.includes(sec.id))continue;
-    if(sec.id!=="hall")out+=`<div class="sechead${closed?" shut":""}"><span>${sec.name}</span><small>${closed?PL("مسكّر بالشتوية","Closed for winter"):(sec.sub||"")}</small></div>`;
+    if(sec.id!=="hall")out+=`<div class="sechead${closed?" shut":""}"><span>${sec.name}</span><small>${closed?CNOTE(sec.id,false):(sec.sub||"")}</small></div>`;
     const note=!closed&&opts.secNote?opts.secNote(sec.id):"";if(note)out+=`<div class="secnote">${note}</div>`;
     let body="",tags="";
     for(const n of Object.keys(d.spots).map(Number)){const geo=d.spots[n]();
@@ -426,7 +429,7 @@ function planHTML(pid,stateOf,closedSecs=[],opts={}){
     const vb=d.vb.split(" ").map(Number);
     // diagonal see-through ribbon so the tables stay visible underneath
     const cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;
-    const shut=closed?`<g class="shutmsg" transform="rotate(-32 ${cx} ${cy})"><rect x="${cx-170}" y="${cy-17}" width="340" height="34" rx="6"/><text x="${cx}" y="${cy+6}">${PL("مسكّر بالشتوية ❄","Closed for winter ❄")}</text></g>`:"";
+    const shut=closed?`<g class="shutmsg" transform="rotate(-32 ${cx} ${cy})"><rect x="${cx-170}" y="${cy-17}" width="340" height="34" rx="6"/><text x="${cx}" y="${cy+6}">${CNOTE(sec.id,true)}</text></g>`:"";
     const xc=(opts.extra||[]).filter(n=>d.spots[n]).map(xChairSVG).join("");
     out+=`<svg viewBox="${d.vb}" class="plan sec-${sec.id}${closed?" shut":""}" role="group" aria-label="${sec.name}">${d.deco()}${body}${xc}${tags}${shut}</svg>`;
   }
