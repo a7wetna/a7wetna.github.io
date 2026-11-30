@@ -469,7 +469,7 @@ const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
 const hm=m=>`${Math.floor(m/60)%24}:${String(m%60).padStart(2,"0")}`;
 const dayList=d=>{const v=BOOKED[d]||[];return Array.isArray(v)?v:Object.entries(v).map(([k,t])=>({from:k,to:hm(mins(k)+120),tables:t}))};
 const endM=b=>{let e=mins(b.to||hm(mins(b.from)+120));if(e<=mins(b.from))e+=1440;return e};
-// tables the owner holds for the whole day (admin → «قسم أو طاولة محجوزة نهار كامل»)
+// tables the owner holds for the whole day (admin → «صالة أو طاولة محجوزة نهار كامل»)
 const heldAll=n=>(SHOP.dayBlocks||[]).some(x=>x.date===$("rDate").value&&(x.tables||[]).includes(n));
 function bookedNow(){const s0=mins($("rTime").value||"20:00"),e0=mins($("rTo").value||hm(s0+120)),b=new Set();(SHOP.dayBlocks||[]).forEach(x=>{if(x.date===$("rDate").value)(x.tables||[]).forEach(n=>b.add(n))});
   for(const x of dayList($("rDate").value))if(mins(x.from)<e0&&endM(x)>s0)x.tables.forEach(n=>b.add(n));return b}
@@ -510,7 +510,7 @@ function renderPlan(){
     const open=SECTIONS.filter(sec=>!(SHOP.closed||[]).includes(sec.id)&&Object.values(SPOTS).some(v=>v.sec===sec.id)),small=people<=ONE();
     const allClosed=!open.length,allTaken=!allClosed&&small&&people<=MAXP();
     $("bigGroup").querySelector("b").textContent=allClosed?E("الحجز أونلاين مش متوفّر هالنهار 📞","Online booking is not available today 📞"):allTaken?E("كل الطاولات محجوزة بهالوقت 📞","All tables are taken at this time 📞"):E("مجموعة كبيرة؟ احكونا 📞","Big group? Call us 📞");
-    $("bigGroup").querySelector("p").textContent=allClosed?E("كل الأماكن مسكّرة للحجز أونلاين هالنهار. احكونا عالتلفون أو واتساب ومنرتّبلك.","All areas are closed for online booking today. Call or WhatsApp us and we will sort it out."):allTaken?E("جرّب ساعة تانية أو نهار تاني، أو احكونا عالتلفون ومنشوف شو منقدر نعمل.","Try another time or day, or call us and we will see what we can do."):people>MAXP()?E(`الحجز أونلاين لحدّ ${MAXP()} شخص. لـ ${people} شخص، احكونا عالتلفون لنرتّبلكن المحل.`,`Online booking is up to ${MAXP()} people. For ${people}, please call us and we will arrange it.`):E(`ما في قسم فاضي بيساع ${people} شخص بهالوقت. احكونا عالتلفون لنشوف شو منقدر نعمل.`,`No free area fits ${people} people at this time. Please call us and we will see what we can do.`)}
+    $("bigGroup").querySelector("p").textContent=allClosed?E("كل الأماكن مسكّرة للحجز أونلاين هالنهار. احكونا عالتلفون أو واتساب ومنرتّبلك.","All areas are closed for online booking today. Call or WhatsApp us and we will sort it out."):allTaken?E("جرّب ساعة تانية أو نهار تاني، أو احكونا عالتلفون ومنشوف شو منقدر نعمل.","Try another time or day, or call us and we will see what we can do."):people>MAXP()?E(`الحجز أونلاين لحدّ ${MAXP()} شخص. لـ ${people} شخص، احكونا عالتلفون لنرتّبلكن المحل.`,`Online booking is up to ${MAXP()} people. For ${people}, please call us and we will arrange it.`):E(`ما في صالة فاضية بتساع ${people} شخص بهالوقت. احكونا عالتلفون لنشوف شو منقدر نعمل.`,`No free area fits ${people} people at this time. Please call us and we will see what we can do.`)}
   $("pickWrap").hidden=!people||!tok||big;$("pplLock").hidden=tok;$("pickHint").hidden=!tok||!!people;
   $("pickHint").textContent=!tok?E("عبّي 1 النهار، 2 من الساعة، 3 لحدّ الساعة، وبعدين 4 كم شخص.","Fill in 1 day, 2 from, 3 until, then 4 number of people."):E("عبّي 4 كم شخص فوق، وبتطلعلك الطاولات.","Fill in 4 (number of people) above to see the tables.");
   const ready=choiceDone();$("afterPick").hidden=!ready;$("tail").hidden=mode==="res"&&!ready;
@@ -519,12 +519,12 @@ function renderPlan(){
   let h=planHTML("c",n=>{const s=SPOTS[n],r=blockReason(n),lbl=`${sName(n)}، ${s.cap} ${E("أشخاص","people")}`;
     if(r==="off")return{cls:"off",label:`${n} ${E("مش للحجز","not bookable")}`};
     if(r==="booked"){const w=bookedConf(n)?E("محجوزة","Booked"):E("طلب حجز","Requested");return{cls:"booked",tag:n+"\n"+w+"\n"+bookedSpan(n),label:lbl+" — "+w+" "+bookedSpan(n)}}
-    const dis=!!r;return{cls:dis?"dim":"",clickable:true,disabled:dis,pressed:sel.has(n),label:lbl}},SHOP.closed||[],{secNote:id=>people&&!secFree(id).fits?E(`🚫 هالقسم ما بيساع ${people} شخص`,`🚫 This area cannot fit ${people} people`):"",extra:xtraFor(),hideClosed:!!SHOP.hideClosed,only:!showAll&&choiceDone()?[...new Set([...sel].map(n=>SPOTS[n].sec))]:null});
+    const dis=!!r;return{cls:dis?"dim":"",clickable:true,disabled:dis,pressed:sel.has(n),label:lbl}},SHOP.closed||[],{secNote:id=>people&&!secFree(id).fits?E(`🚫 هالصالة ما بتساع ${people} شخص`,`🚫 This area cannot fit ${people} people`):"",extra:xtraFor(),hideClosed:!!SHOP.hideClosed,only:!showAll&&choiceDone()?[...new Set([...sel].map(n=>SPOTS[n].sec))]:null});
   if(!people){const k=h.indexOf("</svg>",h.indexOf("sec-hall"));h=h.slice(0,k)+`<g class="wait" transform="rotate(-32 200 300)"><rect x="20" y="282" width="360" height="36" rx="6"/><text x="200" y="306">${E("حدّد عدد الأشخاص أوّل ☝","Enter the number of people first ☝")}</text></g>`+h.slice(k)}
 
   $("tables").innerHTML=h;capNote();
   $("chosen").textContent=ready?[...sel].sort((a,b)=>a-b).map(n=>sName(n)).join(E("، ",", ")):"";
-  $("showAll").textContent=E("↺ غيّر الطاولة / شوف كل الأقسام","↺ Change table / show all areas");
+  $("showAll").textContent=E("↺ غيّر الطاولة / شوف كل الصالات","↺ Change table / show all areas");
 }
 function capNote(){
   const el=$("capNote");
