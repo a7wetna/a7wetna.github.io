@@ -155,6 +155,7 @@ body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbo
 .remember{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0;font-size:13.5px;cursor:pointer}.remember input{width:18px;height:18px;margin:0}
 .rtool.inlist{border:0!important;background:none!important;box-shadow:none!important;padding:0 0 10px!important;margin:0 0 10px!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important}
 .cnote{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:0 0 8px;font-size:12.5px;color:var(--mut);border-bottom:1px dashed #3a2a20}.cnote input{flex:1;padding:6px 8px;font-size:13px}
+.btn.sure,button.sure{background:#ff9d2e!important;color:#1C0F0A!important;border-color:#ff9d2e!important;font-weight:800;animation:pulse 1.2s infinite}
 .spbox h4{margin:12px 0 2px;color:#c9b8ff;font-size:14px}.who{font-size:12px;color:#cdb9a3;margin-inline-start:auto;white-space:nowrap}#logout2{padding:4px 10px}
 /* bookings: tables on the left, list on the right, each in its own framed panel */
 .split{direction:ltr}.split>.pane{direction:rtl;min-width:0}
@@ -612,6 +613,7 @@ function openCx(card,b){if(!card||card.querySelector(".cxr"))return;const box=do
   box.querySelectorAll("[data-r]").forEach(c=>c.onclick=ev=>{ev.stopPropagation();box.querySelectorAll("[data-r]").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));t.value=c.dataset.r;box.querySelector(".cxe").textContent=""});
   box.querySelector(".cxno").onclick=ev=>{ev.stopPropagation();box.remove()};
   box.querySelector(".cxok").onclick=ev=>{ev.stopPropagation();const r=t.value.trim();if(!r){box.querySelector(".cxe").textContent="اكتب السبب أوّل.";t.focus();return}
+    if(!confirmInline(ev.currentTarget,"❌ أكيد بدك تلغي الحجز؟"))return;
     b.status="cancel";b.cxReason=r;b.by=ROLE==="staff"?((ME&&ME.name)||"الموظف"):"صاحب المحل";persist();pills();renderRes();waTo(b,"cancel");toast("انلغى، الطاولة فضيت")};
   t.focus()}
 // ⏰ a booking whose time is over (still not «فلّو») -> alert at the top; owner/staff decide
@@ -1089,20 +1091,21 @@ $("dNext").onclick=()=>{day=addDays(day,1);hlSpot=0;renderRes()};
 $("dPick").onchange=e=>{if(e.target.value){day=e.target.value;hlSpot=0;renderRes()}};
 $("tSl").oninput=e=>{hour=+e.target.value;renderRes()};
 document.addEventListener("click",e=>{
-  const ex=e.target.closest("[data-ext]");if(ex){const b=DB.bookings.find(x=>x.id==ex.dataset.ext);const nw=new Date(),base=b.date===ymd(nw)?Math.max(endM(b),nw.getHours()*60+nw.getMinutes()):endM(b),nt=hm(base+30);const clash=DB.bookings.some(o=>o!==b&&o.date===b.date&&live(o)&&o.tables.some(n=>b.tables.includes(n))&&mins(o.time)<base+30&&mins(o.time)>=endM(b));if(clash){toast("ما فيك تمدّد: في حجز بعدها عالطاولة");return}b.to=nt;persist();renderRes();toast(`تمدّد لـ ${T12A(nt)} ✓`);return}
-  const ak=e.target.closest("[data-ack]");if(ak){const b=DB.bookings.find(x=>x.id==ak.dataset.ack);b.overAck=true;persist();renderRes();toast("تمام، تركناها");return}
+  const ex=e.target.closest("[data-ext]");if(ex){if(!confirmInline(ex,"⏱ أكيد +30 دقيقة؟"))return;const b=DB.bookings.find(x=>x.id==ex.dataset.ext);const nw=new Date(),base=b.date===ymd(nw)?Math.max(endM(b),nw.getHours()*60+nw.getMinutes()):endM(b),nt=hm(base+30);const clash=DB.bookings.some(o=>o!==b&&o.date===b.date&&live(o)&&o.tables.some(n=>b.tables.includes(n))&&mins(o.time)<base+30&&mins(o.time)>=endM(b));if(clash){toast("ما فيك تمدّد: في حجز بعدها عالطاولة");return}b.to=nt;persist();renderRes();toast(`تمدّد لـ ${T12A(nt)} ✓`);return}
+  const ak=e.target.closest("[data-ack]");if(ak){if(!confirmInline(ak,"أكيد خلّيها؟"))return;const b=DB.bookings.find(x=>x.id==ak.dataset.ack);b.overAck=true;persist();renderRes();toast("تمام، تركناها");return}
   const dr=e.target.closest("[data-day]");if(dr){day=dr.dataset.day;renderRes();const t=$("dayNav").getBoundingClientRect().top+scrollY-(document.querySelector(".top").offsetHeight+10);window.scrollTo({top:t,behavior:"smooth"});return}
   const f=e.target.closest("[data-rf]");if(f){rFilter=f.dataset.rf;renderRes();return}
   if(e.target.closest("[data-clr]")){hlSpot=0;renderRes();return}
   const s=e.target.closest("[data-bs]");if(s){const[id,st]=s.dataset.bs.split(":");const b=DB.bookings.find(x=>x.id==id);
     if(st==="cancel"){openCx(s.closest(".bk"),b);return}
+    if(!confirmInline(s,st==="conf"?"✅ أكيد بدك تأكّد الحجز؟":"↩️ أكيد بدك ترجّعو طلب حجز؟"))return;
     if(st==="new"){delete b.cxReason;delete b.by}
     b.status=st;persist();pills();renderRes();if(st==="conf"||st==="cancel")waTo(b,st);toast(st==="conf"?"تأكّد ✓":st==="cancel"?"انلغى، الطاولة فضيت":"رجع طلب حجز");return}
-  const lf=e.target.closest("[data-left]");if(lf){const b=DB.bookings.find(x=>x.id==lf.dataset.left),n=new Date();b.to=`${n.getHours()}:${String(n.getMinutes()).padStart(2,"0")}`;b.status="left";persist();pills();renderRes();toast("فلّو، الطاولة فضيت ✓");return}
+  const lf=e.target.closest("[data-left]");if(lf){if(!confirmInline(lf,"🚶 أكيد فلّو؟ الطاولة بتفضى"))return;const b=DB.bookings.find(x=>x.id==lf.dataset.left),n=new Date();b.to=`${n.getHours()}:${String(n.getMinutes()).padStart(2,"0")}`;b.status="left";persist();pills();renderRes();toast("فلّو، الطاولة فضيت ✓");return}
   const ed=e.target.closest("[data-edit]");if(ed){openForm(DB.bookings.find(x=>x.id==ed.dataset.edit));return}
 });
 /* two-tap cancel instead of a blocking browser dialog */
-function confirmInline(btn){if(btn.dataset.sure)return true;const o=btn.innerHTML;btn.dataset.sure=1;btn.innerHTML="متأكد؟ كبوس كمان<small>Sure? Tap again</small>";setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.innerHTML=o}},3000);return false}
+function confirmInline(btn,q){if(btn.dataset.sure)return true;const o=btn.innerHTML;btn.dataset.sure=1;btn.classList.add("sure");btn.innerHTML=(q||"متأكد؟")+"<small>كبوس كمان مرّة لتأكّد</small>";setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.classList.remove("sure");btn.innerHTML=o}},4000);return false}
 
 /* ---------- phone booking form ---------- */
 let editing=null,fSel=new Set();
@@ -1144,6 +1147,7 @@ $("fOk").onclick=()=>{
   const meal=fPick("fMeal"),occ=fPick("fOcc")==="other"?$("fOccOther").value.trim():fPick("fOcc");
   let err=!name?"اكتب الاسم.":!(p>=1)?"حدّد عدد الأشخاص.":!meal?"اختار نوع الأكل: فورمول أو ألا كارت.":meal==="فورمول"&&p<4?"الفورمول من 4 أشخاص وطالع.":[...fSel].some(n=>busy.has(n))?"في طاولة محجوزة بهالوقت.":fSel.size&&cap<p?`الطاولات بيساعوا ${cap} بس.`:"";
   if(err){$("fErr").textContent=err;return}
+  if(!confirmInline($("fOk"),editing?"💾 أكيد بدك تحفظ التعديل؟":"💾 أكيد بدك تحفظ الحجز؟"))return;
   const rec={date:$("fDate").value,time:$("fTime").value,to:$("fTo").value,tables:[...fSel].sort((a,b)=>a-b),people:p,name,phone:$("fPhone").value.trim(),status:$("fSt").value,note:$("fNote").value.trim(),meal,occ,pay:$("fPay").value.trim()};
   let nb=null;if(editing)Object.assign(editing,rec);else{nb={id:GA?-Date.now():Math.max(0,...DB.bookings.map(b=>b.id))+1,src:"phone",at:Date.now(),code:String(100000+Math.floor(Math.random()*900000)),...rec};DB.bookings.push(nb)}
   persist();$("dlg").close();day=rec.date;pills();renderRes();if($("fWa").checked){if(editing)waTo(editing,"edit");else if(nb)waTo(nb,nb.status==="conf"?"conf":"req")}toast(editing?"انحفظ التعديل ✓":"انزاد الحجز ✓");
