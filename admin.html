@@ -156,6 +156,8 @@ body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbo
 .rtool.inlist{border:0!important;background:none!important;box-shadow:none!important;padding:0 0 10px!important;margin:0 0 10px!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important}
 .cnote{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:0 0 8px;font-size:12.5px;color:var(--mut);border-bottom:1px dashed #3a2a20}.cnote input{flex:1;padding:6px 8px;font-size:13px}
 .btn.sure,button.sure{background:#ff9d2e!important;color:#1C0F0A!important;border-color:#ff9d2e!important;font-weight:800;animation:pulse 1.2s infinite}
+.fh{cursor:pointer;user-select:none}.fh::after{content:"▾";display:inline-block;margin-inline-start:8px;font-size:.85em;opacity:.7;transition:transform .2s}.fh.folded::after{transform:rotate(90deg)}
+.fold>:not(.fhead){display:none!important}.fhid{display:none!important}.fold{padding-bottom:10px!important}
 .spbox h4{margin:12px 0 2px;color:#c9b8ff;font-size:14px}.who{font-size:12px;color:#cdb9a3;margin-inline-start:auto;white-space:nowrap}#logout2{padding:4px 10px}
 /* bookings: tables on the left, list on the right, each in its own framed panel */
 .split{direction:ltr}.split>.pane{direction:rtl;min-width:0}
@@ -1301,7 +1303,21 @@ $("sSave").onclick=()=>{const s=DB.settings,w=$("sWa").value.replace(/\D/g,"");i
 $("reset").onclick=e=>{if(!confirmInline(e.target))return;DB=seed();draft=null;persist();render();pills();toast("رجعت الأمثلة")};
 
 /* ---------- boot ---------- */
-function render(){applyPerms();placeGates();pills();if(view==="res")renderRes();else if(view==="ta")renderTa();else if(view==="menu")renderMenu();else if(view==="sset")renderSset();else renderSet()}
+/* ---------- every box / section folds and opens with one tap on its title (remembered on this device) ---------- */
+const FBOX=".lnkbox,.spbox,.pdfbox,.topbox,.discbox,.tgbox,.dayspane,.listpane,.statbox";
+const foldKey=h=>"a7w-fold:"+h.textContent.replace(/\s+/g," ").trim().slice(0,40);
+function foldGet(h){try{return localStorage.getItem(foldKey(h))==="1"}catch(e){return false}}
+function foldSet(h,v){try{v?localStorage.setItem(foldKey(h),"1"):localStorage.removeItem(foldKey(h))}catch(e){}}
+function foldApply(h,v){h.classList.toggle("folded",v);h.setAttribute("aria-expanded",String(!v));
+  if(h.dataset.fold==="box"){const c=h.closest(FBOX);if(c)c.classList.toggle("fold",v)}
+  else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".owngates,.statbox,.lnkbox,.spbox,.pdfbox,.savebar")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
+function foldify(){
+  document.querySelectorAll("#v-set>h3,#v-ta>h3,#v-menu>h3").forEach(h=>{if(h.dataset.fold)return;h.dataset.fold="flat";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;foldApply(h,foldGet(h))});
+  document.querySelectorAll(".lnkbox>h3,.spbox>h3,.pdfbox>h3,.topbox>h4,.discbox .dhd>h4,.tgbox>h4,.dayspane .dayhead>h3,.listpane>h3.ph").forEach(h=>{if(h.dataset.fold)return;const c=h.closest(FBOX);if(!c)return;
+    h.dataset.fold="box";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;[...c.children].forEach(ch=>{if(ch.contains(h))ch.classList.add("fhead")});foldApply(h,foldGet(h))})}
+document.addEventListener("click",e=>{const h=e.target.closest("[data-fold]");if(!h||e.target.closest("button,a,input,select,label")&&!e.target.closest("[data-fold]>*:not(button)")&&e.target!==h)return;const v=!h.classList.contains("folded");foldApply(h,v);foldSet(h,v)});
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("[data-fold]");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
+function render(){applyPerms();placeGates();pills();setTimeout(foldify);if(view==="res")renderRes();else if(view==="ta")renderTa();else if(view==="menu")renderMenu();else if(view==="sset")renderSset();else renderSet()}
 function boot(){render();setInterval(()=>{if(view==="ta")renderTa();pills()},30000)}
 if(GA){try{TOK=sessionStorage.getItem("a7w-tok")||localStorage.getItem("a7w-tok")}catch(e){}if(TOK)call("adminLoad",TOK).then(r=>{fromServer(r);enter(r.role)}).catch(()=>{});$("demoNote")&&($("demoNote").hidden=true);$("reset")&&($("reset").hidden=true)}
 else try{const r=sessionStorage.getItem("a7w-in");if(r){const[a,id]=r.split(":");if(a==="staff"){if(users().staff.some(m=>m.id===id))enter("staff",id)}else enter("owner")}}catch(e){}
