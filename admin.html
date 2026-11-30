@@ -147,6 +147,7 @@ body:not(.staff) nav button[data-v=sset],body.staff nav button[data-v=set],body.
   .bksum .t{grid-area:t;font-weight:800;color:var(--yel);font-size:14px}.bksum .n{grid-area:n;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .bksum .m{grid-area:m;font-size:13.5px;color:var(--mut)}.bksum .st{grid-area:st;justify-self:end}.bksum .ch{grid-area:ch;font-size:20px;line-height:1;transition:transform .2s}
   .bk.open .bksum .ch{transform:rotate(180deg)}.bk{padding:10px 12px}.bk:not(.open) .bkbody{display:none}.bk.open .bkbody{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}}
+body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbox{position:static!important;max-height:none!important;margin-top:4px}
 .owngates .resgate,.owngates .secgate,#ssetBox .resgate,#ssetBox .secgate{margin-bottom:12px}
 .statbox{margin:0 0 16px;padding:12px;border-radius:14px;border:2px solid #4aa3ff;background:rgba(74,163,255,.07)}.statbox summary{cursor:pointer;font-weight:800;font-size:17px;color:#9fd0ff}
 .sttab{width:100%;border-collapse:collapse;font-size:13.5px}.sttab th{font-size:11.5px;color:#b8a898;font-weight:700;padding:4px 2px;border-bottom:1px solid var(--line)}.sttab td{padding:6px 2px;text-align:center;border-bottom:1px dashed #3a2a20}.sttab td:first-child{text-align:start;white-space:nowrap}.sttab tfoot td{font-weight:800;color:var(--yel)}
@@ -283,6 +284,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
   <h3 class="ph" style="margin-top:0">⚙️ الإعدادات</h3>
   <p class="mut" style="margin:0 0 12px">هون الشغلات يلي صاحب المحل سامحلك تشغّلها وتطفيها.</p>
   <div id="ssetBox"></div>
+  <div id="ssetMap" class="ssetmap"></div>
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
@@ -529,8 +531,11 @@ function applyPerms(){const st=ROLE==="staff";Object.keys(SP0).forEach(k=>{docum
   if((!st&&view==="sset")||(st&&((view==="ta"&&!perm("ta"))||(view==="menu"&&!perm("menu"))||view==="set"))){view="res";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v==="res")))}}
 // the «online booking» switch and the sections row live in a settings tab, not on the bookings page (too busy on phones)
 function placeGates(){const g=document.querySelector(".resgate"),sg=$("secGate");if(!g||!sg)return;
-  const to=ROLE==="staff"?$("ssetBox"):$("ownGates");if(to&&g.parentNode!==to){to.append(g,sg)}}
-function renderSset(){renderSecGate();gateBtn();const any=perm("gate")||perm("secs");$("ssetEmpty").hidden=any}
+  const to=ROLE==="staff"?$("ssetBox"):$("ownGates");if(to&&g.parentNode!==to){to.append(g,sg)}
+  // staff: the tables map lives in their settings tab; owner: next to the bookings
+  const pb=document.querySelector(".planbox"),home=document.querySelector(".split");if(!pb||!home)return;
+  if(ROLE==="staff"){if(pb.parentNode!==$("ssetMap"))$("ssetMap").append(pb)}else if(pb.parentNode!==home)home.prepend(pb)}
+function renderSset(){renderSecGate();gateBtn();renderRes();$("ssetEmpty").hidden=true}
 /* ---------- 👀 visits + «started but did not finish» (big admin only; the server checks it too) ---------- */
 let stRange="today";
 function stDates(){const t=ymd(new Date());if(stRange==="yest"){const y=addDays(t,-1);return[y,y]}if(stRange==="7")return[addDays(t,-6),t];if(stRange==="month")return[t.slice(0,8)+"01",t];return[t,t]}
@@ -988,7 +993,7 @@ function renderRes(){renderSecGate();mapApply();
   $("rStats").innerHTML=[[lv.length,"حجوزات"],[new Set(lv.flatMap(b=>b.tables)).size,"طاولات محجوزة"],[lv.reduce((a,b)=>a+b.people,0),"أشخاص"],[L.filter(b=>b.status==="new").length,"طلبات حجز"],[L.filter(b=>b.status==="cancel").length,"ملغى"]]
     .map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
   $("tSl").min=12;$("tSl").max=23;$("tSl").value=hour;$("tLbl").textContent=`${hour}:00 – ${hour+1}:00`;
-  planHandlers.r=n=>{hlSpot=hlSpot===n?0:n;if(hlSpot)dayBookings().filter(b=>b.tables.includes(n)).forEach(b=>openBk.add(b.id));renderRes();const c=document.querySelector(".bk.hl");c&&c.scrollIntoView({behavior:"smooth",block:"center"})};
+  planHandlers.r=n=>{if(view=="sset"){hlSpot=n;dayBookings().filter(b=>b.tables.includes(n)).forEach(b=>openBk.add(b.id));document.querySelector('nav [data-v="res"]').click();setTimeout(()=>{const c=document.querySelector(".bk.hl");c&&c.scrollIntoView({behavior:"smooth",block:"center"})},50);return}hlSpot=hlSpot===n?0:n;if(hlSpot)dayBookings().filter(b=>b.tables.includes(n)).forEach(b=>openBk.add(b.id));renderRes();const c=document.querySelector(".bk.hl");c&&c.scrollIntoView({behavior:"smooth",block:"center"})};
   $("rPlan").innerHTML=planSVG("r",n=>{
     if(SPOTS[n].off)return{cls:"closed",label:`${n} مش للحجز`};
     if(DB.settings.closedSpots.includes(n))return{cls:"closed",clickable:true,label:spotName(n)+" مسكّرة"};
