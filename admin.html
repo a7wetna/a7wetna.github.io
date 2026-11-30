@@ -153,6 +153,7 @@ body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbo
 .sttab{width:100%;border-collapse:collapse;font-size:13.5px}.sttab th{font-size:11.5px;color:#b8a898;font-weight:700;padding:4px 2px;border-bottom:1px solid var(--line)}.sttab td{padding:6px 2px;text-align:center;border-bottom:1px dashed #3a2a20}.sttab td:first-child{text-align:start;white-space:nowrap}.sttab tfoot td{font-weight:800;color:var(--yel)}
 .lead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px dashed #3a2a20}.lead .nm{font-weight:800}.lead .what{flex:1 1 100%;font-size:12.5px;color:var(--mut)}.lead a{font-weight:700}
 .remember{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0;font-size:13.5px;cursor:pointer}.remember input{width:18px;height:18px;margin:0}
+.rtool.inlist{border:0!important;background:none!important;box-shadow:none!important;padding:0 0 10px!important;margin:0 0 10px!important;border-bottom:1px dashed var(--line)!important;border-radius:0!important}
 .spbox h4{margin:12px 0 2px;color:#c9b8ff;font-size:14px}.who{font-size:12px;color:#cdb9a3;margin-inline-start:auto;white-space:nowrap}#logout2{padding:4px 10px}
 /* bookings: tables on the left, list on the right, each in its own framed panel */
 .split{direction:ltr}.split>.pane{direction:rtl;min-width:0}
@@ -251,7 +252,6 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
     <button class="btn" id="dNext" aria-label="النهار يلي بعد">←</button>
     <input type="date" id="dPick" style="width:150px">
   </div><p class="mut" style="margin:2px 0 8px;font-size:12px">كبوس على نهار لتنزل على حجوزاتو</p><div id="rDaysBody"></div></section>
-  <div class="rtool"><div class="chips" id="rFilt"></div><div class="addmid"><button class="btn pri" id="addRes">+ حجز تلفون</button></div></div>
   <details class="cxpanel owneronly" id="cxPanel"><summary>🚫 إلغاء حجوزات — نهار، شهر، أو نهارات بتنقّيها</summary>
     <div class="cxsc chips" id="cxScope"><button type="button" class="chip" data-sc="day" aria-pressed="true">النهار الفاتح عليه فوق</button><button type="button" class="chip" data-sc="month" aria-pressed="false">شهر كامل</button><button type="button" class="chip" data-sc="pick" aria-pressed="false">نهارات بنقّيها</button></div>
     <div id="cxScMonth" hidden><input type="month" id="cxMonth" style="max-width:200px;margin-top:8px"></div>
@@ -273,6 +273,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
     </div>
     <div class="pane listpane">
       <h3 class="ph">📋 الحجوزات <span class="mut" id="rCount" style="font-size:13px;font-weight:600"></span></h3>
+      <div class="rtool inlist"><div class="chips" id="rFilt"></div><div class="addmid"><button class="btn pri" id="addRes">+ حجز تلفون</button></div></div>
       <div class="list" id="rList"></div>
     </div>
   </div>
