@@ -123,6 +123,7 @@ select:disabled{opacity:.45}
 .mvtop{position:sticky;top:0;z-index:6;background:#140d09;margin:-4px -4px 8px;padding:8px 4px 4px;border-bottom:1px solid #3a2a20}.mvtop .cxhead{margin-bottom:6px}.mvcats{margin:0}.mvmenu .item{grid-template-columns:1fr auto}
 .mvwrap{position:relative}.mvarr{position:absolute;top:34%;z-index:2;width:32px;height:32px;border-radius:50%;border:2px solid var(--yel);background:rgba(20,13,9,.92);color:var(--yel);font:800 20px/1 Outfit,sans-serif;cursor:pointer;display:grid;place-items:center}.mvarr.r{right:-6px}.mvarr.l{left:-6px}.mvcats{padding-inline:22px}@media(min-width:700px){.mvcats{flex-wrap:wrap;justify-content:center;overflow:visible;padding-inline:0;gap:8px 10px}.mvcats .cat{width:82px}.mvcats .badge{width:62px;height:62px}.mvarr{display:none}}
 .pnote{display:block;margin:4px 2px 0;font-size:12px;color:#b8a898}
+.delbox{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:16px;border:2px solid #E5391B;background:linear-gradient(135deg,rgba(229,57,27,.16),rgba(255,106,26,.06))}.delbox .dlt{flex:1;display:flex;flex-direction:column;gap:2px}.delbox .dlt b{font-size:17px;color:var(--yel)}.delbox .dlt span{font-size:13px;opacity:.9}.dlbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#E5391B;color:#fff;font-weight:800;text-decoration:none}.dlbtn.big{display:flex;width:100%;min-height:52px;font-size:17px;margin:8px 0}.totf{margin:10px 0;padding:12px;border-radius:14px;border:1px dashed #E5391B;background:rgba(229,57,27,.06)}.totf p{margin:0 0 4px;font-weight:600}.totf small{opacity:.8}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -134,6 +135,7 @@ select:disabled{opacity:.45}
 <button class="tab" role="tab" id="t-res" aria-selected="false" data-en="Book a table">حجز طاولة</button>
 </div></nav>
 <main class="wrap">
+<div class="delbox" id="delBox" hidden><div class="dlt"><b data-en="Want it delivered? 🛵">بدك دليفري؟ 🛵</b><span data-en="We deliver with Toters">منوصّلك عبر توترز</span></div><a class="dlbtn" id="delLink" href="#" target="_blank" rel="noopener" data-en="Order on Toters">اطلب عتوترز</a></div>
 <p class="closed" id="taClosed" hidden data-en="Take-away is closed right now. You can still browse the menu.">التيك أواي مسكّر هلّق. فيك تتطلّع عالمنيو، وجرّب بعدين.</p>
 <div class="roff" id="resClosed" hidden><div class="ro-ic">🗓️</div><b data-en="Online booking isn’t open yet">الحجز أونلاين بعد ما فتح</b><p data-en="To book a table now, call us or send us a WhatsApp and we’ll sort it out for you.">لتحجز طاولة هلّق، اتصل فينا أو ابعتلنا واتساب ومنرتّبلك ياها.</p><div class="bgbtns"><a href="tel:+9613338711" data-en="📞 Call">📞 اتصل</a><a href="https://wa.me/9613338711" target="_blank" rel="noopener" data-en="💬 WhatsApp">💬 واتساب</a></div></div>
 <section id="resIntro" class="panel" hidden>
@@ -162,11 +164,14 @@ select:disabled{opacity:.45}
 <section class="panel" id="form" hidden>
 <h3 id="fTitle"></h3>
 <div id="delF">
+<div id="howBox" hidden><label data-en="How do you want it?">كيف بدك ياه؟</label><div class="chips how" id="how"><button type="button" class="chip" aria-pressed="true" data-v="pick" data-en="🥡 I'll pick it up">🥡 بمرق باخدو</button><button type="button" class="chip" aria-pressed="false" data-v="del" data-en="🛵 Delivery">🛵 دليفري لعندي</button></div></div>
+<div id="totF" class="totf" hidden><p data-en="Delivery is done with Toters: you place the order in the Toters app, same Qahwetna menu.">الدليفري منعملو مع توترز: الطلب بيصير من تطبيق توترز، وقهوتنا هونيك بنفس المنيو.</p><a class="dlbtn big" id="delLink2" href="#" target="_blank" rel="noopener" data-en="🛵 Open Qahwetna on Toters">🛵 افتح قهوتنا على توترز</a><small data-en="What you picked here stays saved, so you know what to order there.">اللي نقّيتو هون بيضلّ محفوظ، لتعرف شو تطلب هونيك.</small></div>
+<div id="pickF">
 <label for="dName"><span data-en="Name">الاسم</span> <span style="color:var(--org)">*</span></label><input id="dName" autocomplete="name">
 <label for="dPhone"><span data-en="Phone number">رقم التلفون</span> <span style="color:var(--org)">*</span></label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 123 456" class="num" style="text-align:right"><small class="pnote" data-en="We receive your number so we can contact you about your order.">رقمك بيوصلنا لنقدر نتواصل معك بخصوص طلبك.</small>
 <label for="dTime" data-en="When will you pick it up?">إيمتى بتجي تاخدو؟</label><select id="dTime"></select>
 <p class="note" data-en="You pay when you pick up the order.">بتدفع لما تستلم الطلب من المحل.</p>
-</div>
+</div></div>
 <div id="resF" hidden>
 <label for="rDate"><i class="sn">1</i><span data-en="Day">النهار</span></label><input id="rDate" type="date">
 <div class="row2"><div><label for="rTime"><i class="sn">2</i><span data-en="From">من الساعة</span></label><select id="rTime"></select></div><div><label for="rTo"><i class="sn">3</i><span data-en="Until (approx.)">لحدّ الساعة (تقريباً)</span></label><select id="rTo"></select></div></div>
@@ -282,7 +287,7 @@ $("q").addEventListener("input",renderMenu);
 function setMode(m){
   mode=m;$("t-del").setAttribute("aria-selected",m==="del");$("t-res").setAttribute("aria-selected",m==="res");
   $("resIntro").hidden=true;["cats","q","menu"].forEach(id=>$(id).hidden=m==="res");$("delF").hidden=m!=="del";$("resF").hidden=m!=="res";
-  $("tail").hidden=m==="res";
+  $("tail").hidden=m==="res";if(typeof showDel==="function")showDel();
   $("fTitle").textContent=m==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
   $("send").textContent=m==="del"?E("بعت الطلب عالواتساب","Send order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=m==="res"||(SHOP.taOpen&&openNow());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
@@ -645,7 +650,7 @@ renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClos
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
 if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
   if(r.menu&&r.menu.length){MENU=r.menu;renderCats();renderMenu();renderBar()}
-  fillFrom();fillTo();$("taClosed").hidden=mode==="res"||SHOP.taOpen&&openNow()&&RU(new Date().toISOString().slice(0,10)).ta;showHours();$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
+  fillFrom();fillTo();$("taClosed").hidden=mode==="res"||SHOP.taOpen&&openNow()&&RU(new Date().toISOString().slice(0,10)).ta;showHours();showDel();$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
 
 // after "Open WhatsApp": start fresh, so coming back shows an empty form
 $("wa").addEventListener("click",()=>{setTimeout(()=>{
@@ -698,6 +703,14 @@ $("mvBack").onclick=$("mvBook").onclick=()=>{$("mvBox").hidden=true;$("mvBody").
 const VID=(()=>{let v="";try{v=localStorage.getItem("a7w-vid")||""}catch(e){}if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("a7w-vid",v)}catch(e){}}return v})();
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);for(const k of["qr","ig","fb","tt","wa"])if(q.has(k))return k;return q.get("src")||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):"")}catch(e){return""}})();
 const TR={};
+// 🛵 delivery goes through Toters: the owner puts the Toters link in the admin
+var HOW;
+function delUrl(){const u=String(SHOP.totersUrl||"").trim();return SHOP.delOn!==false&&/^https:\/\//.test(u)?u:""}
+function showDel(){const u=delUrl();if(!u||!HOW)HOW="pick";$("delBox").hidden=!u||mode!=="del";$("howBox").hidden=!u;["delLink","delLink2"].forEach(i=>{$(i).href=u||"#"});
+  $("pickF").hidden=HOW!=="pick";$("totF").hidden=HOW!=="del";$("tail").hidden=mode==="res"||HOW==="del";$("err").textContent="";
+  document.querySelectorAll("#how .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===HOW)))}
+$("how").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;HOW=c.dataset.v;showDel()};
+["delLink","delLink2"].forEach(i=>$(i).addEventListener("click",()=>track("toters")));
 function track(ev,extra){if(!GAS||!GAS.trackVisit)return;const pg=mode==="del"?"ta":"res";if(ev!=="lead"&&TR[ev+pg])return;TR[ev+pg]=1;
   try{GAS.withSuccessHandler(()=>{}).withFailureHandler(()=>{}).trackVisit(Object.assign({vid:VID,page:pg,ev,src:SRC},extra||{}))}catch(e){}}
 setTimeout(()=>track("visit"),400);
