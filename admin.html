@@ -157,7 +157,12 @@ body.staff .split{grid-template-columns:minmax(0,1fr)!important}.ssetmap .planbo
 .cnote{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;padding:0 0 8px;font-size:12.5px;color:var(--mut);border-bottom:1px dashed #3a2a20}.cnote input{flex:1;padding:6px 8px;font-size:13px}
 .btn.sure,button.sure{background:#ff9d2e!important;color:#1C0F0A!important;border-color:#ff9d2e!important;font-weight:800;animation:pulse 1.2s infinite}
 .fh{cursor:pointer;user-select:none}.fh::after{content:"▾";display:inline-block;margin-inline-start:8px;font-size:.85em;opacity:.7;transition:transform .2s}.fh.folded::after{transform:rotate(90deg)}
-.fold>:not(.fhead){display:none!important}.fhid{display:none!important}.fold{padding-bottom:10px!important}
+.fold>:not(.fhead){display:none!important}
+#v-set>h3.fh,#v-set .lnkbox>h3.fh,#v-set .spbox>h3.fh,#v-set .pdfbox>h3.fh,#v-set .statbox>summary{display:flex;align-items:center;justify-content:space-between;margin:8px 0 0!important;padding:12px 14px!important;border-radius:14px;border:1px solid var(--line);background:#17100b;font-size:16px}
+#v-set>h3.fh::after,#v-set .lnkbox>h3.fh::after,#v-set .spbox>h3.fh::after,#v-set .pdfbox>h3.fh::after{content:"▾";font-size:18px;opacity:.9}
+#v-set>h3.fh:not(.folded){background:#2a1a10;border-color:var(--yel);border-bottom-left-radius:0;border-bottom-right-radius:0}
+#v-set .statbox:not([open]){padding:0!important;border:0!important;background:none!important}#v-set .statbox>summary{list-style:none;color:#9fd0ff}#v-set .statbox>summary::-webkit-details-marker{display:none}#v-set .statbox>summary::after{content:"◂";font-size:16px}#v-set .statbox[open]>summary::after{content:"▾"}
+#v-set .lnkbox.fold,#v-set .spbox.fold,#v-set .pdfbox.fold{padding:0!important;border:0!important;background:none!important;margin-bottom:0!important}.fhid{display:none!important}.fold{padding-bottom:10px!important}
 .spbox h4{margin:12px 0 2px;color:#c9b8ff;font-size:14px}.who{font-size:12px;color:#cdb9a3;margin-inline-start:auto;white-space:nowrap}#logout2{padding:4px 10px}
 /* bookings: tables on the left, list on the right, each in its own framed panel */
 .split{direction:ltr}.split>.pane{direction:rtl;min-width:0}
@@ -315,7 +320,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
 <!-- settings -->
 <section id="v-set" hidden>
   <div id="ownGates" class="owngates"></div>
-  <details class="statbox owneronly" id="statBox" open><summary>👀 مين فات عالموقع</summary>
+  <details class="statbox owneronly" id="statBox"><summary>👀 مين فات عالموقع</summary>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><div class="chips" id="stRng"></div><button type="button" class="btn sm" id="stRef">🔄 حدّث</button></div>
     <div id="stBody"><p class="mut">…</p></div>
     <h4 style="margin:14px 0 4px">✍️ بلّشوا وما كفّوا</h4>
@@ -1306,8 +1311,9 @@ $("reset").onclick=e=>{if(!confirmInline(e.target))return;DB=seed();draft=null;p
 /* ---------- every box / section folds and opens with one tap on its title (remembered on this device) ---------- */
 const FBOX=".lnkbox,.spbox,.pdfbox,.topbox,.discbox,.tgbox,.dayspane,.listpane,.statbox";
 const foldKey=h=>"a7w-fold:"+h.textContent.replace(/\s+/g," ").trim().slice(0,40);
-function foldGet(h){try{return localStorage.getItem(foldKey(h))==="1"}catch(e){return false}}
-function foldSet(h,v){try{v?localStorage.setItem(foldKey(h),"1"):localStorage.removeItem(foldKey(h))}catch(e){}}
+const inSet=h=>!!h.closest("#v-set");
+function foldGet(h){let v=null;try{v=localStorage.getItem(foldKey(h))}catch(e){}return v===null?inSet(h):v==="1"}
+function foldSet(h,v){try{localStorage.setItem(foldKey(h),v?"1":"0")}catch(e){}}
 function foldApply(h,v){h.classList.toggle("folded",v);h.setAttribute("aria-expanded",String(!v));
   if(h.dataset.fold==="box"){const c=h.closest(FBOX);if(c)c.classList.toggle("fold",v)}
   else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".owngates,.statbox,.lnkbox,.spbox,.pdfbox,.savebar")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
