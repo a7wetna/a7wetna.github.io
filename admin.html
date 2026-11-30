@@ -430,7 +430,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <fieldset class="fbox c2"><legend>👥 كم شخص والحالة</legend>
     <div class="row"><div class="sp"><label for="fPpl">عدد الأشخاص</label><input type="number" id="fPpl" min="1" max="70" value="2" class="num"></div><div class="sp"><label for="fSt">الحالة</label><select id="fSt"><option value="conf">حجز مؤكد</option><option value="new">طلب حجز</option></select></div></div></fieldset>
   <fieldset class="fbox c3"><legend>🍽 الأكل والمناسبة</legend>
-    <label>نوع الأكل <span style="color:var(--org)">*</span></label><div class="chips" id="fMeal"><button type="button" class="chip" aria-pressed="false" data-v="فورمول">فورمول</button><button type="button" class="chip" aria-pressed="false" data-v="ألا كارت">ألا كارت</button></div><p class="mut" id="fMealHint" hidden style="margin:4px 0 0;color:#ffb38a">الفورمول من 4 أشخاص وطالع.</p>
+    <label>نوع الأكل <span style="color:var(--org)">*</span></label><div class="chips" id="fMeal"><button type="button" class="chip" aria-pressed="false" data-v="فورمول">فورمول</button><button type="button" class="chip" aria-pressed="false" data-v="ألا كارت">ألا كارت</button></div><p class="mut" id="fMealHint" hidden style="margin:4px 0 0;color:#ffb38a">الفورمول لـ 4 أشخاص على الأقل.</p>
     <label>المناسبة (اختياري)</label><div class="chips" id="fOcc"><button type="button" class="chip" aria-pressed="false" data-v="عيد ميلاد">عيد ميلاد</button><button type="button" class="chip" aria-pressed="false" data-v="سهرة عيلة">سهرة عيلة</button><button type="button" class="chip" aria-pressed="false" data-v="سهرة رفقة">سهرة رفقة</button><button type="button" class="chip" aria-pressed="false" data-v="شغل">شغل</button><button type="button" class="chip" aria-pressed="false" data-v="خطبة">خطبة</button><button type="button" class="chip" aria-pressed="false" data-v="other">غير شي…</button></div><input id="fOccOther" hidden placeholder="شو المناسبة؟" style="margin-top:6px"></fieldset>
   <fieldset class="fbox c4"><legend>🧑 الزبون</legend>
     <label for="fName">الاسم <span style="color:var(--org)">*</span></label><input id="fName">
@@ -1169,7 +1169,7 @@ $("fOk").onclick=()=>{
   const p=+$("fPpl").value,name=$("fName").value.trim(),busy=fConflicts();
   const cap=[...fSel].reduce((a,n)=>a+SPOTS[n].cap,0);
   const meal=fPick("fMeal"),occ=fPick("fOcc")==="other"?$("fOccOther").value.trim():fPick("fOcc");
-  let err=!name?"اكتب الاسم.":!(p>=1)?"حدّد عدد الأشخاص.":!meal?"اختار نوع الأكل: فورمول أو ألا كارت.":meal==="فورمول"&&p<4?"الفورمول من 4 أشخاص وطالع.":[...fSel].some(n=>busy.has(n))?"في طاولة محجوزة بهالوقت.":fSel.size&&cap<p?`الطاولات بيساعوا ${cap} بس.`:"";
+  let err=!name?"اكتب الاسم.":!(p>=1)?"حدّد عدد الأشخاص.":!meal?"اختار نوع الأكل: فورمول أو ألا كارت.":meal==="فورمول"&&p<4?"الفورمول لـ 4 أشخاص على الأقل.":[...fSel].some(n=>busy.has(n))?"في طاولة محجوزة بهالوقت.":fSel.size&&cap<p?`الطاولات بيساعوا ${cap} بس.`:"";
   if(err){$("fErr").textContent=err;return}
   if(!confirmInline($("fOk"),editing?"💾 أكيد بدك تحفظ التعديل؟":"💾 أكيد بدك تحفظ الحجز؟"))return;
   const rec={date:$("fDate").value,time:$("fTime").value,to:$("fTo").value,tables:[...fSel].sort((a,b)=>a-b),people:p,name,phone:$("fPhone").value.trim(),status:$("fSt").value,note:$("fNote").value.trim(),meal,occ,pay:$("fPay").value.trim()};
@@ -1266,7 +1266,7 @@ function renderSet(){const s=DB.settings;setTimeout(renderDB);renderSecGate();if
   const today=ymd(new Date());$("todayHol").setAttribute("aria-checked",s.todayHoliday===today);
   const durOpt=(v,lim)=>`<option value="0"${!v?" selected":""}>🔓 مفتوح</option>`+[60,90,120,150,180,210,240,270,300].filter(m=>!lim||m<=lim).map(m=>`<option value="${m}"${m===v?" selected":""}>${m/60} س</option>`).join("");
   const row=(lbl,k,cell)=>`<tr><td>${lbl}</td><td>${cell("normal",k)}</td><td>${cell("holiday",k)}</td></tr>`;
-  const num=(set,k)=>{const v=+s.rules[set][k]||1;let o=`<option value="1"${v<=1?" selected":""}>🔓 مفتوح</option>`;for(let n=2;n<=20;n++)o+=`<option value="${n}"${v===n?" selected":""}>${n} أشخاص وطالع</option>`;return`<select data-rule="${set}:${k}" class="minsel">${o}</select>`};
+  const num=(set,k)=>{const v=+s.rules[set][k]||1;let o=`<option value="1"${v<=1?" selected":""}>🔓 مفتوح</option>`;for(let n=2;n<=20;n++)o+=`<option value="${n}"${v===n?" selected":""}>${n} أشخاص على الأقل</option>`;return`<select data-rule="${set}:${k}" class="minsel">${o}</select>`};
   const dur=(set,k)=>`<select data-rule="${set}:${k}">${durOpt(s.rules[set][k])}</select>`;
   const tm=(set,k)=>`<input type="time" value="${s.rules[set][k]}" data-rule="${set}:${k}" style="max-width:110px">`;
   const sw=(set,k)=>`<button class="tg" role="switch" aria-checked="${!!s.rules[set][k]}" data-rulesw="${set}:${k}" style="margin:auto"><span class="sw"></span></button>`;
