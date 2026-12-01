@@ -198,6 +198,13 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 .homebtn{top:10px}
 html{scroll-padding-top:var(--topH)}
 .tblbadge{margin:6px auto 0;display:table;padding:4px 16px;border-radius:999px;background:var(--yel);color:#1C0F0A;font:800 17px Cairo,sans-serif;box-shadow:0 0 14px rgba(255,201,60,.4)}
+.sgate{margin:10px 12px 18px}.sgbox{background:linear-gradient(160deg,#16201f,#0d0a08);border:2px solid #2EC4B6;border-radius:20px;padding:18px 16px;text-align:center;box-shadow:0 0 22px rgba(46,196,182,.18)}
+.sgic{font-size:42px;line-height:1;margin-bottom:6px}.sgic.spin{animation:sgp 1.4s ease-in-out infinite}@keyframes sgp{50%{transform:scale(1.15)}}
+.sgbox>b{display:block;font-size:19px;color:#bff3ee;margin-bottom:4px}.sgbox p{margin:4px 0 10px;color:var(--mut);font-size:14.5px}.sgbox label{display:block;text-align:start;margin:10px 0 4px;font-weight:700}
+.sgbox input{width:100%}.sgnum{font-size:28px!important;text-align:center!important;font-weight:800;height:58px}
+.sgbtn{display:block;width:100%;margin-top:14px;min-height:54px;border:0;border-radius:16px;background:linear-gradient(90deg,#2EC4B6,#1fa396);color:#04201d;font:800 18px Cairo,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(46,196,182,.3)}.sgbtn:disabled{opacity:.6}
+.sgcx{margin-top:6px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid #555;background:transparent;color:var(--mut);font:700 14px Cairo,sans-serif;cursor:pointer}.sgno{color:#ff8a7a!important;font-weight:700}
+.tblbadge small{font-weight:700;opacity:.8}
 </style></head><body>
 <div class="topfix"><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -372,7 +379,7 @@ const discAmt=()=>Math.round(sub()*taDisc())/100;
 const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
-function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&!!HOW&&$("form").hidden&&(howOpen());B.hidden=!show;
+function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&!!HOW&&$("form").hidden&&(howOpen())&&(HOW!=="self"||selfPass());B.hidden=!show;
   const HL=HOW==="self"?tblTxt():HOW==="del"?"🛵 "+E("دليفري","Delivery"):"🥡 "+E("تيك أواي","Take-away");
   if(show&&!cnt){B.innerHTML=`<div class="bhd bempty"><span>🧾 ${E("طلبك","Your order")} · <b class="bhow">${HL}</b></span><b class="num">$0.00</b></div><div class="bemp">${E("بعد ما زدت شي. اضغط + جنب الصنف ليطلع هون.","Nothing yet. Press + next to a dish to add it here.")}</div>`;return}
   if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} · <b class="bhow">${HL}</b> <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button><button type="button" class="bclr" data-clr>🗑️ ${E("امسح الكل","Clear all")}</button>`+
@@ -712,7 +719,7 @@ $("send").onclick=()=>{
   if(mode==="del"&&!(howOpen()))err=HOW==="del"?E("الدليفري مسكّر هلّق.","Delivery is closed right now."):E("التيك أواي مسكّر هلّق.","Take-away is closed right now.");
   else if(mode==="res"&&!SHOP.resOpen)err=E("الحجز من الموقع مسكّر هلّق، اتصل فينا.","Online booking is closed right now, please call us.");
   if(err){}else if(mode==="del"&&HOW==="self"){
-    if(!TBL||!TKEY)err=E("ما عرفنا رقم الطاولة. امسح الـ QR يلي عالطاولة من جديد.","We could not read the table number. Scan the QR on your table again.");
+    if(!selfPass())err=E("خلص الإذن. ابعت طلب جديد لرقم الطاولة.","Your pass ended. Send a new request for your table.");
     else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
     m=["🪑 طاولة "+TBL+" · اطلب بنفسك — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order].concat($("dName").value.trim()?["",`الاسم: ${$("dName").value.trim()}`]:[]);
   }else if(mode==="del"){
@@ -784,10 +791,14 @@ $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-
 // one page per link: "res" = booking only, "ta" = take-away only, "" = both (with tabs)
 // 🪑 Self Order: a customer sitting at a table orders from their phone (QR on the table → ?t=7)
 const SELF=("self"==="self")||/[?&]p=self\b/.test(location.search);
-const TBL=(()=>{try{const t=new URLSearchParams(location.search).get("t")||"";return /^\d{1,3}$/.test(t)?t:""}catch(e){return ""}})();
+// the pass we get once the restaurant approves the table (valid 1 hour), kept on this phone
+let SP=(()=>{try{const p=JSON.parse(localStorage.getItem("a7w-self")||"null");return p&&p.exp>Date.now()?p:null}catch(e){return null}})();
+let TBL=SP?SP.table:"";
 function selfOpenNow(){return !!(SHOP.selfOpen===true&&openNow())}
 function howOpen(){return HOW==="self"?selfOpenNow():HOW==="del"?delOpenNow():taOpenNow()}
-const TKEY=(()=>{try{const k=new URLSearchParams(location.search).get("k")||"";return /^[A-Za-z0-9]{3,12}$/.test(k)?k:""}catch(e){return ""}})();
+let TKEY=SP?SP.token:"";
+const selfPass=()=>!!(SP&&SP.exp>Date.now());
+let SREQ=(()=>{try{return JSON.parse(sessionStorage.getItem("a7w-sreq")||"null")}catch(e){return null}})(),STIMER=0;
 const tblTxt=()=>TBL?E("🪑 طاولة "+TBL,"🪑 Table "+TBL):E("🪑 طاولة ؟","🪑 Table ?");
 const PAGE=(()=>{const v="self";if(/^(res|ta|self)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta|self)$/.test(q))return q}catch(e){}return ""})();
 if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":PAGE==="self"?"اطلب بنفسك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":PAGE==="self"?"Self Order":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":PAGE==="self"?"قهوتنا — اطلب بنفسك":"قهوتنا — تيك أواي";if(PAGE==="self"){HOW="self";document.body.classList.add("one-ta","selfpg");pt.insertAdjacentHTML("afterend",`<p class="tblbadge" id="tblBadge">${tblTxt()}</p>`)}}
@@ -884,13 +895,35 @@ function showDel(){if(HOW==="self"){showSelf();return}const ta=mode==="del",tOk=
   const dl=HOW==="del";$("dTimeL").textContent=dl?E("إيمتى بدك ياه يوصل؟","When should it arrive?"):E("إيمتى بتجي تاخدو؟","When will you pick it up?");
   $("payNote").textContent=dl?E("بتدفع لما يوصلك الطلب.","You pay when the order arrives."):E("بتدفع لما تستلم الطلب من المحل.","You pay when you pick up the order.");
   if($("fTitle")&&ta)$("fTitle").textContent=dl?E("تفاصيل الدليفري 🛵","Delivery details 🛵"):E("تفاصيل التيك أواي 🥡","Take-away details 🥡")}
-function showSelf(){const ok=selfOpenNow();$("howTop").hidden=true;$("howOn").hidden=true;["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=false});
+function showSelf(){const ok=selfOpenNow(),pass=selfPass();$("howTop").hidden=true;$("howOn").hidden=true;
+  let G=$("selfGate");if(!G){G=document.createElement("section");G.id="selfGate";G.className="sgate";($("tblBadge")||$("pageTitle")).after(G)}
+  G.hidden=pass;if(!pass)renderGate(ok);["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=!pass});if($("tblBadge")){$("tblBadge").hidden=!pass;$("tblBadge").innerHTML=tblTxt()+(pass?` <small>· ${E("لحدّ","until")} ${new Date(SP.exp).toTimeString().slice(0,5)}</small>`:"")}
   $("taClosed").hidden=ok;if(!ok)$("taClosed").textContent=E("الطلب من الطاولة مسكّر هلّق. فيك تتطلّع عالمنيو، واطلب من الجرسون.","Ordering from the table is closed right now. You can browse the menu and order from the waiter.");
   $("howBox").hidden=true;$("totF").hidden=true;$("pickF").hidden=false;$("tail").hidden=false;$("err").textContent="";
   ["dPhone","dAddr","dLoc","dLocS","dPay","dChange","dTime","dTimeL","payNote"].forEach(i=>{const x=$(i);if(!x)return;x.hidden=true;const l=document.querySelector(`label[for="${i}"]`);if(l)l.hidden=true;const n=x.nextElementSibling;if(n&&n.classList&&n.classList.contains("pnote")&&i==="dPhone")n.hidden=true});
   const pl=[...$("pickF").querySelectorAll("label")].find(l=>!l.htmlFor&&$("dPay")&&l.nextElementSibling===$("dPay"));if(pl)pl.hidden=true;
   const nl=document.querySelector('label[for="dName"]');if(nl)nl.innerHTML=E("اسمك (اختياري)","Your name (optional)");
   if($("fTitle"))$("fTitle").textContent=E(tblTxt()+" · اطلب بنفسك","Self Order · "+tblTxt())}
+function renderGate(open){const G=$("selfGate");if(!G)return;
+  if(!open){G.innerHTML=`<div class="sgbox"><div class="sgic">🪑</div><b>${E("«اطلب بنفسك» مسكّرة هلّق","Self Order is closed right now")}</b><p>${E("فيك تتطلّع عالمنيو تحت، واطلب من الجرسون.","You can browse the menu below and order from the waiter.")}</p></div>`;["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=false});return}
+  if(SREQ&&SREQ.state==="wait"){G.innerHTML=`<div class="sgbox"><div class="sgic spin">⏳</div><b>${E("ناطرين موافقة المطعم…","Waiting for the restaurant to approve…")}</b><p>${E("طلبنا إذن لـ","We asked for")} <b class="num">${E("طاولة","table")} ${SREQ.table}</b>. ${E("بس يوافقوا بينفتحلك المنيو هون لحالو.","Once they approve, the menu opens here by itself.")}</p><button type="button" class="sgcx" id="sgCx">${E("✕ إلغي واكتب رقم تاني","✕ Cancel, use another number")}</button></div>`;return}
+  const msg=SREQ&&SREQ.state==="no"?`<p class="sgno">${E("ما انقبل الطلب. اسأل الجرسون، وتأكّد من رقم الطاولة.","The request was not approved. Ask the waiter and check the table number.")}</p>`:SREQ&&SREQ.state==="expired"?`<p class="sgno">${E("خلصت الساعة. ابعت طلب جديد إذا بدّك تطلب كمان.","Your hour is over. Send a new request to order again.")}</p>`:"";
+  G.innerHTML=`<div class="sgbox"><div class="sgic">🪑</div><b>${E("قاعد عنّا؟ اطلب من تلفونك","Sitting with us? Order from your phone")}</b><p>${E("اكتب رقم طاولتك، ومنوافقلك من المطعم. بعدها فيك تطلب ساعة كاملة.","Type your table number and we approve it from the restaurant. Then you can order for one hour.")}</p>${msg}
+    <label for="sgT">${E("رقم الطاولة","Table number")} <span style="color:var(--org)">*</span></label><input id="sgT" type="number" inputmode="numeric" min="1" max="999" class="num sgnum" placeholder="7">
+    <label for="sgN">${E("اسمك (اختياري)","Your name (optional)")}</label><input id="sgN" maxlength="40">
+    <button type="button" class="sgbtn" id="sgGo">📩 ${E("اطلب الإذن","Ask to order")}</button><p class="err" id="sgErr"></p></div>`}
+function sgPoll(){clearTimeout(STIMER);if(!SREQ||SREQ.state!=="wait"||!GAS)return;STIMER=setTimeout(()=>{GAS.withSuccessHandler(r=>{if(!SREQ)return;const st=r&&r.status;
+    if(st==="ok"){SP={table:r.table,token:r.token,exp:r.exp};try{localStorage.setItem("a7w-self",JSON.stringify(SP))}catch(e){}TBL=SP.table;TKEY=SP.token;SREQ=null;try{sessionStorage.removeItem("a7w-sreq")}catch(e){}showSelf();renderMenu();renderBar();if(navigator.vibrate)navigator.vibrate(120);return}
+    if(st==="no"||st==="expired"||st==="gone"){SREQ.state=st==="no"?"no":"expired";try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(e){}showSelf();return}sgPoll()}).withFailureHandler(()=>sgPoll()).selfStatus({id:SREQ.id,secret:SREQ.secret})},3500)}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#sgCx")){SREQ=null;try{sessionStorage.removeItem("a7w-sreq")}catch(_){}clearTimeout(STIMER);showSelf();return}
+  if(!e.target.closest("#sgGo"))return;const t=String($("sgT").value||"").replace(/\D/g,"");if(!t||+t<1){$("sgErr").textContent=E("اكتب رقم الطاولة.","Type the table number.");return}
+  if(!GAS){$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.");return}
+  const b=$("sgGo");b.disabled=true;b.textContent=E("لحظة…","One moment…");
+  GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){SREQ={id:r.id,secret:r.secret,table:t,state:"wait"};try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(_){}showSelf();sgPoll();return}
+    $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("اطلب الإذن","Ask to order")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("اطلب الإذن","Ask to order");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,name:$("sgN").value.trim()})});
+// the hour ran out while ordering → back to the request screen
+setInterval(()=>{if(HOW==="self"&&SP&&SP.exp<=Date.now()){SP=null;TBL="";TKEY="";try{localStorage.removeItem("a7w-self")}catch(e){}SREQ={state:"expired"};showSelf();renderBar()}},20000);
 function setHow(v){if(SELF)v="self";HOW=v;try{sessionStorage.setItem("a7w-how",v)}catch(e){}showDel();renderMenu();renderBar();window.__spy&&window.__spy()}
 $("hbPick").onclick=()=>{setHow("pick");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
 $("hbDel").onclick=()=>{setHow("del");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
