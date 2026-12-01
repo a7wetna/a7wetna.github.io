@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قهوتنا — الأدمن</title><meta name="description" content=""><meta property="og:type" content="website"><meta property="og:site_name" content="قهوتنا"><meta property="og:title" content="قهوتنا — الأدمن"><meta property="og:description" content=""><meta name="robots" content="noindex"><meta property="og:image" content="https://a7wetna.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://a7wetna.github.io/admin"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120b07"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<title>قهوتنا — الأدمن</title><meta name="description" content=""><meta property="og:type" content="website"><meta property="og:site_name" content="قهوتنا"><meta property="og:title" content="قهوتنا — الأدمن"><meta property="og:description" content=""><meta name="robots" content="noindex"><meta property="og:image" content="https://a7wetna.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://a7wetna.com/admin"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120b07"><link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Admin for the owner: same lit-sign brand, but calm and dense, built for one hand on a phone during service */
@@ -585,7 +585,7 @@ let stRange="today";
 function stDates(){const t=ymd(new Date());if(stRange==="yest"){const y=addDays(t,-1);return[y,y]}if(stRange==="7")return[addDays(t,-6),t];if(stRange==="month")return[t.slice(0,8)+"01",t];return[t,t]}
 function renderStats(){if(ROLE!=="owner"||!$("stRng"))return;
   $("stRng").innerHTML=[["today","اليوم"],["yest","امبارح"],["7","آخر 7 أيام"],["month","هالشهر"]].map(([k,l])=>`<button type="button" class="chip" data-st="${k}" aria-pressed="${stRange===k}">${l}</button>`).join("");
-  if(!GA){$("stBody").innerHTML='<p class="mut">الأرقام بتطلع على الموقع الحقيقي (a7wetna.github.io/admin).</p>';$("stLeads").innerHTML="";return}
+  if(!GA){$("stBody").innerHTML='<p class="mut">الأرقام بتطلع على الموقع الحقيقي (a7wetna.com/admin).</p>';$("stLeads").innerHTML="";return}
   $("stBody").innerHTML='<p class="mut">عم جيب الأرقام…</p>';const[f,t]=stDates();
   call("adminStats",TOK,f,t).then(r=>{const R0=(r&&r.rows)||[],sum=k=>R0.reduce((a,x)=>a+x[k],0);
     const pg=p=>p==="ta"?"🥡 تيك أواي":"🪑 حجز",dd=d=>DTXT(d);
@@ -1295,7 +1295,7 @@ const dirty=()=>JSON.stringify(draft)!==JSON.stringify(DB.menu);
 let GURL="";const qrLogo=new Image();qrLogo.src=document.querySelector("img[alt='قهوتنا']")?.src||"";
 function copyTxt(t){const ok=()=>toast("انسخ اللينك ✓");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();
   function fb(){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("ما زبط النسخ، انسخو بإيدك")}a.remove()}}
-const PUB="https://a7wetna.github.io";   // our own page: logo when shared, works on phones with 2 Google accounts
+const PUB="https://a7wetna.com";   // our own page: logo when shared, works on phones with 2 Google accounts
 function renderLinks(){if(!$("lnkRows"))return;const alt=(DB.settings.linkAlt||"").trim(),res=PUB,ta=PUB+"/ta";
   const row=(t,u)=>`<div class="lnkrow"><b>${t}</b>${u?`<code>${esc(u)}</code>`:`<span class="mut" style="flex:1">رح يطلع بعد الربط على Google</span>`}${u?`<button class="btn sm" type="button" data-copy="${esc(u)}">📋 نسخ</button>`:""}</div>`;
   $("lnkRows").innerHTML=(alt?row("🌐 الدومين",alt):"")+row("🪑 حجز طاولات",res)+row("🥡 تيك أواي",ta)+row("👑 الأدمن",PUB+"/admin")+(GURL?`<details style="margin-top:6px"><summary class="mut" style="cursor:pointer;font-size:12.5px">لينكات Google (احتياط)</summary>${row("حجز",GURL+"?p=res")}${row("أدمن",GURL+"?page=admin")}</details>`:"");
