@@ -169,6 +169,7 @@ select:disabled{opacity:.45}
 .bls{padding:0 8px 4px}.bl{font-size:12px;padding:3px 0;gap:2px}.bl .bp{font-size:11.5px}.bl .b2{gap:5px}
 .bqty button{width:24px;height:24px;font-size:14px}.bqty b{font-size:12.5px;min-width:18px}
 .bill input.bnote{height:24px!important;font-size:11px!important;padding:0 6px!important}.bl .bx{width:24px;height:24px;font-size:11px}
+.bgo{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 16px);margin:6px 8px 8px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#FF6A1A,#E5391B);color:#fff;font:800 15px Cairo,sans-serif;cursor:pointer}.bgo b{font:800 15px Outfit,sans-serif}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -333,17 +334,18 @@ function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del
   if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
       <div class="b2"><span class="bqty"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><b class="num" aria-label="${E("الكمية","Quantity")}">${l.n}</b><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button></span>
-      <input class="bnote" data-note="${l.k}" value="${esc(l.note)}" maxlength="80" placeholder="${E("📝 ملاحظة (مثلاً: بلا بصل)","📝 Note (e.g. no onions)")}"><button type="button" class="bx" data-rm="${l.k}" aria-label="${E("شيلو من الطلب","Remove")}">✕</button></div></div>`).join("")}</div>`:"");
+      <input class="bnote" data-note="${l.k}" value="${esc(l.note)}" maxlength="80" placeholder="${E("📝 ملاحظة (مثلاً: بلا بصل)","📝 Note (e.g. no onions)")}"><button type="button" class="bx" data-rm="${l.k}" aria-label="${E("شيلو من الطلب","Remove")}">✕</button></div></div>`).join("")}</div>`:"")+`<button type="button" class="bgo" id="billGo">✅ ${E("أرسل وأكّد طلبيتك","Send & confirm your order")} <b class="num">$${total().toFixed(2)}</b></button>`;
     const nw=B.querySelector(".bl.new");if(nw){const ls=$("bls");ls.scrollTop=nw.offsetTop-ls.offsetTop-ls.clientHeight/2+nw.offsetHeight/2;setTimeout(()=>nw.classList.remove("new"),900)}LASTK=null}
   window.__spy&&window.__spy()}
 document.addEventListener("input",e=>{const n=e.target.closest("[data-note]");if(n){NOTE[n.dataset.note]=n.value.slice(0,80);save()}});
 document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");if(n)renderBar()});
 document.addEventListener("click",e=>{
+  if(e.target.closest("#billGo")){$("next").click();return}
   const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];delete NOTE[r.dataset.rm];save();renderMenu();renderBar()}},true);
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
   const formOpen=!$("form").hidden;
-  $("bar").hidden=formOpen;
+  $("bar").hidden=formOpen||mode==="del";
   if(mode==="del"){$("next").disabled=!cnt;$("nextL").textContent=cnt?E(`كمّل الطلب (${cnt})`,`Continue (${cnt})`):E("اختار من المنيو","Pick from the menu");}
   else{$("next").disabled=false;$("nextL").textContent=E("كمّل الحجز","Continue");}
   $("nextT").textContent=cnt?"$"+total().toFixed(2):"";
