@@ -178,6 +178,11 @@ select:disabled{opacity:.45}
 .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fb{min-height:44px;border-radius:12px;border:1.5px solid rgba(255,201,60,.5);background:#16100b;color:var(--ink);font:800 14px Cairo,sans-serif;cursor:pointer}.fb.clr{border-color:#a33;color:#ff8a7a}
 body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode #menu,body.formmode #howOn,body.formmode #bill{display:none!important}
 .howseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;padding:5px;border-radius:16px;background:#14100c;border:1.5px solid rgba(255,201,60,.45)}.howseg .sg{min-height:44px;border:0;border-radius:12px;background:none;color:var(--ink);font:800 16px Cairo,sans-serif;cursor:pointer;opacity:.75}.howseg .sg.on{background:var(--yel);color:#1a120b;opacity:1}.howseg .sg.off{opacity:.35;text-decoration:line-through}
+/* no jumping while scrolling: the categories bar keeps one size, stuck or not */
+.catsbar,.catsbar.stuck{padding:6px 0}.catsbar .cats,.catsbar.stuck .cats{padding:6px 8px 4px}
+.catsbar .cat,.catsbar.stuck .cat{width:62px;font-size:11.5px}.catsbar .badge,.catsbar.stuck .badge{width:40px;height:40px;padding:3px}
+.cats,.catsbar{transition:none!important}
+.catsbar,.catsbar.stuck{border-bottom:1px solid rgba(255,201,60,.25)}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -315,7 +320,7 @@ renderCats();
 // sticky categories: shrink once stuck, and light up the category being looked at
 (function(){let tk=0;const C=$("cats"),CB=$("catsBar");
   function spy(){tk=0;if(!C||C.hidden||!C.offsetParent)return;const T=$("tabs")||document.querySelector(".tabs");const tH=T&&T.offsetParent&&getComputedStyle(T).position==="sticky"?T.offsetHeight:0;const Bl=$("bill");const top=tH+(Bl&&!Bl.hidden?Bl.offsetHeight:0);
-    document.documentElement.style.setProperty("--tabsH",tH+"px");document.documentElement.style.setProperty("--cbH",(CB.classList.contains("stuck")?CB.offsetHeight:76)+"px");document.documentElement.style.setProperty("--catsTop",top+"px");const r=CB.getBoundingClientRect();CB.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
+    if(document.documentElement.style.getPropertyValue("--tabsH")!==tH+"px")document.documentElement.style.setProperty("--tabsH",tH+"px");{const hh=CB.offsetHeight+"px";if(document.documentElement.style.getPropertyValue("--cbH")!==hh)document.documentElement.style.setProperty("--cbH",hh)}if(document.documentElement.style.getPropertyValue("--catsTop")!==top+"px")document.documentElement.style.setProperty("--catsTop",top+"px");const r=CB.getBoundingClientRect();CB.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
     const id=String(OPENC);
     C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id&&!$("q").value.trim();if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
   window.__spy=spy;addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",spy);setTimeout(spy,300)})();
