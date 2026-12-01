@@ -124,6 +124,23 @@ select:disabled{opacity:.45}
 .mvwrap{position:relative}.mvarr{position:absolute;top:34%;z-index:2;width:32px;height:32px;border-radius:50%;border:2px solid var(--yel);background:rgba(20,13,9,.92);color:var(--yel);font:800 20px/1 Outfit,sans-serif;cursor:pointer;display:grid;place-items:center}.mvarr.r{right:-6px}.mvarr.l{left:-6px}.mvcats{padding-inline:22px}@media(min-width:700px){.mvcats{flex-wrap:wrap;justify-content:center;overflow:visible;padding-inline:0;gap:8px 10px}.mvcats .cat{width:82px}.mvcats .badge{width:62px;height:62px}.mvarr{display:none}}
 .pnote{display:block;margin:4px 2px 0;font-size:12px;color:#b8a898}
 .delbox{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:16px;border:2px solid #E5391B;background:linear-gradient(135deg,rgba(229,57,27,.16),rgba(255,106,26,.06))}.delbox .dlt{flex:1;display:flex;flex-direction:column;gap:2px}.delbox .dlt b{font-size:17px;color:var(--yel)}.delbox .dlt span{font-size:13px;opacity:.9}.dlbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#E5391B;color:#fff;font-weight:800;text-decoration:none}.dlbtn.big{display:flex;width:100%;min-height:52px;font-size:17px;margin:8px 0}.totf{margin:10px 0;padding:12px;border-radius:14px;border:1px dashed #E5391B;background:rgba(229,57,27,.06)}.totf p{margin:0 0 4px;font-weight:600}.totf small{opacity:.8}
+/* menu categories stay on top while scrolling; the one in view lights up */
+.cats{position:sticky;top:var(--catsTop,0px);z-index:15;background:#0a0807;box-shadow:0 0 0 100vmax #0a0807;clip-path:inset(0 -100vmax -14px);transition:padding .2s}
+.cats.stuck{padding-top:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,201,60,.25);filter:drop-shadow(0 8px 6px rgba(0,0,0,.6))}
+.cats.stuck .cat{width:66px;font-size:12px}.cats.stuck .badge{width:42px;height:42px;padding:3px}
+.cats .cat.on{color:var(--yel)}
+.sec{scroll-margin-top:calc(var(--catsTop,0px) + 86px)}
+/* 🧾 running bill on top of the take-away menu */
+.bill{position:sticky;top:var(--tabsH,0px);z-index:16;background:#14100c;border:1.5px solid var(--yel);border-radius:0 0 16px 16px;margin:0 0 4px;box-shadow:0 6px 14px rgba(0,0,0,.55)}
+.bill .bhd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 14px;background:none;border:0;color:var(--ink);font:800 15px Cairo,sans-serif;cursor:pointer}
+.bill .bhd span{flex:1;text-align:start}.bill .bhd b{color:var(--yel);font:800 17px Outfit,sans-serif}.bill .bhd i{font-style:normal;opacity:.8}
+.bls{max-height:136px;overflow-y:auto;border-top:1px dashed rgba(255,201,60,.35);padding:2px 10px 6px}
+.bl{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px dashed rgba(255,255,255,.08);font-size:14px;transition:background .6s}
+.bl.new{background:rgba(255,201,60,.22);border-radius:8px}
+.bl .bq{flex:none;min-width:26px;color:var(--yel);font:700 14px Outfit,sans-serif}.bl .bn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.bl .bp{flex:none;font:700 13px Outfit,sans-serif;opacity:.9}
+.bl .bb{flex:none;display:flex;gap:4px}.bl .bb button{width:30px;height:30px;border-radius:9px;border:1px solid rgba(255,201,60,.5);background:none;color:var(--yel);font:800 17px Outfit,sans-serif;cursor:pointer;padding:0}
+.bl .bb .bx{border-color:#a33;color:#ff8a7a;font-size:13px}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -142,6 +159,7 @@ select:disabled{opacity:.45}
 <h3>احجز طاولتك</h3>
 <p class="note" style="margin:0">عبّي التفاصيل تحت. فيك كمان تختار من المنيو شو بدك، لحتى يكون جاهز لما توصل (اختياري).</p>
 </section>
+<div class="bill" id="bill" hidden aria-live="polite"></div>
 <div class="cats" id="cats" aria-label="أقسام المنيو"></div>
 <input class="search" id="q" type="search" placeholder="فتّش بالمنيو… (مثلاً: فخارة، pizza)" aria-label="فتّش بالمنيو" data-en-ph="Search the menu… (e.g. pizza, fekhara)">
 <div id="menu"></div>
@@ -252,6 +270,14 @@ const save=()=>{try{const s={cart};localStorage.setItem("a7w",JSON.stringify(s))
 const key=(c,i)=>c+"|"+i;
 function renderCats(){$("cats").innerHTML=MENU.map((c,ci)=>!c.items.some(onTA)?"":`<button class="cat" data-c="${ci}"><div class="badge" style="--c:${COL[ci]}"><img src="${IMG[String(ci).padStart(2,"0")]}" alt=""></div>${esc(E(AR[c.en]||c.en,c.en))}</button>`).join("")}
 renderCats();
+// sticky categories: shrink once stuck, and light up the category being looked at
+(function(){let tk=0;const C=$("cats");
+  function spy(){tk=0;if(!C||C.hidden||!C.offsetParent)return;const T=$("tabs")||document.querySelector(".tabs");const tH=T&&T.offsetParent&&getComputedStyle(T).position==="sticky"?T.offsetHeight:0;const Bl=$("bill");const top=tH+(Bl&&!Bl.hidden?Bl.offsetHeight:0);
+    document.documentElement.style.setProperty("--tabsH",tH+"px");document.documentElement.style.setProperty("--catsTop",top+"px");const r=C.getBoundingClientRect();C.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
+    const line=r.bottom+40;let cur=null;document.querySelectorAll("#menu h2.sec").forEach(h=>{if(h.getBoundingClientRect().top<=line)cur=h});
+    const id=cur?cur.id.slice(1):(document.querySelector("#menu h2.sec")||{id:"c"}).id.slice(1);
+    C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
+  window.__spy=spy;addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",spy);setTimeout(spy,300)})();
 function renderMenu(){
   const q=$("q").value.trim().toLowerCase();
   let html="";
@@ -263,8 +289,17 @@ function renderMenu(){
   });
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
 }
-const lines=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[ci,ii]=k.split("|").map(Number);const it=MENU[ci]&&MENU[ci].items[ii];return it&&onTA(it)&&avail(it)?{n,ar:it[1],en:it[0],p:+it[2]}:null}).filter(Boolean);
+const lines=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[ci,ii]=k.split("|").map(Number);const it=MENU[ci]&&MENU[ci].items[ii];return it&&onTA(it)&&avail(it)?{k,n,ar:it[1],en:it[0],p:+it[2]}:null}).filter(Boolean);
 const total=()=>lines().reduce((s,l)=>s+l.n*l.p,0);
+// 🧾 the running bill on top: every item picked shows up here, with − + and ✕
+var BILLOPEN=true,LASTK=null;
+function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden;B.hidden=!show;
+  if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b><i>${BILLOPEN?"▴":"▾"}</i></button>`+
+    (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><span class="bq num">${l.n}×</span><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span><span class="bb"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button><button type="button" class="bx" data-rm="${l.k}" aria-label="${E("شيلو من الطلب","Remove")}">✕</button></span></div>`).join("")}</div>`:"");
+    const nw=B.querySelector(".bl.new");if(nw){const ls=$("bls");ls.scrollTop=nw.offsetTop-ls.offsetTop-ls.clientHeight/2+nw.offsetHeight/2;setTimeout(()=>nw.classList.remove("new"),900)}LASTK=null}
+  window.__spy&&window.__spy()}
+document.addEventListener("click",e=>{const t=e.target.closest("#billTog");if(t){BILLOPEN=!BILLOPEN;renderBar();return}
+  const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];save();renderMenu();renderBar()}},true);
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
   const formOpen=!$("form").hidden;
@@ -272,11 +307,12 @@ function renderBar(){
   if(mode==="del"){$("next").disabled=!cnt;$("nextL").textContent=cnt?E(`كمّل الطلب (${cnt})`,`Continue (${cnt})`):E("اختار من المنيو","Pick from the menu");}
   else{$("next").disabled=false;$("nextL").textContent=E("كمّل الحجز","Continue");}
   $("nextT").textContent=cnt?"$"+total().toFixed(2):"";
+  renderBill(L,cnt);
   $("sum").innerHTML=cnt?L.map(l=>`<div><span>${l.n} × ${esc(E(l.ar,l.en))}</span><span class="num">$${(l.n*l.p).toFixed(2)}</span></div>`).join("")+`<div style="font-weight:800"><span>${E("المجموع","Total")}</span><span class="num">$${total().toFixed(2)}</span></div>`+"":"";
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-k]");
-  if(b){const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));if(!cart[k])delete cart[k];save();renderMenu();renderBar();return}
+  if(b){const k=b.dataset.k;if(+b.dataset.d>0)LASTK=k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));if(!cart[k])delete cart[k];save();renderMenu();renderBar();return}
   const c=e.target.closest(".cat");
   if(c){document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x===c));$("q").value="";renderMenu();$("c"+c.dataset.c)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   const ch=e.target.closest(".chip");
