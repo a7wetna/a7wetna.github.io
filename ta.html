@@ -759,7 +759,7 @@ $("send").onclick=()=>{
   if(err){}else if(mode==="del"&&HOW==="self"){
     if(!selfPass())err=E("خلص الإذن. ابعت طلب جديد لرقم الطاولة.","Your pass ended. Send a new request for your table.");
     else if(!allCnt())err=E("اختار شي من المنيو.","Pick something from the menu.");
-    m=["🪑 "+spotName(+TBL)+" · اطلب بنفسك — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,""].concat(($("dName").value.trim()||(SP&&SP.name))?[`الاسم: ${$("dName").value.trim()||SP.name}`]:[],SP&&SP.phone?[`التلفون: ${SP.phone}`]:[]);
+    m=["🪑 "+spotName(+TBL)+" · اطلب بنفسك — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,""].concat(($("dName").value.trim()||(SP&&SP.name))?[`الاسم: ${$("dName").value.trim()||SP.name}`]:[],SP&&SP.phone?[`التلفون: ${SP.phone}`]:[],SP&&SP.code?[`*🔑 رقم الحجز: ${SP.code}*`]:[]);
   }else if(mode==="del"){
     if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب اسمك الكامل ورقم التلفون.","Enter your full name and phone number.");
     else if($("dPhone").value.replace(/\D/g,"").length<7)err=E("رقم التلفون ناقص.","The phone number looks incomplete.");
@@ -999,8 +999,8 @@ function sgDone(){clearTimeout(STIMER);SREQ=null;SP=null;TBL="";TKEY="";PEOPLE=n
 function sgPick(t){const op=OPENT.find(o=>o.t==t),nw=$("sgNewW"),bz=$("sgBusy");if(!nw||!bz)return;$("sgCodeW").hidden=true;
   if(!op){nw.hidden=false;bz.hidden=true;if(OPENT.length&&SBILL&&!document.querySelector("[data-sgb].on"))SBILL="";return}
   nw.hidden=true;bz.hidden=false;
-  bz.innerHTML=op.open?`<p class="sgno">🔒 ${E("هالطاولة محجوزة.","This table is already taken.")}</p><p class="mut">➕ ${E("إذا بدّك تزيد على الطلبية، حطّ رقم الحجز تحت.","To add to the order, enter the booking code below.")}</p>`
-    :`<p class="sgno">🔒 ${E("هالطاولة محجوزة هلّق، ما فيك تحجزها. نقّي طاولة تانية.","This table is taken right now. Please pick another table.")}</p>`;if(op.open){$("sgCodeW").hidden=false;$("sgCErr").textContent=""}}
+  bz.innerHTML=`<p class="sgno">🔒 ${E("هالطاولة محجوزة.","This table is already taken.")}</p><p class="mut">🔑 ${E("إذا هيدي طاولتك وبدّك تطلب أو تزيد، حطّ رقم الحجز تحت.","If it’s your table and you want to order or add more, enter the booking code below.")}</p>`;
+  $("sgCodeW").hidden=false;$("sgCErr").textContent=""}
 function sgChips(){document.querySelectorAll("[data-sgt]").forEach(b=>{const busy=OPENT.some(o=>o.t==b.dataset.sgt);b.classList.toggle("sgopen",busy);const sm=b.querySelector("small");if(busy&&!sm)b.insertAdjacentHTML("beforeend",`<small>🔒 ${E("محجوزة","taken")}</small>`);if(!busy&&sm)sm.remove()});
   const v=$("sgT")&&$("sgT").value;if(v)sgPick(v)}
 // keep the taken tables fresh while the customer is choosing

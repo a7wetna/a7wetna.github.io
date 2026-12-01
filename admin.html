@@ -229,6 +229,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .oebox{width:min(460px,100%)}.oescroll{overflow-y:auto;max-height:68vh;padding:2px}.oebox label{display:block;margin:8px 0 2px;font-weight:700;font-size:13px}.oebox input,.oebox select,.oebox textarea{width:100%;margin-top:3px}.oebox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oeit{border:1px solid #3a2a20;border-radius:12px;padding:8px;margin:8px 0;background:#140d09}.oe1{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.oe2{display:flex;gap:6px;align-items:center}.oe2 input{flex:1;margin:0;height:34px}.oebox .bqty{display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px}.oebox .bqty button{width:32px;height:32px;border:0;background:none;color:#FFC93C;font:800 18px Outfit,sans-serif}.oebox .bqty b{min-width:24px;text-align:center}.oebox .bx{width:34px;height:34px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a}.oetot{font-size:17px;margin:10px 0 0}
 .picw{display:inline-flex;align-items:center;gap:6px}.pth{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #3a2a20;cursor:pointer}.picup{cursor:pointer}
 .st.tcode{background:#2a2108;color:#FFC93C;border:1px solid #D4A84A;font-weight:800;letter-spacing:2px}
+.shbox .shtop{display:flex;gap:8px;margin:4px 0}.shbox .shtop input{flex:1;min-width:0}.shrow .tcode{font-size:16px}
 .gmbox{margin-top:10px;padding:10px 12px;border:1.5px solid #D4A84A;border-radius:14px;background:#1d1708}.gmbox>b{display:block;color:#FFC93C}.gmbox>small{display:block;margin:2px 0 8px}.gmnew{display:flex;gap:8px}.gmnew input{flex:1;min-width:0;font-size:18px;text-align:center}.gmrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #3a2e14;margin-top:8px}.gmt{font-weight:800}.gmc{font-size:22px;letter-spacing:4px;color:#FFC93C}.gmrow .btn{margin-inline-start:auto}
 .gmcode{display:block;margin-top:8px;padding:8px 10px;border:1.5px dashed #D4A84A;border-radius:12px;background:#2a2108;color:#FFC93C;font-weight:700}.gmcode b{font-size:22px;letter-spacing:4px;color:#fff}.gmcode small{display:block;color:#d9c9a0;font-weight:400;margin-top:2px}
 </style></head>
@@ -342,6 +343,8 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <div class="srbox" id="srBox"></div>
   <h3 id="stH">🧾 الطاولات المفتوحة (الحسابات) <span class="badge num" id="stN"></span></h3>
   <div id="stBox"></div>
+  <h3 id="shH">🗂️ كل الطاولات اللي انحجزت (الأرشيف)</h3>
+  <div class="shbox"><div class="shtop"><input id="shQ" placeholder="🔎 رقم طاولة، رقم حجز، اسم أو تلفون"><button type="button" class="btn sm" id="shR">🔄 حدّث</button></div><p class="mut" style="margin:4px 0">كل حجز بيضلّ محفوظ هون مع رقم الحجز، حتى بعد ما يتسكّر أو تنتهي صلاحيتو.</p><div id="shList"><p class="mut">اضغط 🔄 حدّث.</p></div></div>
   <h3>🎁 الحسم</h3>
   <div class="topbox"><p class="mut" style="margin:0 0 8px">للزبون القاعد بالمطعم يلي بيطلب من تلفونو. إذا حطّيت رقم (مثلاً 10)، بيطلعلو فوق «🎁 اطلب بنفسك واحصل على حسم 10%»، وبينحسب لحالو بالفاتورة. <b>0</b> = ما في حسم.</p>
     <div class="row" style="gap:8px"><label for="selfDiscX" style="margin:0">الحسم %</label><input id="selfDiscX" type="number" min="0" max="90" class="num" style="max-width:110px" placeholder="0"><button type="button" class="btn sm pri" id="selfDiscSave">💾 احفظ</button></div></div>
@@ -750,6 +753,17 @@ function taGateBtn(){const s=DB.settings,on=!!s.taOpen,link=/^https:\/\//.test(S
   document.querySelectorAll(".delGateHint").forEach(h=>h.textContent=!link?"ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.":dOn?"زر الدليفري مفتوح للزباين (بساعات الفتح).":"مسكّر: زر الدليفري مسكّر عند الزبون.")}
 function selfGateBtn(){const on=DB.settings.selfOpen===true;document.querySelectorAll(".selfGate").forEach(g=>{g.className="gate selfGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
   document.querySelectorAll(".selfGateHint").forEach(h=>h.textContent=on?"مفتوح: الزباين القاعدين بالمطعم بيطلبوا من تلفونن (بساعات الفتح)، وكبستها بتبيّن بالصفحة الرئيسية.":"مسكّر: الكبسة مخفية بالصفحة الرئيسية، وما حدا فيه يطلب.")}
+let SHR=[];
+function shLoad(){if(!GA){renderSh();return}const L=$("shList");if(L&&!SHR.length)L.innerHTML=`<p class="mut">⏳ لحظة…</p>`;call("adminSelfHist",TOK,400).then(r=>{if(r&&r.rows){SHR=r.rows;renderSh()}}).catch(()=>{if(L)L.innerHTML=`<p class="mut">ما زبط، اضغط 🔄 حدّث.</p>`})}
+function renderSh(){const L=$("shList");if(!L)return;const G={},ord=[];SHR.forEach(x=>{const k=x.sid||("r"+x.row);if(!G[k]){G[k]={k,rows:[]};ord.push(k)}G[k].rows.push(x)});
+  const q=String(($("shQ")||{}).value||"").trim();
+  const items=ord.map(k=>{const g=G[k],R=g.rows,first=R[R.length-1],code=(R.find(x=>x.code)||{}).code||"",acc=(R.find(x=>x.acc)||{}).acc||"",names=[...new Set(R.map(x=>x.name).filter(Boolean))],phones=[...new Set(R.map(x=>x.phone).filter(Boolean))],rounds=R.filter(x=>/طلب/.test(x.st)).length,tot=R.reduce((a,x)=>a+(parseFloat(String(x.total).replace(/[^\d.]/g,""))||0),0);
+    const st=acc||(g.k[0]==="r"?(R[0].st==="موافق ✅"?"موافق، ما طلبوا بعد":R[0].st):"مفتوح 🟢");return{g,first,code,acc,names,phones,rounds,tot,st}}).filter(it=>!q||[it.first.tname,it.first.table,it.code,it.names.join(" "),it.phones.join(" ")].join(" ").includes(q));
+  L.innerHTML=items.length?items.slice(0,120).map(it=>`<article class="bk shrow"><div class="row"><span class="okind self">🪑 ${esc(it.first.tname||("طاولة "+it.first.table))}</span><span class="mut">${esc(it.first.at)}</span>${it.code?`<span class="st tcode">🔑 ${esc(it.code)}</span>`:`<span class="mut">بلا رقم حجز</span>`}</div>
+    <div class="meta"><span>${esc(it.st)}</span>${it.rounds?`<span>${it.rounds} جولة</span>`:""}${it.tot?`<span>المجموع <b class="num">$${it.tot.toFixed(2)}</b></span>`:""}${it.g.k[0]!=="r"?`<span class="mut">حساب ${esc(it.g.k)}</span>`:""}</div>
+    ${it.names.length||it.phones.length?`<div class="meta">${it.names.length?`<span>👤 ${esc(it.names.join("، "))}</span>`:""}${it.phones.length?`<span>📞 <b class="num">${esc(it.phones.join(" · "))}</b></span>`:""}</div>`:""}</article>`).join(""):`<p class="mut">ما في شي.</p>`}
+document.addEventListener("click",e=>{if(e.target.id==="shR"){shLoad();return}const h=e.target.closest("#shH");if(h)setTimeout(()=>{if(!h.classList.contains("folded"))shLoad()},0)});
+document.addEventListener("input",e=>{if(e.target.id==="shQ")renderSh()});
 let GMS=[];
 function renderGm(){const B=$("gmList");if(!B)return;const L=GMS.slice().sort((a,b)=>a.table-b.table);
   B.innerHTML=L.length?L.map(g=>`<div class="gmrow"><span class="gmt">🪑 ${esc(g.tname||("طاولة "+g.table))}</span><b class="num gmc">${esc(g.code)}</b><span class="mut">${g.src==="self"?"اطلب بنفسك":"من الماتر"}</span><button type="button" class="btn sm no" data-gmx="${g.table}">✕ سكّر</button></div>`).join(""):`<p class="mut" style="margin:6px 0 0">ما في أكواد شغّالة هلّق.</p>`}
@@ -1414,17 +1428,17 @@ document.addEventListener("click",e=>{const iv=e.target.closest("[data-inv]");if
   const x=e.target.closest("[data-stx]");if(x){if(!confirmInline(x))return;const[tb,sid]=x.dataset.stx.split(":");
     DB.orders.filter(o=>oSid(o)===sid&&o.status!=="done").forEach(o=>{o.status="cancel"});persist();
     const fin=()=>{STABS=STABS.filter(y=>y.sid!==sid);renderTabs();renderTa();pills();toast("الطاولة انلغت وفضيت ✓")};
-    if(GA)call("adminSelfClose",TOK,tb).then(r=>{if(r&&r.tabs)STABS=r.tabs;fin()}).catch(()=>toast("ما زبط، جرّب كمان مرّة"));else fin();return}
+    if(GA)call("adminSelfClose",TOK,tb,"cancel").then(r=>{if(r&&r.tabs)STABS=r.tabs;fin()}).catch(()=>toast("ما زبط، جرّب كمان مرّة"));else fin();return}
   const c=e.target.closest("[data-stc]");if(!c)return;if(!confirmInline(c))return;const[tb,sid]=c.dataset.stc.split(":");
   tabOrders(sid).forEach(o=>{if(o.status!=="done")o.status="done"});persist();
   const fin=()=>{STABS=STABS.filter(x=>x.sid!==sid);renderTabs();renderTa();pills();toast("الحساب تسكّر ✓")};
-  if(GA)call("adminSelfClose",TOK,tb).then(r=>{if(r&&r.tabs)STABS=r.tabs;fin()}).catch(()=>toast("ما زبط، جرّب كمان مرّة"));else fin()});
+  if(GA)call("adminSelfClose",TOK,tb,"paid").then(r=>{if(r&&r.tabs)STABS=r.tabs;fin()}).catch(()=>toast("ما زبط، جرّب كمان مرّة"));else fin()});
 function renderSR(){const B=$("srBox");if(!B)return;try{pills()}catch(e){}const now=Date.now(),W=SRQ.filter(r=>r.status==="wait"),A=SRQ.filter(r=>r.status==="ok"&&r.exp>now);
   $("srN").textContent=W.length?W.length+" ناطرين":"";$("srN").hidden=!W.length;
   const ago=t=>{const m=Math.max(0,Math.round((now-t)/60000));return m<1?"هلّق":"من "+m+" دقيقة"};
   B.innerHTML=(DB.settings.selfOpen===true?"":`<p class="mut" style="margin:4px 0 8px">🔴 «اطلب بنفسك» مسكّرة. افتحها من «⚡ تشغيل وتسكير» فوق.</p>`)+
    (W.length?W.map(r=>{const ph=String(r.phone||"").replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,"");return `<article class="bk srq"><div class="row"><span class="okind self">🪑 ${esc(r.tname||("طاولة "+r.table))}</span><span class="nm">${esc(r.name||"")}</span><span class="mut">${ago(r.at)}</span></div><div class="meta"><span>${r.bill==="split"?"👥 كل شخص فاتورة":"🧾 فاتورة وحدة"}</span>${r.open?`<span class="st conf">➕ زيادة على حساب مفتوح</span>`:`<span class="st new">🆕 حساب جديد</span>`}</div>${r.phone?`<div class="meta"><span>📞 <b class="num">${esc(r.phone)}</b></span><a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">واتساب</a></div>`:""}<div class="acts"><button class="btn sm ok" data-sr="${r.id}:1">✅ موافق</button><button class="btn sm no" data-sr="${r.id}:0">✕ لأ</button></div></article>`}).join(""):`<p class="mut" style="margin:4px 0">ما في طاولات ناطرة هلّق.</p>`)+
-   (A.length?`<h4 style="margin:12px 0 6px">🟢 مسموحلهن يطلبوا هلّق</h4><div class="chips">${A.map(r=>`<span class="chip">🪑 ${esc(r.tname||r.table)} · لحدّ ${hhmm(r.exp)}</span>`).join("")}</div>`:"");
+   (A.length?`<h4 style="margin:12px 0 6px">🟢 مسموحلهن يطلبوا هلّق</h4><div class="chips">${A.map(r=>`<span class="chip">🪑 ${esc(r.tname||r.table)} · لحدّ ${hhmm(r.exp)}${r.code?` · 🔑 <b class="num">${esc(r.code)}</b>`:""}</span>`).join("")}</div>`:"");
   const ids=W.map(r=>r.id).join(",");if(SRSEEN!==null&&W.some(r=>!SRSEEN.includes(r.id))){toast("🪑 "+(W[0].tname||("طاولة "+W[0].table))+" بدّا تطلب");try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();setTimeout(()=>{o.stop();a.close()},250)}catch(e){}
     const h=$("srH");if(h&&h.classList.contains("folded"))foldApply(h,false)}SRSEEN=ids}
 document.addEventListener("click",e=>{if(e.target.closest("#selfDiscSave")){DB.settings.selfDisc=Math.max(0,Math.min(90,Math.floor(+$("selfDiscX").value||0)));persist();toast(DB.settings.selfDisc?"الحسم انحفظ: "+DB.settings.selfDisc+"% ✓":"ما في حسم ✓");return}});
