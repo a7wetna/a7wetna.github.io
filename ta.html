@@ -174,6 +174,8 @@ select:disabled{opacity:.45}
 .locbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:8px 0 2px;border-radius:12px;border:1.5px dashed var(--yel);background:#16100b;color:var(--yel);font:800 15px Cairo,sans-serif;cursor:pointer}.locbtn.ok{border-style:solid;border-color:#2fbf71;color:#7ee2a8}#dLocS a{color:var(--yel)}
 .go.sure{background:linear-gradient(135deg,#FF6A1A,#E5391B)!important;color:#fff!important}@keyframes pulse{50%{transform:scale(1.02)}}
 .bdisc{display:flex;justify-content:space-between;margin:4px 10px 0;padding:6px 10px;border-radius:10px;background:rgba(47,191,113,.12);border:1px dashed #2fbf71;color:#7ee2a8;font-weight:800;font-size:13px}.bdisc b{font:800 14px Outfit,sans-serif}
+.bill .bhd{padding-left:104px}.bill{isolation:isolate}.bclr{position:absolute;left:8px;top:4px;height:26px;padding:0 9px;border-radius:9px;border:1px solid #a33;background:#1b0f0c;color:#ff8a7a;font:800 11.5px Cairo,sans-serif;cursor:pointer;z-index:2}.bclr.sure,.fb.clr.sure{background:#E5391B;color:#fff;border-color:#E5391B}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fb{min-height:44px;border-radius:12px;border:1.5px solid rgba(255,201,60,.5);background:#16100b;color:var(--ink);font:800 14px Cairo,sans-serif;cursor:pointer}.fb.clr{border-color:#a33;color:#ff8a7a}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -245,7 +247,7 @@ select:disabled{opacity:.45}
 </div></div>
 <div id="tail"><label for="notes" data-en="Notes">ملاحظات</label><textarea id="notes" placeholder="بلا بصل، كرسي ولاد، أي شي بدك…" data-en-ph="No onions, kids' chair, anything you need…"></textarea>
 <div class="sum" id="sum"></div>
-<button type="button" class="go" id="send">بعت عالواتساب</button>
+<button type="button" class="go" id="send">بعت عالواتساب</button><div class="fbtns" id="fBtns"><button type="button" class="fb" id="formBack" data-en="↩️ Back to the menu">↩️ رجوع عالمنيو</button><button type="button" class="fb clr" data-clr data-en="🗑️ Clear the order">🗑️ امسح الطلب</button></div>
 </div><div class="err" id="err" role="alert"></div>
 <div class="out" id="out">
 <p class="note" id="okMsg"></p><div id="codeBox" class="codebox" hidden></div>
@@ -341,7 +343,7 @@ const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
 function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden&&taOpenNow();B.hidden=!show;
-  if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button>`+
+  if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button><button type="button" class="bclr" data-clr>🗑️ ${E("امسح الكل","Clear all")}</button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
       <div class="b2"><span class="bqty"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><b class="num" aria-label="${E("الكمية","Quantity")}">${l.n}</b><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button></span>
       <input class="bnote" data-note="${l.k}" value="${esc(l.note)}" maxlength="80" placeholder="${E("📝 ملاحظة (مثلاً: بلا بصل)","📝 Note (e.g. no onions)")}"><button type="button" class="bx" data-rm="${l.k}" aria-label="${E("شيلو من الطلب","Remove")}">✕</button></div></div>`).join("")}</div>`:"")+(taDisc()?`<div class="bdisc"><span>🎁 ${E("حسم","Discount")} ${taDisc()}%</span><b class="num">−$${discAmt().toFixed(2)}</b></div>`:"")+`<button type="button" class="bgo" id="billGo">✅ ${E("أرسل وأكّد طلبيتك","Send & confirm your order")} <b class="num">$${total().toFixed(2)}</b></button>`;
@@ -351,6 +353,9 @@ document.addEventListener("input",e=>{const n=e.target.closest("[data-note]");if
 document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");if(n)renderBar()});
 document.addEventListener("click",e=>{
   if(e.target.closest("#billGo")){$("next").click();return}
+  const cl=e.target.closest("[data-clr]");if(cl){if(!cl.dataset.sure){cl.dataset.sure="1";cl.dataset.t=cl.textContent;cl.textContent=E("أكيد؟ كبوس كمان مرّة","Sure? Tap again");cl.classList.add("sure");setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent=cl.dataset.t;cl.classList.remove("sure")}},4000);return}
+    cart={};NOTE={};save();$("form").hidden=true;$("err").textContent="";renderMenu();renderBar();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(e.target.closest("#formBack")){$("form").hidden=true;$("err").textContent="";renderBar();window.__spy&&window.__spy();($("bill")&&!$("bill").hidden?$("bill"):$("catsBar")).scrollIntoView({behavior:"smooth",block:"start"});return}
   const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];delete NOTE[r.dataset.rm];save();renderMenu();renderBar()}},true);
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
@@ -376,9 +381,9 @@ $("q").addEventListener("input",renderMenu);
 function setMode(m){
   mode=m;$("t-del").setAttribute("aria-selected",m==="del");$("t-res").setAttribute("aria-selected",m==="res");
   $("resIntro").hidden=true;["cats","q","menu"].forEach(id=>$(id).hidden=m==="res");$("delF").hidden=m!=="del";$("resF").hidden=m!=="res";
-  $("tail").hidden=m==="res";if(typeof showDel==="function")showDel();
+  $("tail").hidden=m==="res";if($("fBtns"))$("fBtns").hidden=m==="res";if(typeof showDel==="function")showDel();
   $("fTitle").textContent=m==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
-  $("send").textContent=m==="del"?E("بعت الطلب عالواتساب","Send order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");
+  $("send").textContent=m==="del"?E("✅ أرسل الطلب عالواتساب","✅ Send the order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
 }
 $("t-del").onclick=()=>setMode("del");$("t-res").onclick=()=>setMode("res");
@@ -734,7 +739,7 @@ function applyLang(){const en=LANG==="en";document.documentElement.lang=en?"en":
   const dv=$("dTime").value;$("dTime").options[0].textContent=E("بأقرب وقت","As soon as possible");[...$("dTime").options].slice(1).forEach(o=>o.textContent=fmtT(o.value));$("dTime").value=dv;
   renderCats();renderMenu();renderBar();fillFrom();fillTo();if(mode==="res")renderPlan();
   $("fTitle").textContent=mode==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
-  $("send").textContent=mode==="del"?E("بعت الطلب عالواتساب","Send order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");renderBar()}
+  $("send").textContent=mode==="del"?E("✅ أرسل الطلب عالواتساب","✅ Send the order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");renderBar()}
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){};applyLang();showHours()};
 // one page per link: "res" = booking only, "ta" = take-away only, "" = both (with tabs)
 const PAGE=(()=>{const v="ta";if(/^(res|ta)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta)$/.test(q))return q}catch(e){}return ""})();
