@@ -319,7 +319,7 @@ const $=id=>document.getElementById(id);
 // scallop shape like the logo
 const pts=[];for(let k=0;k<180;k++){const a=2*Math.PI*k/180,r=.5-.03+.03*Math.cos(14*a);pts.push(`${(50+100*r*Math.cos(a)).toFixed(2)}% ${(50+100*r*Math.sin(a)).toFixed(2)}%`)}
 document.documentElement.style.setProperty("--sc",`polygon(${pts.join(",")})`);
-$("logo").src=IMG.logo;
+$("logo").src=IMG.logo;if(/a7wetna\.(com|github\.io)$/.test(location.hostname)){const L=$("logo");L.style.cursor="pointer";L.title=E("الصفحة الرئيسية","Home");L.onclick=()=>{location.href="/"}}
 $("bulbs").innerHTML=[8,22,36,50,64,78,92].map(x=>{const y=4+46*(1-Math.pow((x-50)/50,2))*.5;return `<span style="position:absolute;left:${x}%;top:${y}px;width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 35%,#fff,#FFD27A);box-shadow:0 0 14px 4px rgba(255,190,90,.6);transform:translateX(-50%)"></span>`}).join("");
 let mode="del",cart={},people=0;
 var NOTE={};try{localStorage.removeItem("a7w");const s=JSON.parse(sessionStorage.getItem("a7w")||"{}");if(s.cart)cart=s.cart;if(s.note)NOTE=s.note}catch(e){}
