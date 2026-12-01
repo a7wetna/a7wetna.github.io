@@ -375,7 +375,7 @@ function openCat(ci){OPENC=+ci;$("q").value="";renderMenu();const bar=$("catsBar
 const lines=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[ci,ii]=k.split("|").map(Number);const it=MENU[ci]&&MENU[ci].items[ii];return it&&onTA(it)&&avail(it)?{k,n,ar:it[1],en:it[0],p:+it[2],note:String(NOTE[k]||"").trim()}:null}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.n*l.p,0);
 // 🎁 take-away discount (admin sets a % for take-away/delivery orders)
-const taDisc=()=>{const v=Math.floor(+SHOP.taDisc||0);return mode==="del"&&HOW!=="self"&&v>0?Math.min(90,v):0};
+const taDisc=()=>{const v=Math.floor(+(HOW==="self"?SHOP.selfDisc:SHOP.taDisc)||0);return mode==="del"&&v>0?Math.min(90,v):0};
 const discAmt=()=>Math.round(sub()*taDisc())/100;
 const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
@@ -897,7 +897,7 @@ function showDel(){if(HOW==="self"){showSelf();return}const ta=mode==="del",tOk=
   const dl=HOW==="del";$("dTimeL").textContent=dl?E("إيمتى بدك ياه يوصل؟","When should it arrive?"):E("إيمتى بتجي تاخدو؟","When will you pick it up?");
   $("payNote").textContent=dl?E("بتدفع لما يوصلك الطلب.","You pay when the order arrives."):E("بتدفع لما تستلم الطلب من المحل.","You pay when you pick up the order.");
   if($("fTitle")&&ta)$("fTitle").textContent=dl?E("تفاصيل الدليفري 🛵","Delivery details 🛵"):E("تفاصيل التيك أواي 🥡","Take-away details 🥡")}
-function showSelf(){const ok=selfOpenNow(),pass=selfPass();$("howTop").hidden=true;$("howOn").hidden=true;
+function showSelf(){const ok=selfOpenNow(),pass=selfPass();{let D=$("selfDisc");const dv=Math.floor(+SHOP.selfDisc||0);if(!D&&$("pageTitle")){D=document.createElement("p");D.id="selfDisc";D.className="discline";$("pageTitle").after(D)}if(D){D.hidden=!(dv>0&&ok);D.innerHTML=E(`🎁 اطلب بنفسك واحصل على <b>حسم ${dv}%</b>`,`🎁 Order by yourself and get <b>${dv}% off</b>`)}}$("howTop").hidden=true;$("howOn").hidden=true;
   let G=$("selfGate");if(!G){G=document.createElement("section");G.id="selfGate";G.className="sgate";($("tblBadge")||$("pageTitle")).after(G)}
   G.hidden=pass;if(!pass)renderGate(ok);["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=!pass});if($("tblBadge")){$("tblBadge").hidden=!pass;$("tblBadge").innerHTML=tblTxt()}
   $("taClosed").hidden=ok;if(!ok)$("taClosed").textContent=E("الطلب من الطاولة مسكّر هلّق. فيك تتطلّع عالمنيو، واطلب من الجرسون.","Ordering from the table is closed right now. You can browse the menu and order from the waiter.");
