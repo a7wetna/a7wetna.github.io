@@ -380,7 +380,7 @@ document.addEventListener("click",e=>{
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
   const formOpen=!$("form").hidden;
-  $("bar").hidden=formOpen||mode==="del";
+  $("bar").hidden=formOpen||mode==="del"||mode==="res";
   if(mode==="del"){$("next").disabled=!cnt;$("nextL").textContent=cnt?E(`كمّل الطلب (${cnt})`,`Continue (${cnt})`):E("اختار من المنيو","Pick from the menu");}
   else{$("next").disabled=false;$("nextL").textContent=E("كمّل الحجز","Continue");}
   $("nextT").textContent=cnt?"$"+total().toFixed(2):"";
@@ -819,7 +819,7 @@ function mvShow(){const P=SHOP.menuPdf,box=$("mvBody");
     $("mvCats").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>mvRender(+b.dataset.mv))}
   $("form").hidden=true;$("cxBar").hidden=true;$("mvBox").hidden=false;document.body.classList.add("mvopen");window.scrollTo({top:0,behavior:"smooth"})}
 $("mvOpen").onclick=mvShow;
-$("mvBack").onclick=$("mvBook").onclick=()=>{document.body.classList.remove("mvopen");if($("mvSec"))$("mvSec").remove();$("mvBox").hidden=true;$("mvBody").innerHTML="";$("mvCats").innerHTML="";$("form").hidden=false;$("cxBar").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
+$("mvBack").onclick=$("mvBook").onclick=()=>{document.body.classList.remove("mvopen");if($("mvSec"))$("mvSec").remove();$("mvBox").hidden=true;$("mvBody").innerHTML="";$("mvCats").innerHTML="";$("form").hidden=false;$("cxBar").hidden=false;renderBar();window.scrollTo({top:0,behavior:"smooth"})};
 
 /* ---------- 👀 who came in (anonymous): visit → started → left a number → finished ----------
  * A random id kept on this phone (no name, no IP). The phone number is only sent after the customer
