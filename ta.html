@@ -183,6 +183,7 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 .catsbar .cat,.catsbar.stuck .cat{width:62px;font-size:11.5px}.catsbar .badge,.catsbar.stuck .badge{width:40px;height:40px;padding:3px}
 .cats,.catsbar{transition:none!important}
 .catsbar,.catsbar.stuck{border-bottom:1px solid rgba(255,201,60,.25)}
+#wa.big{flex:2;font-size:17px;font-weight:800;background:#25D366;color:#06210f}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -390,7 +391,7 @@ function setMode(m){
   $("resIntro").hidden=true;["cats","q","menu"].forEach(id=>$(id).hidden=m==="res");$("delF").hidden=m!=="del";$("resF").hidden=m!=="res";
   $("tail").hidden=m==="res";if($("fBtns"))$("fBtns").hidden=m==="res";if(typeof showDel==="function")showDel();
   $("fTitle").textContent=m==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
-  $("send").textContent=m==="del"?E("✅ أرسل الطلب عالواتساب","✅ Send the order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");
+  $("send").textContent=m==="del"?E("📋 راجع الطلب","📋 Review the order"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
 }
 $("t-del").onclick=()=>setMode("del");$("t-res").onclick=()=>setMode("res");
@@ -713,14 +714,14 @@ $("send").onclick=()=>{
   }
   if($("notes").value.trim())m.push("",`ملاحظات: ${$("notes").value.trim()}`);
   $("err").textContent=err;if(err){$("out").classList.remove("on");return}
-  if(mode==="del"){const sb=$("send");if(!sb.dataset.sure){sb.dataset.sure="1";sb.dataset.old=sb.textContent;sb.textContent=E("أكيد؟ كبوس كمان مرّة لتبعت ✅","Sure? Tap again to send ✅");sb.classList.add("sure");clearTimeout(sb.__t);sb.__t=setTimeout(()=>{delete sb.dataset.sure;sb.textContent=sb.dataset.old;sb.classList.remove("sure")},8000);return}
-    clearTimeout(sb.__t);delete sb.dataset.sure;sb.textContent=sb.dataset.old||sb.textContent;sb.classList.remove("sure")}
   const txt0=m.join("\n");
   const show=(ok,code)=>{const txt=code?txt0+"\n\n"+`رقم الحجز: ${code}`:txt0;$("okMsg").textContent=ok;$("msg").textContent=txt;$("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     $("codeBox").hidden=!code;if(code)$("codeBox").innerHTML=E(`رقم حجزك: <b class="num">${code}</b><small>احفظو. إذا بدك تلغي، فوت عالصفحة واكبس «إلغاء حجز» وحطّ تلفونك وهالرقم.</small>`,`Your booking code: <b class="num">${code}</b><small>Keep it. To cancel, open this page, tap “Cancel a booking” and enter your phone and this code.</small>`);
-    $("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
-  const plain=E("جاهز! كبوس «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
+    $("wa").textContent=mode==="del"?E("✅ تأكيد وإرسال الطلبية","✅ Confirm & send the order"):E("افتح واتساب","Open WhatsApp");$("wa").classList.toggle("big",mode==="del");$("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
+  const plain=mode==="del"?E("آخر خطوة 👇 كبوس «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! كبوس «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
   const markBooked=code=>{if(mode!=="res"||!sel.size)return;const d=$("rDate").value;BOOKED[d]=dayList(d).concat([{from:$("rTime").value,to:$("rTo").value,tables:[...sel],code,ph:$("rPhone").value.replace(/\D/g,"").slice(-8),people,name:$("rName").value.trim()}]);saveBooked();sel.clear();renderPlan()};
+  if(mode==="del"){window.__PEND={kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")};
+    show(E("📋 راجع طلبك تحت. إذا كلّو صح، كبوس «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
   if(!GAS){const code=mode==="res"?String(100000+Math.floor(Math.random()*900000)):"";markBooked(code);show(plain,code);return}
   const btn=$("send"),old=btn.textContent;btn.disabled=true;btn.textContent=E("لحظة…","One moment…");
   const done=()=>{btn.disabled=false;btn.textContent=old};
@@ -734,7 +735,7 @@ $("send").onclick=()=>{
     }).withFailureHandler(fail).saveBooking({date:$("rDate").value,time:$("rTime").value,to:$("rTo").value,people,tables:[...sel],
       name:$("rName").value.trim(),phone:$("rPhone").value.trim(),occ:[pick("meal"),pick("occ")].filter(Boolean).join(" · "),notes:[$("rPay").value.trim()?`الدفع: ${$("rPay").value.trim()}`:"",$("notes").value.trim()].filter(Boolean).join(" · "),order:"",meal:pick("meal"),pay:$("rPay").value.trim()});
   }else{
-    GAS.withSuccessHandler(()=>{done();track("done");show(E("انسجل طلبك ✓ كبوس «افتح واتساب» وبعت الرسالة لنأكّدلك.","Order saved ✓ Tap “Open WhatsApp” and send the message so we can confirm."))}).withFailureHandler(fail)
+    GAS.withSuccessHandler(()=>{done();track("done");show(E("آخر خطوة 👇 كبوس «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب.","Last step 👇 Tap “✅ Confirm & send the order” and it reaches us on WhatsApp."))}).withFailureHandler(fail)
       .saveOrder({kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")});
   }
 };
@@ -746,7 +747,7 @@ function applyLang(){const en=LANG==="en";document.documentElement.lang=en?"en":
   const dv=$("dTime").value;$("dTime").options[0].textContent=E("بأقرب وقت","As soon as possible");[...$("dTime").options].slice(1).forEach(o=>o.textContent=fmtT(o.value));$("dTime").value=dv;
   renderCats();renderMenu();renderBar();fillFrom();fillTo();if(mode==="res")renderPlan();
   $("fTitle").textContent=mode==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
-  $("send").textContent=mode==="del"?E("✅ أرسل الطلب عالواتساب","✅ Send the order on WhatsApp"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");renderBar()}
+  $("send").textContent=mode==="del"?E("📋 راجع الطلب","📋 Review the order"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");renderBar()}
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){};applyLang();showHours()};
 // one page per link: "res" = booking only, "ta" = take-away only, "" = both (with tabs)
 const PAGE=(()=>{const v="ta";if(/^(res|ta)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta)$/.test(q))return q}catch(e){}return ""})();
@@ -758,6 +759,7 @@ if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP
   fillFrom();fillTo();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());showHours();showDel();if(mode==="del"){renderMenu();renderBar()}$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
 
 // after "Open WhatsApp": start fresh, so coming back shows an empty form
+$("wa").addEventListener("click",()=>{const P=window.__PEND;if(mode==="del"&&P){window.__PEND=null;if(GAS)try{GAS.withSuccessHandler(()=>track("done")).withFailureHandler(()=>{}).saveOrder(P)}catch(e){}}},true);
 $("wa").addEventListener("click",()=>{setTimeout(()=>{
   if(mode==="del"){cart={};NOTE={};save();LOC=null;$("dLocS").textContent="";["dName","dPhone","dAddr","notes"].forEach(i=>$(i).value="");if($("dTime"))$("dTime").selectedIndex=0;renderMenu()}
   setMode(mode);$("out").classList.remove("on");window.scrollTo(0,0)},600)});
