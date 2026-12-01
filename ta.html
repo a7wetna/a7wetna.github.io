@@ -197,6 +197,7 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 .topfix #bulbs{position:absolute;inset:0;pointer-events:none}.topfix .bulbs{height:70px;top:-14px}
 .homebtn{top:10px}
 html{scroll-padding-top:var(--topH)}
+.tblbadge{margin:6px auto 0;display:table;padding:4px 16px;border-radius:999px;background:var(--yel);color:#1C0F0A;font:800 17px Cairo,sans-serif;box-shadow:0 0 14px rgba(255,201,60,.4)}
 </style></head><body>
 <div class="topfix"><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -357,7 +358,7 @@ function renderMenu(){
     const rows=c.items.map((it,ii)=>[it,ii]).filter(([it])=>onTA(it)).filter(([it])=>!q||it[0].toLowerCase().includes(q)||it[1].includes(q));
     if(!rows.length)return;
     html+=`<h2 class="sec" id="c${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`;
-    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;const pic=imgOf(it[0]),PA=pic?` data-pic="${ci}|${ii}"`:"",PI=pic?` <span class="picico">📷</span>`:"";if(mode==="del"&&typeof taOpenNow==="function"&&!(HOW==="del"?delOpenNow():taOpenNow()))return `<div class="item view"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`;return `<div class="item"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
+    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;const pic=imgOf(it[0]),PA=pic?` data-pic="${ci}|${ii}"`:"",PI=pic?` <span class="picico">📷</span>`:"";if(mode==="del"&&typeof taOpenNow==="function"&&!(howOpen()))return `<div class="item view"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`;return `<div class="item"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
   });
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
   window.__spy&&window.__spy();
@@ -366,13 +367,13 @@ function openCat(ci){OPENC=+ci;$("q").value="";renderMenu();const bar=$("catsBar
 const lines=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[ci,ii]=k.split("|").map(Number);const it=MENU[ci]&&MENU[ci].items[ii];return it&&onTA(it)&&avail(it)?{k,n,ar:it[1],en:it[0],p:+it[2],note:String(NOTE[k]||"").trim()}:null}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.n*l.p,0);
 // 🎁 take-away discount (admin sets a % for take-away/delivery orders)
-const taDisc=()=>{const v=Math.floor(+SHOP.taDisc||0);return mode==="del"&&v>0?Math.min(90,v):0};
+const taDisc=()=>{const v=Math.floor(+SHOP.taDisc||0);return mode==="del"&&HOW!=="self"&&v>0?Math.min(90,v):0};
 const discAmt=()=>Math.round(sub()*taDisc())/100;
 const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
-function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&!!HOW&&$("form").hidden&&(HOW==="del"?delOpenNow():taOpenNow());B.hidden=!show;
-  const HL=HOW==="del"?"🛵 "+E("دليفري","Delivery"):"🥡 "+E("تيك أواي","Take-away");
+function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&!!HOW&&$("form").hidden&&(howOpen());B.hidden=!show;
+  const HL=HOW==="self"?tblTxt():HOW==="del"?"🛵 "+E("دليفري","Delivery"):"🥡 "+E("تيك أواي","Take-away");
   if(show&&!cnt){B.innerHTML=`<div class="bhd bempty"><span>🧾 ${E("طلبك","Your order")} · <b class="bhow">${HL}</b></span><b class="num">$0.00</b></div><div class="bemp">${E("بعد ما زدت شي. اضغط + جنب الصنف ليطلع هون.","Nothing yet. Press + next to a dish to add it here.")}</div>`;return}
   if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} · <b class="bhow">${HL}</b> <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button><button type="button" class="bclr" data-clr>🗑️ ${E("امسح الكل","Clear all")}</button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
@@ -419,7 +420,7 @@ function setMode(m){
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
 }
 $("t-del").onclick=()=>setMode("del");$("t-res").onclick=()=>setMode("res");
-$("next").onclick=()=>{if(mode==="del")document.body.classList.add("formmode");if(mode==="del"&&!(HOW==="del"?delOpenNow():taOpenNow())){$("taClosed").hidden=false;$("taClosed").scrollIntoView({behavior:"smooth",block:"center"});return}$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
+$("next").onclick=()=>{if(mode==="del")document.body.classList.add("formmode");if(mode==="del"&&!(howOpen())){$("taClosed").hidden=false;$("taClosed").scrollIntoView({behavior:"smooth",block:"center"});return}$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
 $("showAll").onclick=()=>{showAll=true;renderPlan();$("plan-anchor").scrollIntoView({behavior:"smooth",block:"start"})};
 $("pMinus").onclick=()=>setPeople(Math.max(0,people-1));
 $("pN").oninput=()=>{const v=Math.floor(+$("pN").value);setPeople(v>=1?Math.min(200,v):0)};
@@ -708,9 +709,13 @@ const pick=id=>{const v=document.querySelector(`#${id} .chip[aria-pressed=true]`
 $("send").onclick=()=>{
   save();const L=lines();let m=[],err="";
   const order=L.length?L.map(l=>`• ${l.n} × ${l.ar} (${l.en}) — $${(l.n*l.p).toFixed(2)}`+(l.note?`\n   📝 ${l.note}`:"")).join("\n")+(taDisc()?`\nالمجموع قبل الحسم: $${sub().toFixed(2)}\n🎁 حسم ${taDisc()}%: −$${discAmt().toFixed(2)}`:"")+`\nالمجموع: $${total().toFixed(2)}`:"";
-  if(mode==="del"&&!(HOW==="del"?delOpenNow():taOpenNow()))err=HOW==="del"?E("الدليفري مسكّر هلّق.","Delivery is closed right now."):E("التيك أواي مسكّر هلّق.","Take-away is closed right now.");
+  if(mode==="del"&&!(howOpen()))err=HOW==="del"?E("الدليفري مسكّر هلّق.","Delivery is closed right now."):E("التيك أواي مسكّر هلّق.","Take-away is closed right now.");
   else if(mode==="res"&&!SHOP.resOpen)err=E("الحجز من الموقع مسكّر هلّق، اتصل فينا.","Online booking is closed right now, please call us.");
-  if(err){}else if(mode==="del"){
+  if(err){}else if(mode==="del"&&HOW==="self"){
+    if(!TBL||!TKEY)err=E("ما عرفنا رقم الطاولة. امسح الـ QR يلي عالطاولة من جديد.","We could not read the table number. Scan the QR on your table again.");
+    else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
+    m=["🪑 طاولة "+TBL+" · اطلب بنفسك — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order].concat($("dName").value.trim()?["",`الاسم: ${$("dName").value.trim()}`]:[]);
+  }else if(mode==="del"){
     if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب اسمك الكامل ورقم التلفون.","Enter your full name and phone number.");
     else if($("dPhone").value.replace(/\D/g,"").length<7)err=E("رقم التلفون ناقص.","The phone number looks incomplete.");
     else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
@@ -739,12 +744,14 @@ $("send").onclick=()=>{
   }
   if($("notes").value.trim())m.push("",`ملاحظات: ${$("notes").value.trim()}`);
   $("err").textContent=err;if(err){$("out").classList.remove("on");return}
-  const txt0=m.join("\n");
+  const txt0=m.map((l,i)=>i===0&&l.trim()?`*${l}*`:/^(المجموع|النهار|الوقت|عدد الأشخاص):/.test(l)?`*${l}*`:l).join("\n").replace(/\nالمجموع: (\$[\d.]+)$/m,"\n*المجموع: $1*");
   const show=(ok,code)=>{const txt=code?txt0+"\n\n"+`رقم الحجز: ${code}`:txt0;$("okMsg").textContent=ok;$("msg").textContent=txt;$("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     $("codeBox").hidden=!code;if(code)$("codeBox").innerHTML=E(`رقم حجزك: <b class="num">${code}</b><small>احفظو. إذا بدك تلغي، فوت عالصفحة واضغط «إلغاء حجز» وحطّ تلفونك وهالرقم.</small>`,`Your booking code: <b class="num">${code}</b><small>Keep it. To cancel, open this page, tap “Cancel a booking” and enter your phone and this code.</small>`);
     $("wa").textContent=mode==="del"?E("✅ تأكيد وإرسال الطلبية","✅ Confirm & send the order"):E("افتح واتساب","Open WhatsApp");$("wa").classList.toggle("big",mode==="del");$("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
   const plain=mode==="del"?E("آخر خطوة 👇 اضغط «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! اضغط «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
   const markBooked=code=>{if(mode!=="res"||!sel.size)return;const d=$("rDate").value;BOOKED[d]=dayList(d).concat([{from:$("rTime").value,to:$("rTo").value,tables:[...sel],code,ph:$("rPhone").value.replace(/\D/g,"").slice(-8),people,name:$("rName").value.trim()}]);saveBooked();sel.clear();renderPlan()};
+  if(mode==="del"&&HOW==="self"){window.__PEND={kind:"self",table:TBL,key:TKEY,name:$("dName").value.trim()||("طاولة "+TBL),phone:"",time:"🪑 طاولة "+TBL,order,total:total().toFixed(2),addr:"",loc:"",notes:$("notes").value.trim()};
+    show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
   if(mode==="del"){window.__PEND={kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[`💳 الدفع: ${PAY}${$("dChange").value.trim()&&/كاش/.test(PAY)?" ("+$("dChange").value.trim()+")":""}`,$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")};
     show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
   if(!GAS){const code=mode==="res"?String(100000+Math.floor(Math.random()*900000)):"";markBooked(code);show(plain,code);return}
@@ -775,8 +782,15 @@ function applyLang(){const en=LANG==="en";document.documentElement.lang=en?"en":
   $("send").textContent=mode==="del"?E("📋 راجع الطلب","📋 Review the order"):E("بعت الحجز عالواتساب","Send booking on WhatsApp");renderBar()}
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){};applyLang();showHours()};
 // one page per link: "res" = booking only, "ta" = take-away only, "" = both (with tabs)
-const PAGE=(()=>{const v="ta";if(/^(res|ta)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta)$/.test(q))return q}catch(e){}return ""})();
-if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":"قهوتنا — تيك أواي"}
+// 🪑 Self Order: a customer sitting at a table orders from their phone (QR on the table → ?t=7)
+const SELF=("ta"==="self")||/[?&]p=self\b/.test(location.search);
+const TBL=(()=>{try{const t=new URLSearchParams(location.search).get("t")||"";return /^\d{1,3}$/.test(t)?t:""}catch(e){return ""}})();
+function selfOpenNow(){return !!(SHOP.selfOpen===true&&openNow())}
+function howOpen(){return HOW==="self"?selfOpenNow():HOW==="del"?delOpenNow():taOpenNow()}
+const TKEY=(()=>{try{const k=new URLSearchParams(location.search).get("k")||"";return /^[A-Za-z0-9]{3,12}$/.test(k)?k:""}catch(e){return ""}})();
+const tblTxt=()=>TBL?E("🪑 طاولة "+TBL,"🪑 Table "+TBL):E("🪑 طاولة ؟","🪑 Table ?");
+const PAGE=(()=>{const v="ta";if(/^(res|ta|self)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta|self)$/.test(q))return q}catch(e){}return ""})();
+if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":PAGE==="self"?"اطلب بنفسك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":PAGE==="self"?"Self Order":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":PAGE==="self"?"قهوتنا — اطلب بنفسك":"قهوتنا — تيك أواي";if(PAGE==="self"){HOW="self";document.body.classList.add("one-ta","selfpg");pt.insertAdjacentHTML("afterend",`<p class="tblbadge" id="tblBadge">${tblTxt()}</p>`)}}
 renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
 if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(r.imgs)IMGS=r.imgs;if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
@@ -847,7 +861,7 @@ $("dLoc").onclick=()=>{const S=$("dLocS");if(!navigator.geolocation){S.textConte
   S.textContent=E("عم جيب موقعك… اسمحلنا إذا سألك.","Getting your location… allow it if asked.");
   navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);LOC=`https://maps.google.com/?q=${la},${lo}`;S.innerHTML=E(`✅ انحطّ موقعك. <a href="${LOC}" target="_blank" rel="noopener">شوفو عالخريطة</a>`,`✅ Location added. <a href="${LOC}" target="_blank" rel="noopener">See it on the map</a>`);$("dLoc").classList.add("ok")},
     ()=>{S.textContent=E("ما قدرنا ناخد موقعك. اكتب العنوان بالتفصيل، أو اسمح للموقع من إعدادات التلفون.","Could not get your location. Write the full address, or allow location in your phone settings.")},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
-var HOW;try{HOW=sessionStorage.getItem("a7w-how")||undefined}catch(e){}
+var HOW;try{HOW=sessionStorage.getItem("a7w-how")||undefined}catch(e){}if(SELF)HOW="self";
 function hoursOk(){return !!(openNow()&&RU(new Date().toISOString().slice(0,10)).ta)}
 function delLink(){const u=String(SHOP.totersUrl||"").trim();return /^https:\/\//.test(u)?u:""}
 function delOpenNow(){return !!(SHOP.delOpen!==false&&hoursOk())}
@@ -859,7 +873,7 @@ function taClosedMsg(){const h=HR(ymdL(new Date())),m=new Date().getHours()*60+n
   if(h.open&&m<h.o)return E(`منفتح اليوم الساعة ${t12(h.from)}. فيك تتطلّع عالمنيو هلّق.`,`We open today at ${t12(h.from)}. You can browse the menu now.`);
   return E("مسكّرين هلّق. فيك تتطلّع عالمنيو، وجرّب بعدين.","We are closed right now. You can browse the menu and try later.")}
 // first the customer picks: take-away (order here) or delivery (opens the delivery app link)
-function showDel(){const ta=mode==="del",tOk=taOpenNow(),dOk=delOpenNow();
+function showDel(){if(HOW==="self"){showSelf();return}const ta=mode==="del",tOk=taOpenNow(),dOk=delOpenNow();
   if(HOW==="pick"&&!tOk)HOW=undefined;if(HOW==="del"&&!dOk)HOW=undefined;
   const any=tOk||dOk,choose=ta&&any&&!HOW;$("howTop").hidden=!choose;$("howOn").hidden=!(ta&&any&&HOW);
   [["hbPick",tOk],["hbDel",dOk]].forEach(([id,ok])=>{const b=$(id);b.disabled=!ok;b.classList.toggle("off",!ok);b.querySelectorAll(".hbst").forEach(x=>x.remove());if(!ok)b.insertAdjacentHTML("beforeend",`<em class="hbst">${E("مسكّر هلّق","Closed now")}</em>`)});
@@ -870,7 +884,14 @@ function showDel(){const ta=mode==="del",tOk=taOpenNow(),dOk=delOpenNow();
   const dl=HOW==="del";$("dTimeL").textContent=dl?E("إيمتى بدك ياه يوصل؟","When should it arrive?"):E("إيمتى بتجي تاخدو؟","When will you pick it up?");
   $("payNote").textContent=dl?E("بتدفع لما يوصلك الطلب.","You pay when the order arrives."):E("بتدفع لما تستلم الطلب من المحل.","You pay when you pick up the order.");
   if($("fTitle")&&ta)$("fTitle").textContent=dl?E("تفاصيل الدليفري 🛵","Delivery details 🛵"):E("تفاصيل التيك أواي 🥡","Take-away details 🥡")}
-function setHow(v){HOW=v;try{sessionStorage.setItem("a7w-how",v)}catch(e){}showDel();renderMenu();renderBar();window.__spy&&window.__spy()}
+function showSelf(){const ok=selfOpenNow();$("howTop").hidden=true;$("howOn").hidden=true;["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=false});
+  $("taClosed").hidden=ok;if(!ok)$("taClosed").textContent=E("الطلب من الطاولة مسكّر هلّق. فيك تتطلّع عالمنيو، واطلب من الجرسون.","Ordering from the table is closed right now. You can browse the menu and order from the waiter.");
+  $("howBox").hidden=true;$("totF").hidden=true;$("pickF").hidden=false;$("tail").hidden=false;$("err").textContent="";
+  ["dPhone","dAddr","dLoc","dLocS","dPay","dChange","dTime","dTimeL","payNote"].forEach(i=>{const x=$(i);if(!x)return;x.hidden=true;const l=document.querySelector(`label[for="${i}"]`);if(l)l.hidden=true;const n=x.nextElementSibling;if(n&&n.classList&&n.classList.contains("pnote")&&i==="dPhone")n.hidden=true});
+  const pl=[...$("pickF").querySelectorAll("label")].find(l=>!l.htmlFor&&$("dPay")&&l.nextElementSibling===$("dPay"));if(pl)pl.hidden=true;
+  const nl=document.querySelector('label[for="dName"]');if(nl)nl.innerHTML=E("اسمك (اختياري)","Your name (optional)");
+  if($("fTitle"))$("fTitle").textContent=E(tblTxt()+" · اطلب بنفسك","Self Order · "+tblTxt())}
+function setHow(v){if(SELF)v="self";HOW=v;try{sessionStorage.setItem("a7w-how",v)}catch(e){}showDel();renderMenu();renderBar();window.__spy&&window.__spy()}
 $("hbPick").onclick=()=>{setHow("pick");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
 $("hbDel").onclick=()=>{setHow("del");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
 document.querySelectorAll("#howOn .sg").forEach(b=>b.onclick=()=>{if(b.disabled||b.dataset.how===HOW)return;

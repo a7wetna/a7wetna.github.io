@@ -107,7 +107,7 @@ label{display:block;font-weight:700;margin:12px 0 5px;font-size:14px}
 .etag{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.etag .btn{min-height:46px;font-weight:800}
 .odnav{display:flex;align-items:center;gap:8px;margin:6px 0 10px}.odnav .btn{min-width:44px;font-size:20px}.odt{flex:1;text-align:center}.odt b{display:block;font-size:17px;color:var(--yel)}.odt input{margin-top:4px;max-width:180px;min-height:34px;font-size:13px}
 .osum{border:1.5px solid rgba(255,201,60,.45);border-radius:16px;padding:10px 12px;margin:0 0 12px;background:#100b08}.osum .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.osum .c{border-radius:12px;padding:8px 10px;background:#1a120d;border:1px solid #3a2a20}.osum .c small{display:block;color:var(--mut);font-size:12px}.osum .c b{font-size:19px}.osum .c.big{grid-column:1/-1;background:#13301e;border-color:#2ead5b}.osum .c.big b{font-size:24px;color:#8fe3ad}.osum .c.wait b{color:var(--yel)}.osum .c.no b{color:#bbb}.osum h4{margin:10px 0 4px;font-size:13.5px;color:var(--mut)}.osum .pl{display:flex;flex-wrap:wrap;gap:6px}.osum .pl span{border:1px solid #3a2a20;border-radius:10px;padding:3px 9px;font-size:13px;background:#140d09}
-.okind{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px;background:#2a1a0c;color:#ffb26b}.okind.del{background:#0f2433;color:#7fc8ff}.oinf{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:13.5px}.oinf a{color:#7fc8ff}
+.okind{display:inline-block;border-radius:8px;padding:1px 8px;font-weight:800;font-size:13px;background:#2a1a0c;color:#ffb26b}.bk .otm{font-size:13.5px;color:var(--ink);margin:4px 0 2px}.bk .otm b{color:var(--yel)}.okind.self{background:#2a2410;color:var(--yel)}.okind.del{background:#0f2433;color:#7fc8ff}.oinf{display:flex;flex-direction:column;gap:2px;margin:6px 0;font-size:13.5px}.oinf a{color:#7fc8ff}
 .st.ready{background:#0f2e2b;color:#7fe6da}.st.done{background:#222;color:#999}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:700}
@@ -254,7 +254,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
     <div class="live"><span class="pill" id="pRes"></span><span class="pill" id="pTa"></span></div><span class="who" id="who"></span><button class="btn sm" id="logout2" aria-label="خروج">خروج</button></div>
   <nav role="tablist">
     <button role="tab" data-v="res" aria-selected="true">حجز طاولات<span class="badge num" id="bRes"></span></button>
-    <button role="tab" data-v="ta" aria-selected="false">التيك أواي<span class="badge num" id="bTa"></span></button>
+    <button role="tab" data-v="ta" aria-selected="false">تيك أواي ودليفري<span class="badge num" id="bTa"></span></button>
     <button role="tab" data-v="menu" aria-selected="false">المنيو</button>
     <button role="tab" data-v="sset" aria-selected="false">⚙️ الإعدادات</button>
     <button role="tab" data-v="set" aria-selected="false">الإعدادات</button>
@@ -318,7 +318,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
-  <div class="tadbox"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div></div>
+  <div class="tadbox"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div><div class="resgate tagate"><div><b>🪑 اطلب بنفسك</b><span class="mut selfGateHint"></span></div><button type="button" class="gate selfGate"></button></div></div>
   <div class="odnav"><button type="button" class="btn sm" data-od="-1" aria-label="النهار يلي قبل">›</button><div class="odt"><b id="oDayT">🥡 طلبات اليوم</b><input type="date" id="oDayPick" aria-label="اختار نهار"></div><button type="button" class="btn sm" data-od="1" id="oDayNext" aria-label="النهار يلي بعد">‹</button></div>
   <div class="osum" id="oSum"></div>
   <div class="row" style="margin-bottom:10px"><span class="sp"></span><div class="chips" id="oFilt"></div></div>
@@ -338,7 +338,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 <section id="v-set" hidden>
   <h3>⚡ تشغيل وتسكير سريع</h3>
   <div id="ownGates" class="owngates"></div>
-  <div class="tadbox"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div></div>
+  <div class="tadbox" id="setTad"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div><div class="resgate tagate"><div><b>🪑 اطلب بنفسك</b><span class="mut selfGateHint"></span></div><button type="button" class="gate selfGate"></button></div></div>
   <details class="statbox owneronly" id="statBox"><summary>👀 مين فات عالموقع</summary>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><div class="chips" id="stRng"></div><button type="button" class="btn sm" id="stRef">🔄 حدّث</button></div>
     <div id="stBody"><p class="mut">…</p></div>
@@ -346,6 +346,10 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
     <p class="mut" style="margin:0 0 6px;font-size:12.5px">ناس كتبوا رقمن بالحجز أو التيك أواي وما كفّوا لآخر. فيك تحكيهن بلطف.</p>
     <div id="stLeads"></div>
   </details>
+  <div class="lnkbox owneronly" id="selfBox"><h3 style="margin:0 0 4px">🪑 QR الطاولات · اطلب بنفسك</h3>
+    <p class="mut" style="margin:0 0 8px">كل طاولة إلها QR لحالها، فيه رقمها وكود سرّي. الزبون بيعمل سكان، بيطلب، وبيوصلك «🪑 طاولة 7». اطبعهن وحطّ كل واحد عطاولتو.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><label style="margin:0">الطاولات:</label><input id="selfT" placeholder="مثلاً: 1-27" style="max-width:150px"><button type="button" class="btn sm" id="selfMake">✅ جهّز الأكواد</button><button type="button" class="btn sm pri" id="selfPrint">🖨️ اطبع الـ QR</button><button type="button" class="btn sm" id="selfNew">🔄 غيّر كل الأكواد</button></div>
+    <p class="mut" id="selfInfo" style="margin:8px 0 0;font-size:12.5px"></p></div>
   <div class="lnkbox"><h3 style="margin:0 0 4px">🔗 لينك الحجز والـ QR</h3>
     <p class="mut" style="margin:0 0 8px">حطّ لينك الحجز بإنستا وفيسبوك وتيك توك والواتساب. الزبون بيكبس عليه أو بيعمل سكان للـ QR، وبيفوت دغري على حجز الطاولة.</p>
     <div id="lnkRows"></div>
@@ -582,6 +586,7 @@ function applyPerms(){const st=ROLE==="staff";Object.keys(SP0).forEach(k=>{docum
 // the «online booking» switch and the sections row live in a settings tab, not on the bookings page (too busy on phones)
 function placeGates(){const g=$("resGate")&&$("resGate").closest(".resgate"),sg=$("secGate");if(!g||!sg)return;
   const to=ROLE==="staff"?$("ssetBox"):$("ownGates");if(to&&g.parentNode!==to){to.append(g,sg)}
+  {const td=$("setTad");if(td){if(ROLE==="staff"){if(td.parentNode!==$("ssetBox"))$("ssetBox").append(td);td.hidden=!perm("gate")}else if(td.parentNode!==$("ownGates").parentNode)$("ownGates").after(td)}}
   // staff: the tables map lives in their settings tab; owner: next to the bookings
   const pb=document.querySelector(".planbox"),home=document.querySelector(".split");if(!pb||!home)return;
   if(ROLE==="staff"){if(pb.parentNode!==$("ssetMap"))$("ssetMap").append(pb)}else if(pb.parentNode!==home)home.prepend(pb)}
@@ -716,7 +721,9 @@ function taGateBtn(){const s=DB.settings,on=!!s.taOpen,link=/^https:\/\//.test(S
   document.querySelectorAll(".taGateHint").forEach(h=>h.textContent=on?"الزباين بيطلبوا من الموقع وبيمرقوا ياخدوا (بساعات الفتح).":"مسكّر: زر التيك أواي مسكّر عند الزبون.");
   const dOn=s.delOpen!==false;document.querySelectorAll(".delGate").forEach(g=>{g.className="gate delGate "+(dOn?"on":"off");delete g.dataset.sure;g.innerHTML=dOn?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"});
   document.querySelectorAll(".delGateHint").forEach(h=>h.textContent=!link?"ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.":dOn?"زر الدليفري مفتوح للزباين (بساعات الفتح).":"مسكّر: زر الدليفري مسكّر عند الزبون.")}
-function gateBtn(){taGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
+function selfGateBtn(){const on=DB.settings.selfOpen===true;document.querySelectorAll(".selfGate").forEach(g=>{g.className="gate selfGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
+  document.querySelectorAll(".selfGateHint").forEach(h=>h.textContent=on?"الزباين القاعدين بالمطعم بيطلبوا من الـ QR عالطاولة (بساعات الفتح).":"مسكّر: الـ QR عالطاولات بيفرجي المنيو بس.")}
+function gateBtn(){taGateBtn();selfGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
 $("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — كبوس احفظ")};
 // archive: everything that already happened (past days), with all the details
 /* upcoming bookings, one after the other with their dates (today on) */
@@ -795,6 +802,7 @@ function periodTable(){const v=$("dayRange").value,t=new Date();let from,to;
   return head+`<table class="ptab"><thead><tr><th>الساعة</th><th>الاسم</th><th>أشخاص</th><th>الطاولة</th><th>الحالة</th></tr></thead>${Object.keys(byDay).map(d=>{const B=byDay[d];
     return `<tbody><tr class="pday" data-day="${d}"><td colspan="5">📅 ${dl(d)} — حجوزات: <b class="num">${B.length}</b> · طاولات محجوزة: <b class="num">${B.reduce((s,b)=>s+b.tables.length,0)}</b> · أشخاص: <b class="num">${B.reduce((s,b)=>s+b.people,0)}</b></td></tr>${B.map(b=>`<tr><td class="num">${b.time}–${toOf(b)}</td><td>${esc(b.name)}</td><td class="num">${b.people}</td><td class="num">${b.tables.join("، ")||"—"}</td><td><span class="st ${b.status}">${RSTL[b.status]}</span></td></tr>`).join("")}</tbody>`}).join("")}</table>`}
 document.querySelectorAll(".taGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.taOpen&&!confirmInline(g))return;s.taOpen=!s.taOpen;persist();pills();if(view==="set")renderSet();toast(s.taOpen?"التيك أواي انفتح ✓":"التيك أواي تسكّر")});
+document.querySelectorAll(".selfGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.selfOpen===true;if(on&&!confirmInline(g))return;s.selfOpen=!on;persist();pills();if(view==="set")renderSet();gateBtn();toast(s.selfOpen?"اطلب بنفسك انفتح ✓":"اطلب بنفسك تسكّر")});
 document.querySelectorAll(".delGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.delOpen!==false;if(on&&!confirmInline(g))return;s.delOpen=!on;persist();pills();if(view==="set")renderSet();toast(s.delOpen?"الدليفري انفتح ✓":"الدليفري تسكّر")});
 $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!confirmInline(g))return;s.resOpen=!s.resOpen;persist();pills();toast(s.resOpen?"الحجز أونلاين انفتح ✓":"الحجز أونلاين تسكّر — الزباين ما بيقدروا يحجزوا من الموقع")};
 function pills(){const s=DB.settings;gateBtn();
@@ -1045,6 +1053,7 @@ function poster(canvas,text,logo,o={}){const M=encode(text),n=M.length,W=1080,H=
   const tags=o.tags||[["صاج","#FFC93C"],["فرن","#FF6A1A"],["فخارة","#FF4D7A"],["سندويش","#FFF3E0"],["بيتزا","#FFC93C"],["أرغيلة","#2EC4B6"]];
   c.font=`800 33px ${F}`;const pad=24,gap=12,ph=54,ws=tags.map(([t])=>c.measureText(t).width+pad*2),tot=ws.reduce((a,b)=>a+b,0)+gap*(tags.length-1);
   let px=(W+tot)/2;const py=Y+S+112;tags.forEach(([t,col],i)=>{px-=ws[i];c.fillStyle=col;rr(px,py,ws[i],ph,ph/2);c.fill();c.fillStyle="#1C0F0A";c.fillText(t,px+ws[i]/2,py+38);px-=gap});
+  if(o.foot){c.fillStyle="#f3e6d6";c.font=`700 38px ${F}`;c.fillText(o.foot,W/2,Y+S+232)}
   if(o.phone){c.fillStyle="#f3e6d6";c.font=`700 40px ${F}`;c.direction="ltr";c.fillText("📞 "+o.phone,W/2,Y+S+232);c.direction="rtl"}
   return canvas}
 return{encode,draw,poster}})();
@@ -1224,9 +1233,9 @@ function ticketDoc(o,kind){const P=parseOrd(o),d=new Date(o.at||Date.now()),dt=D
   h1{font-size:22px;text-align:center;margin:2px 0}h2{font-size:15px;text-align:center;margin:0 0 6px;font-weight:normal}.c{text-align:center}.row{display:flex;justify-content:space-between;gap:6px}
   .hr{border-top:2px dashed #000;margin:6px 0}.it{padding:5px 0;border-bottom:1px dashed #000}.q{font-size:24px;font-weight:900;min-width:40px;display:inline-block}.n{font-size:18px;font-weight:bold}
   .nt{border:2px solid #000;border-radius:4px;padding:3px 6px;margin-top:4px;font-size:16px;font-weight:bold}.tot{font-size:20px;font-weight:900}.sm{font-size:12px}.en{font-size:12px;color:#333}`;
-  let b="";if(kind==="k"){b=`<h1>🍳 المطبخ</h1><h2>${oKind(o)==="del"?"🛵 طلب دليفري":"🥡 طلب تيك أواي"} #${o.id}</h2><div class="row"><span>${esc(dt)}</span><span>${esc(o.name)}</span></div><div class="row"><b>${oKind(o)==="del"?"الوقت":"الاستلام"}: ${esc(oPick(o))}</b></div><div class="hr"></div>`+
+  let b="";if(kind==="k"){b=`<h1>🍳 المطبخ</h1>${oKind(o)==="self"?`<div style="text-align:center;font-size:34px;font-weight:900;border:3px solid #000;border-radius:8px;margin:4px 0">${esc(KL(o))}</div><h2>اطلب بنفسك #${o.id}</h2>`:`<h2>${oKind(o)==="del"?"🛵 طلب دليفري":"🥡 طلب تيك أواي"} #${o.id}</h2>`}<div class="row"><span>${esc(dt)}</span><span>${esc(o.name)}</span></div>${oKind(o)==="self"?"":`<div class="row"><b>${oKind(o)==="del"?"الوقت":"الاستلام"}: ${esc(oPick(o))}</b></div>`}<div class="hr"></div>`+
     P.items.map(i=>`<div class="it"><span class="q">${i.q}×</span> <span class="n">${esc(i.ar)}</span>${i.note?`<div class="nt">📝 ${esc(i.note)}</div>`:""}</div>`).join("")+(oNote(o)?`<div class="nt">📝 ملاحظة عامة: ${esc(oNote(o))}</div>`:"")+`<div class="c sm" style="margin-top:6px">عدد القطع: ${P.items.reduce((a,i)=>a+i.q,0)}</div>`}
-  else{b=`<h1>قهوتنا</h1><h2>مازة لبنانية · 03 33 87 11</h2><div class="hr"></div><div class="c"><b>سند ${oKind(o)==="del"?"طلب دليفري":"طلب تيك أواي"} #${o.id}</b></div><div class="row"><span>${esc(dt)}</span></div><div class="row"><span>الزبون: ${esc(o.name)}</span><span dir="ltr">${esc(o.phone)}</span></div><div class="row"><span>${oKind(o)==="del"?"الوقت":"الاستلام"}: ${esc(oPick(o))}</span></div>${oAddr(o)?`<div class="row"><span>📍 ${esc(oAddr(o))}</span></div>`:""}${oPayFull(o)?`<div class="row"><span>💳 ${esc(oPayFull(o))}</span></div>`:""}<div class="hr"></div>`+
+  else{b=`<h1>قهوتنا</h1><h2>مازة لبنانية · 03 33 87 11</h2><div class="hr"></div><div class="c"><b>سند ${oKind(o)==="self"?esc(KL(o)):oKind(o)==="del"?"طلب دليفري":"طلب تيك أواي"} #${o.id}</b></div><div class="row"><span>${esc(dt)}</span></div><div class="row"><span>الزبون: ${esc(o.name)}</span><span dir="ltr">${esc(o.phone)}</span></div><div class="row"><span>${oKind(o)==="del"?"الوقت":"الاستلام"}: ${esc(oPick(o))}</span></div>${oAddr(o)?`<div class="row"><span>📍 ${esc(oAddr(o))}</span></div>`:""}${oPayFull(o)?`<div class="row"><span>💳 ${esc(oPayFull(o))}</span></div>`:""}<div class="hr"></div>`+
     P.items.map(i=>`<div class="it"><div class="row"><span><b>${i.q} × ${esc(i.ar)}</b>${i.en?`<br><span class="en">${esc(i.en)}</span>`:""}</span><b dir="ltr">$${(+i.p).toFixed(2)}</b></div>${i.note?`<div class="sm">📝 ${esc(i.note)}</div>`:""}</div>`).join("")+
     `<div class="row tot" style="margin-top:6px"><span>المجموع</span><span dir="ltr">$${(+P.total).toFixed(2)}</span></div><div class="hr"></div><div class="c">شكراً إلكن 🙏 صحتين!</div>`}
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${kind==="k"?"المطبخ":"سند"} #${o.id}</title><style>${css}</style></head><body>${b}</body></html>`}
@@ -1242,11 +1251,11 @@ function openPrint(o,kind){openDoc((kind==="k"?"🍳 ورقة المطبخ":"�
 function dayDoc(day,L){const ok=L.filter(o=>o.status!=="cancel"),dn=L.filter(o=>o.status==="done"),wt=ok.filter(o=>o.status!=="done"),cx=L.filter(o=>o.status==="cancel"),T=a=>a.reduce((x,o)=>x+parseOrd(o).total,0),$$=v=>"$"+v.toFixed(2);
   const by=(a,f)=>{const m={};a.forEach(o=>{const k=f(o)||"ما انكتب";m[k]=m[k]||{n:0,t:0};m[k].n++;m[k].t+=parseOrd(o).total});return Object.entries(m).sort((x,y)=>y[1].t-x[1].t)};
   const hm=o=>{const d=new Date(o.at);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
-  const rows=[...L].sort((a,b)=>a.at-b.at).map((o,n)=>{const P=parseOrd(o);return `<tr class="${o.status==="cancel"?"cx":""}"><td>${n+1}</td><td>${hm(o)}</td><td>${oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي"}</td><td><b>${esc(o.name)}</b><br><span dir="ltr">${esc(o.phone)}</span>${oAddr(o)?`<br><small>📍 ${esc(oAddr(o))}</small>`:""}</td><td class="its">${P.items.map(i=>`${i.q} × ${esc(i.ar)}`).join("<br>")}</td><td>${esc(oPay(o)||"—")}</td><td>${OSL[o.status]||o.status}</td><td dir="ltr"><b>${$$(P.total)}</b></td></tr>`}).join("");
+  const rows=[...L].sort((a,b)=>a.at-b.at).map((o,n)=>{const P=parseOrd(o);return `<tr class="${o.status==="cancel"?"cx":""}"><td>${n+1}</td><td>${hm(o)}</td><td>${esc(KL(o))}</td><td><b>${esc(o.name)}</b><br><span dir="ltr">${esc(o.phone)}</span>${oAddr(o)?`<br><small>📍 ${esc(oAddr(o))}</small>`:""}</td><td class="its">${P.items.map(i=>`${i.q} × ${esc(i.ar)}`).join("<br>")}</td><td>${esc(oPay(o)||"—")}</td><td>${OSL[o.status]||o.status}</td><td dir="ltr"><b>${$$(P.total)}</b></td></tr>`}).join("");
   const css=`@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,Tahoma,sans-serif;color:#000;direction:rtl;font-size:12px;margin:0}h1{margin:0;font-size:22px}h2{margin:2px 0 10px;font-size:15px;font-weight:normal}.hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:6px;margin-bottom:10px}
   .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.c{border:1.5px solid #000;border-radius:6px;padding:6px 8px}.c small{display:block;font-size:11px}.c b{font-size:17px}.c.big{background:#e8f6ec}
   .pl{margin:4px 0 10px}.pl span{display:inline-block;border:1px solid #999;border-radius:5px;padding:2px 7px;margin:2px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #888;padding:4px 5px;vertical-align:top;text-align:right}th{background:#eee}tr.cx td{color:#888;text-decoration:line-through}.its{font-size:11.5px}tfoot td{font-weight:bold;background:#f4f4f4}`;
-  const kd=by(ok,o=>oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي"),py=by(dn,oPay);
+  const kd=by(ok,o=>oKind(o)==="self"?"🪑 اطلب بنفسك":oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي"),py=by(dn,oPay);
   return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قهوتنا · طلبات ${day}</title><style>${css}</style></head><body>
   <div class="hd"><div><h1>قهوتنا · حساب التيك أواي والدليفري</h1><h2>${esc(DTXT(day))}</h2></div><div style="font-size:11px">انطبع: ${esc(DTXT(ymd(new Date())))} ${hm({at:Date.now()})}</div></div>
   <div class="g"><div class="c big"><small>✅ اتاخدوا (${dn.length})</small><b dir="ltr">${$$(T(dn))}</b></div><div class="c"><small>🧾 كل الطلبات (${ok.length})</small><b dir="ltr">${$$(T(ok))}</b></div><div class="c"><small>⏳ لسّا ما اتاخدوا (${wt.length})</small><b dir="ltr">${$$(T(wt))}</b></div><div class="c"><small>✕ ملغيين (${cx.length})</small><b dir="ltr">${$$(T(cx))}</b></div></div>
@@ -1254,7 +1263,7 @@ function dayDoc(day,L){const ok=L.filter(o=>o.status!=="cancel"),dn=L.filter(o=>
   <table><thead><tr><th>#</th><th>الساعة</th><th>النوع</th><th>الزبون</th><th>الطلب</th><th>الدفع</th><th>الحالة</th><th>المجموع</th></tr></thead><tbody>${rows||`<tr><td colspan="8">ما في طلبات.</td></tr>`}</tbody>
   <tfoot><tr><td colspan="7">المجموع بلا الملغيين</td><td dir="ltr">${$$(T(ok))}</td></tr><tr><td colspan="7">✅ يلي اتاخدوا</td><td dir="ltr">${$$(T(dn))}</td></tr></tfoot></table></body></html>`}
 function dayTxt(day,L){const ok=L.filter(o=>o.status!=="cancel"),dn=L.filter(o=>o.status==="done"),T=a=>a.reduce((x,o)=>x+parseOrd(o).total,0);
-  return `قهوتنا · طلبات ${DTXT(day)}\n✅ اتاخدوا: ${dn.length} · $${T(dn).toFixed(2)}\n🧾 كل الطلبات: ${ok.length} · $${T(ok).toFixed(2)}\n\n`+[...L].sort((a,b)=>a.at-b.at).map((o,n)=>`${n+1}. ${oKind(o)==="del"?"🛵":"🥡"} ${o.name} · $${parseOrd(o).total.toFixed(2)} · ${OSL[o.status]||o.status}`).join("\n")}
+  return `قهوتنا · طلبات ${DTXT(day)}\n✅ اتاخدوا: ${dn.length} · $${T(dn).toFixed(2)}\n🧾 كل الطلبات: ${ok.length} · $${T(ok).toFixed(2)}\n\n`+[...L].sort((a,b)=>a.at-b.at).map((o,n)=>`${n+1}. ${oKind(o)==="self"?"🪑":oKind(o)==="del"?"🛵":"🥡"} ${o.name} · $${parseOrd(o).total.toFixed(2)} · ${OSL[o.status]||o.status}`).join("\n")}
 // ✏️ edit a take-away order after talking to the customer: quantities, notes, add/remove items, name, phone, time
 let OED=null;
 function ordText(E1){const sub=E1.items.reduce((a,i)=>a+i.q*i.u,0),d=Math.round(sub*(E1.disc||0))/100;
@@ -1292,7 +1301,8 @@ document.addEventListener("change",async e=>{const u=e.target.closest("[data-pup
 document.addEventListener("click",async e=>{const d=e.target.closest("[data-pdel]");if(d){e.preventDefault();if(!confirmInline(d))return;const r=await call("adminUploadItemImg",TOK,d.dataset.pdel,"","");if(r&&r.imgs){IMGS=r.imgs;renderMenu();toast("انشالت الصورة")}return}
   const v=e.target.closest("[data-pview]");if(v){window.open(`https://lh3.googleusercontent.com/d/${v.dataset.pview}=w1200`,"_blank")}});
 let oFilter="open";const OSL={new:"جديد",conf:"مأكّد ✅",ready:"جاهز",done:"اتاخد ✅",cancel:"ملغى"};
-const oKind=o=>/دليفري/.test(o.pick||"")?"del":"pick";
+const oKind=o=>/طاولة/.test(o.pick||"")?"self":/دليفري/.test(o.pick||"")?"del":"pick";
+const KL=o=>oKind(o)==="self"?"🪑 "+String(o.pick||"").replace(/^🪑\s*/,""):oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي";
 const oPick=o=>String(o.pick||"").replace(/^🛵\s*دليفري\s*·\s*/,"").replace(/^🥡\s*/,"");
 const oPay=o=>{const m=/💳\s*الدفع:\s*([^\n(]+)/.exec(o.note||"");return m?m[1].trim():""};
 const oPayFull=o=>{const m=/💳\s*الدفع:\s*([^\n]+)/.exec(o.note||"");return m?m[1].trim():""};
@@ -1306,7 +1316,7 @@ function ordersOf(d){if(odLive(d))return DB.orders.filter(o=>ymd(new Date(o.at))
 function renderOSum(L){const ok=L.filter(o=>o.status!=="cancel"),dn=L.filter(o=>o.status==="done"),wt=ok.filter(o=>o.status!=="done"),cx=L.filter(o=>o.status==="cancel");
   const T=a=>a.reduce((x,o)=>x+parseOrd(o).total,0),$$=v=>"$"+v.toFixed(2);
   const by=(a,f)=>{const m={};a.forEach(o=>{const k=f(o)||"ما انكتب";m[k]=m[k]||{n:0,t:0};m[k].n++;m[k].t+=parseOrd(o).total});return Object.entries(m).sort((x,y)=>y[1].t-x[1].t)};
-  const kd=by(ok,o=>oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي"),py=by(dn,oPay);
+  const kd=by(ok,o=>oKind(o)==="self"?"🪑 اطلب بنفسك":oKind(o)==="del"?"🛵 دليفري":"🥡 تيك أواي"),py=by(dn,oPay);
   $("oSum").innerHTML=!L.length?`<p class="mut" style="margin:4px 0">ما في طلبات بهالنهار.</p>`:`<div class="g">
     <div class="c big"><small>✅ اتاخدوا (${dn.length}) · المصاري يلي فاتت</small><b class="num">${$$(T(dn))}</b></div>
     <div class="c"><small>🧾 كل الطلبات (${ok.length})</small><b class="num">${$$(T(ok))}</b></div>
@@ -1322,18 +1332,18 @@ function renderTa(){
   const F=[["open","شغّالين"],["all","الكل"]];
   $("oFilt").innerHTML=F.map(([k,l])=>`<button class="chip" data-of="${k}" aria-pressed="${oFilter===k}">${l}</button>`).join("");
   const L=OLIST=ALL.filter(o=>oFilter==="all"||!["done","cancel"].includes(o.status)).sort((a,b)=>b.at-a.at);
-  const next={new:["conf","✅ أكّد الطلب"],conf:["ready","جاهز ✓"],ready:["done","✅ اتاخد"]},nextD={new:["conf","✅ أكّد الطلب"],conf:["ready","🛵 طلع مع الدليفري"],ready:["done","✅ وصل"]};
+  const next={new:["conf","✅ أكّد الطلب"],conf:["ready","جاهز ✓"],ready:["done","✅ اتاخد"]},nextD={new:["conf","✅ أكّد الطلب"],conf:["ready","🛵 طلع مع الدليفري"],ready:["done","✅ وصل"]},nextS={new:["conf","✅ أكّد الطلب"],conf:["ready","🍽️ انخدم"],ready:["done","💵 دفع"]};
   $("oList").innerHTML=L.length?L.map(o=>{const P=parseOrd(o),tot=P.total,ago=Math.round((Date.now()-o.at)/60000),d=new Date(o.at),hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
     const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,""),k=oKind(o),ad=oAddr(o),lc=oLoc(o),pay=oPayFull(o),nt=oNote(o),act=live&&!["done","cancel"].includes(o.status);
     return `<article class="bk ${o.status==="new"?"":["conf","ready"].includes(o.status)?"conf":"cancel"}">
-      <div class="row"><span class="okind ${k}">${k==="del"?"🛵 دليفري":"🥡 تيك أواي"}</span><span class="nm">${esc(o.name)}</span><span class="mut">${live&&ago<600?"من "+ago+" دقيقة":hm}</span><span class="sp"></span><span class="st ${o.status}">${OSL[o.status]||STL[o.status]}</span></div>
-      <div class="meta"><span>${k==="del"?"الوقت":"استلام"}: <b>${esc(oPick(o))}</b></span>${etaOf(o.id)&&["conf","ready"].includes(o.status)?`<span>⏱️ ${k==="del"?"بيوصل":"جاهز"} حوالي <b class="num">${hhmm(etaOf(o.id))}</b></span>`:""}<span class="num">${esc(o.phone)}</span><span>المجموع: <b class="num">$${tot.toFixed(2)}</b></span></div>
+      <div class="row"><span class="okind ${k}">${esc(KL(o))}</span><span class="nm">${esc(o.name)}</span><span class="mut">${live&&ago<90?"من "+ago+" دقيقة":""}</span><span class="sp"></span><span class="st ${o.status}">${OSL[o.status]||STL[o.status]}</span></div>
+      <div class="otm">🕒 ${esc(DTXT(ymd(d)))} · الساعة <b class="num">${hm}</b></div><div class="meta">${k==="self"?`<span>🪑 اطلب بنفسك</span>`:`<span>${k==="del"?"الوقت":"استلام"}: <b>${esc(oPick(o))}</b></span>`}${etaOf(o.id)&&["conf","ready"].includes(o.status)?`<span>⏱️ ${k==="del"?"بيوصل":"جاهز"} حوالي <b class="num">${hhmm(etaOf(o.id))}</b></span>`:""}<span class="num">${esc(o.phone)}</span><span>المجموع: <b class="num">$${tot.toFixed(2)}</b></span></div>
       ${ad||lc||pay?`<div class="oinf">${ad?`<span>📍 العنوان: <b>${esc(ad)}</b></span>`:""}${lc?`<span><a href="${esc(lc)}" target="_blank" rel="noopener">🗺️ افتح الموقع</a></span>`:""}${pay?`<span>💳 الدفع: <b>${esc(pay)}</b></span>`:""}</div>`:""}
       <pre class="ord">${P.items.map(i=>`<b>${i.q} ×</b> ${esc(i.ar)}  —  $${(+i.p).toFixed(2)}`+(i.note?`\n   📝 ${esc(i.note)}`:"")).join("\n")}${nt?`\n📝 ${esc(nt)}`:""}</pre>
       <div class="acts prt"><button class="btn sm" data-pr="${o.id}:k">🍳 للمطبخ</button><button class="btn sm" data-pr="${o.id}:r">🧾 سند</button>${act?`<button class="btn sm" data-oed="${o.id}">✏️ عدّل</button>`:""}</div>
-      <div class="acts">${live&&(k==="del"?nextD:next)[o.status]?`<button class="btn sm ok" data-os="${o.id}:${(k==="del"?nextD:next)[o.status][0]}">${(k==="del"?nextD:next)[o.status][1]}</button>`:""}
+      <div class="acts">${(()=>{const N=k==="self"?nextS:k==="del"?nextD:next;return live&&N[o.status]?`<button class="btn sm ok" data-os="${o.id}:${N[o.status][0]}">${N[o.status][1]}</button>`:""})()}
         ${act?`<button class="btn sm no" data-os="${o.id}:cancel">إلغي</button>`:""}
-        <a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">واتساب</a></div>
+        ${k==="self"?"":`<a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">واتساب</a>`}</div>
     </article>`}).join(""):`<p class="empty">${ALL.length?"كل طلبات هالنهار خلصت. اضغط «الكل» لتشوفن.":"ما في طلبات."}</p>`;
 }
 document.addEventListener("click",e=>{
@@ -1343,7 +1353,7 @@ document.addEventListener("click",e=>{
   const oe=e.target.closest("[data-oed]");if(oe){const o=DB.orders.find(x=>String(x.id)===oe.dataset.oed);if(o)openOrderEd(o);return}
   const pr=e.target.closest("[data-pr]");if(pr){const[id,k]=pr.dataset.pr.split(":");const o=OLIST.find(x=>String(x.id)===id)||DB.orders.find(x=>String(x.id)===id);if(o)openPrint(o,k);return}
   const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");
-    if(st==="conf"){const o=DB.orders.find(o=>o.id==id);if(o)openEta(o);return}
+    if(st==="conf"){const o=DB.orders.find(o=>o.id==id);if(o&&oKind(o)==="self"){setOS(id,"conf");return}if(o)openEta(o);return}
     if(!confirmInline(s))return;setOS(id,st)}});
 // ⏱️ when we confirm an order we tell the customer how long it takes
 let ETAO=null;
@@ -1359,10 +1369,10 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-etax]")){$("eta
   if(m>0){try{const E=JSON.parse(localStorage.getItem("a7w-eta")||"{}");E[o.id]=Date.now()+m*6e4;localStorage.setItem("a7w-eta",JSON.stringify(E))}catch(_){}}setOS(o.id,"conf",m)});
 const etaOf=id=>{try{return JSON.parse(localStorage.getItem("a7w-eta")||"{}")[id]||0}catch(_){return 0}};
 const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
-function setOS(id,st,mins){const o=DB.orders.find(o=>o.id==id);if(!o)return;o.status=st;persist();pills();renderTa();toast((st==="conf"?"الطلب تأكّد":OSL[st])+" ✓");
+function setOS(id,st,mins){const o=DB.orders.find(o=>o.id==id);if(!o)return;o.status=st;persist();pills();renderTa();toast((st==="conf"?(oKind(o)==="self"?"راح عالمطبخ":"الطلب تأكّد"):OSL[st])+" ✓");if(oKind(o)==="self")return;
     if(st==="conf"||st==="ready"){const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,""),P=parseOrd(o),del=oKind(o)==="del";
-      const tm=mins>0?(del?`\n\n🛵 بتوصلك خلال ${mins} دقيقة تقريباً (حوالي الساعة ${hhmm(Date.now()+mins*6e4)}).`:`\n\n⏱️ بتكون جاهزة خلال ${mins} دقيقة (حوالي الساعة ${hhmm(Date.now()+mins*6e4)}).`):"";
-      const msg=st==="conf"?`مرحبا ${o.name} 👋\nوصلتنا طلبيتك من قهوتنا ✅ وطلبيتك مشيت، عم نحضّرلك ياها.\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\nالمجموع: $${(+P.total).toFixed(2)}${tm}\n\n${del?"شكراً إلك 🙏":"منخبّرك أوّل ما تجهز 🙏"}`:(del?`مرحبا ${o.name}، طلبيتك من قهوتنا طلعت مع الدليفري 🛵 وصارت عالطريق لعندك 👍`:`مرحبا ${o.name}، طلبيتك من قهوتنا جاهزة ✅ فيك تمرق تاخدها 👍`);
+      const tm=mins>0?(del?`\n\n*🛵 بتوصلك خلال ${mins} دقيقة تقريباً (حوالي الساعة ${hhmm(Date.now()+mins*6e4)}).*`:`\n\n*⏱️ بتكون جاهزة خلال ${mins} دقيقة (حوالي الساعة ${hhmm(Date.now()+mins*6e4)}).*`):"";
+      const msg=st==="conf"?`مرحبا ${o.name} 👋\n*✅ وصلتنا طلبيتك من قهوتنا وطلبيتك مشيت*، عم نحضّرلك ياها.\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\n*المجموع: $${(+P.total).toFixed(2)}*${tm}\n\n${del?"شكراً إلك 🙏":"منخبّرك أوّل ما تجهز 🙏"}`:(del?`مرحبا ${o.name}، *طلبيتك من قهوتنا طلعت مع الدليفري 🛵* وصارت عالطريق لعندك 👍`:`مرحبا ${o.name}، *طلبيتك من قهوتنا جاهزة ✅* فيك تمرق تاخدها 👍`);
       window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`,"_blank")}}
 
 /* ---------- menu editor ---------- */
@@ -1415,7 +1425,19 @@ $("mSave").onclick=()=>{DB.menu=JSON.parse(JSON.stringify(draft));persist();rend
 $("mUndo").onclick=()=>{draft=null;renderMenu()};
 
 /* ---------- settings ---------- */
-function renderSet(){const s=DB.settings;setTimeout(renderDB);renderSecGate();if(!renderSet.st){renderSet.st=1;renderStats()}renderLinks();renderSP();
+const SELFURL=t=>PUB+"/self?t="+t+"&k="+((DB.settings.selfKeys||{})[t]||"");
+function selfRange(v){const out=new Set();String(v||"").split(/[,،\s]+/).forEach(p=>{const m=/^(\d{1,3})(?:-(\d{1,3}))?$/.exec(p.trim());if(!m)return;let a=+m[1],b=+(m[2]||m[1]);if(b<a)[a,b]=[b,a];for(let i=a;i<=Math.min(b,a+150);i++)if(i>0)out.add(String(i))});return[...out]}
+function selfKey(){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let k="";const r=crypto.getRandomValues(new Uint8Array(6));r.forEach(x=>k+=c[x%c.length]);return k}
+function renderSelf(){if(!$("selfInfo"))return;const K=DB.settings.selfKeys||{},T=Object.keys(K).sort((a,b)=>a-b);if(document.activeElement!==$("selfT")&&!$("selfT").value)$("selfT").value=DB.settings.selfTables||"";
+  $("selfInfo").textContent=T.length?`جاهزين ${T.length} طاولة: ${T.join("، ")}`:"بعد ما جهّزت أكواد. اكتب أرقام الطاولات واضغط «جهّز الأكواد».";$("selfPrint").disabled=!T.length}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#selfMake")){const T=selfRange($("selfT").value);if(!T.length){toast("اكتب أرقام الطاولات، مثلاً 1-27");return}const K=Object.assign({},DB.settings.selfKeys||{});Object.keys(K).forEach(t=>{if(!T.includes(t))delete K[t]});T.forEach(t=>{if(!K[t])K[t]=selfKey()});DB.settings.selfKeys=K;DB.settings.selfTables=$("selfT").value.trim();persist();renderSelf();toast("الأكواد جاهزة ✓");return}
+  if(e.target.closest("#selfNew")){if(!confirmInline(e.target.closest("#selfNew")))return;const K={};Object.keys(DB.settings.selfKeys||{}).forEach(t=>K[t]=selfKey());DB.settings.selfKeys=K;persist();renderSelf();toast("تغيّروا كل الأكواد. لازم تطبع الـ QR من جديد.");return}
+  if(e.target.closest("#selfPrint")){const K=DB.settings.selfKeys||{},T=Object.keys(K).sort((a,b)=>a-b);if(!T.length)return;
+    const F=getComputedStyle(document.body).fontFamily;const cards=T.map(t=>{const c=document.createElement("canvas");QR.poster(c,SELFURL(t),qrLogo,{font:F,title:"🪑 طاولة "+t,sub:"📲 اطلب بنفسك · Self Order",foot:"امسح الكود واطلب من تلفونك · Scan & order"});return `<div class="cd"><img src="${c.toDataURL("image/png")}"></div>`}).join("");
+    const css=`@page{size:A4;margin:7mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#fff}.g{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.cd{break-inside:avoid;page-break-inside:avoid}.cd img{width:100%;display:block;border-radius:3mm}`;
+    openDoc("🪑 QR الطاولات",`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>قهوتنا · QR الطاولات</title><style>${css}</style></head><body><div class="g">${cards}</div></body></html>`,T.map(t=>`طاولة ${t}: ${SELFURL(t)}`).join("\n"));return}});
+function renderSet(){const s=DB.settings;setTimeout(renderSelf);setTimeout(renderDB);renderSecGate();if(!renderSet.st){renderSet.st=1;renderStats()}renderLinks();renderSP();
   $("secs").innerHTML=SECTIONS.filter(sec=>Object.values(SPOTS).some(v=>v.sec===sec.id)).map(sec=>{const open=!closedSecs().includes(sec.id),n=Object.values(SPOTS).filter(x=>x.sec===sec.id&&!x.off).length;
     return `<div class="setrow"><div class="tx"><b>${sec.name}</b><span>${n} طاولات · ${open?"مفتوح للحجز":"مسكّر، ما بيبيّن للحجز"}</span></div><button class="tg" role="switch" aria-checked="${open}" data-sec="${sec.id}"><span class="sw"></span></button></div>
     <label class="cnote">لما يكون مسكّر بيكتب عليه: <input data-cnote="${sec.id}" value="${esc((s.closedNote||{})[sec.id]||"")}" placeholder="مسكّر بالشتوية" maxlength="40"></label>`}).join("");
