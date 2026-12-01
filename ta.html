@@ -221,9 +221,10 @@ select:disabled{opacity:.45}
 <div id="howBox" hidden><label data-en="How do you want it?">كيف بدك ياه؟</label><div class="chips how" id="how2"><button type="button" class="chip" aria-pressed="true" data-v="pick" data-en="🥡 I'll pick it up">🥡 بمرق باخدو</button><button type="button" class="chip" aria-pressed="false" data-v="del" data-en="🛵 Delivery">🛵 دليفري لعندي</button></div></div>
 <div id="totF" class="totf" hidden><p class="dltxt"></p><a class="dlbtn big" id="delLink2" href="#" target="_blank" rel="noopener"></a><small data-en="What you picked here stays saved, so you know what to order there.">اللي نقّيتو هون بيضلّ محفوظ، لتعرف شو تطلب هونيك.</small></div>
 <div id="pickF">
-<label for="dName"><span data-en="Name">الاسم</span> <span style="color:var(--org)">*</span></label><input id="dName" autocomplete="name">
+<label for="dName"><span data-en="Full name">الاسم الكامل</span> <span style="color:var(--org)">*</span></label><input id="dName" autocomplete="name">
 <label for="dPhone"><span data-en="Phone number">رقم التلفون</span> <span style="color:var(--org)">*</span></label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 123 456" class="num" style="text-align:right"><small class="pnote" data-en="We receive your number so we can contact you about your order.">رقمك بيوصلنا لنقدر نتواصل معك بخصوص طلبك.</small>
-<label for="dAddr"><span data-en="Your location: share it 📍 or write the full address">موقعك: إبعتو 📍 أو اكتب العنوان بالتفصيل</span> <span style="color:var(--org)">*</span></label><button type="button" class="locbtn" id="dLoc" data-en="📍 Share my location">📍 إبعت موقعي</button><small class="pnote" id="dLocS"></small><textarea id="dAddr" rows="2" maxlength="300" placeholder="أو اكتب: المنطقة، الشارع، البناية، الطابق" data-en-ph="e.g. Hamra, Makdessi St., Al Nour bldg, 3rd floor"></textarea>
+<label for="dAddr"><span data-en="Address (area, street, building, floor)">العنوان (المنطقة، الشارع، البناية، الطابق)</span> <span style="color:var(--org)">*</span></label><textarea id="dAddr" rows="2" maxlength="300" placeholder="مثلاً: الحمرا، شارع المقدسي، بناية النور، طابق 3" data-en-ph="e.g. Hamra, Makdessi St., Al Nour bldg, 3rd floor"></textarea>
+<button type="button" class="locbtn" id="dLoc" data-en="📍 Share my location (if you can)">📍 إبعت موقعي (إذا فيك)</button><small class="pnote" id="dLocS"></small>
 <label for="dTime" data-en="When will you pick it up?">إيمتى بتجي تاخدو؟</label><select id="dTime"></select>
 <p class="note" data-en="You pay when you pick up the order.">بتدفع لما تستلم الطلب من المحل.</p>
 </div></div>
@@ -325,7 +326,7 @@ function renderMenu(){
     const rows=c.items.map((it,ii)=>[it,ii]).filter(([it])=>onTA(it)).filter(([it])=>!q||it[0].toLowerCase().includes(q)||it[1].includes(q));
     if(!rows.length)return;
     html+=`<h2 class="sec" id="c${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`;
-    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;return `<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
+    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;if(mode==="del"&&typeof taOpenNow==="function"&&!taOpenNow())return `<div class="item view"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`;return `<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
   });
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
   window.__spy&&window.__spy();
@@ -339,7 +340,7 @@ const discAmt=()=>Math.round(sub()*taDisc())/100;
 const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
-function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden;B.hidden=!show;
+function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden&&taOpenNow();B.hidden=!show;
   if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
       <div class="b2"><span class="bqty"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><b class="num" aria-label="${E("الكمية","Quantity")}">${l.n}</b><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button></span>
@@ -381,7 +382,7 @@ function setMode(m){
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
 }
 $("t-del").onclick=()=>setMode("del");$("t-res").onclick=()=>setMode("res");
-$("next").onclick=()=>{$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
+$("next").onclick=()=>{if(mode==="del"&&!taOpenNow()){$("taClosed").hidden=false;$("taClosed").scrollIntoView({behavior:"smooth",block:"center"});return}$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
 $("showAll").onclick=()=>{showAll=true;renderPlan();$("plan-anchor").scrollIntoView({behavior:"smooth",block:"start"})};
 $("pMinus").onclick=()=>setPeople(Math.max(0,people-1));
 $("pN").oninput=()=>{const v=Math.floor(+$("pN").value);setPeople(v>=1?Math.min(200,v):0)};
@@ -673,9 +674,10 @@ $("send").onclick=()=>{
   if(mode==="del"&&(!SHOP.taOpen||!openNow()||!RU(new Date().toISOString().slice(0,10)).ta))err=E("التيك أواي مسكّر هلّق.","Take-away is closed right now.");
   else if(mode==="res"&&!SHOP.resOpen)err=E("الحجز من الموقع مسكّر هلّق، اتصل فينا.","Online booking is closed right now, please call us.");
   if(err){}else if(mode==="del"){
-    if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب الاسم ورقم التلفون.","Enter your name and phone number.");
+    if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب اسمك الكامل ورقم التلفون.","Enter your full name and phone number.");
+    else if($("dPhone").value.replace(/\D/g,"").length<7)err=E("رقم التلفون ناقص.","The phone number looks incomplete.");
     else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
-    else if(!LOC&&$("dAddr").value.trim().length<8)err=E("إبعت موقعك 📍 أو اكتب العنوان بالتفصيل (المنطقة، الشارع، البناية، الطابق).","Share your location 📍 or write your full address (area, street, building, floor).");
+    else if($("dAddr").value.trim().length<6)err=E("اكتب العنوان بالتفصيل (المنطقة، الشارع، البناية، الطابق).","Write your full address (area, street, building, floor).");
     m=["طلب تيك أواي — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,"",`الاسم: ${$("dName").value.trim()}`,`التلفون: ${$("dPhone").value.trim()}`,`العنوان: ${$("dAddr").value.trim()||"(بعت موقعو 📍)"}`].concat(LOC?[`📍 الموقع: ${LOC}`]:[],[`وقت الاستلام: ${$("dTime").value}`]);
   }else{
     if(!$("rName").value.trim()||!$("rPhone").value.trim())err=E("اكتب الاسم ورقم التلفون.","Enter your name and phone number.");
@@ -741,7 +743,7 @@ renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClos
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
 if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
   if(r.menu&&r.menu.length){MENU=r.menu;renderCats();renderMenu();renderBar()}
-  fillFrom();fillTo();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());showHours();showDel();$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
+  fillFrom();fillTo();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());showHours();showDel();if(mode==="del"){renderMenu();renderBar()}$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
 
 // after "Open WhatsApp": start fresh, so coming back shows an empty form
 $("wa").addEventListener("click",()=>{setTimeout(()=>{

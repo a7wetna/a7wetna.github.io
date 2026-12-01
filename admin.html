@@ -222,6 +222,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .delcard .dhd{display:flex;align-items:center;gap:10px}.delcard .gate{flex:none}
 .prov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px}.prov[hidden]{display:none}.prbox{background:#1b140e;border:1px solid #3a2a20;border-radius:16px;padding:12px;width:min(420px,100%);max-height:94vh;display:flex;flex-direction:column}.prhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#prF{flex:1;min-height:55vh;width:100%;border:0;border-radius:10px;background:#fff}.practs{display:flex;gap:8px;margin-top:10px}.practs .btn{flex:1}.acts.prt{margin-top:6px}
 .tadbox{border:1.5px solid rgba(255,201,60,.4);border-radius:16px;padding:10px;margin:0 0 12px;background:#100b08}.tadbox .tadh{display:block;margin:0 4px 8px;font-size:16px;color:#FFC93C}.tadbox .resgate{margin-bottom:8px}.tadbox .resgate:last-child{margin-bottom:0}
+.oebox{width:min(460px,100%)}.oescroll{overflow-y:auto;max-height:68vh;padding:2px}.oebox label{display:block;margin:8px 0 2px;font-weight:700;font-size:13px}.oebox input,.oebox select,.oebox textarea{width:100%;margin-top:3px}.oebox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oeit{border:1px solid #3a2a20;border-radius:12px;padding:8px;margin:8px 0;background:#140d09}.oe1{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.oe2{display:flex;gap:6px;align-items:center}.oe2 input{flex:1;margin:0;height:34px}.oebox .bqty{display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px}.oebox .bqty button{width:32px;height:32px;border:0;background:none;color:#FFC93C;font:800 18px Outfit,sans-serif}.oebox .bqty b{min-width:24px;text-align:center}.oebox .bx{width:34px;height:34px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a}.oetot{font-size:17px;margin:10px 0 0}
 </style></head>
 <body>
 
@@ -568,7 +569,7 @@ let ROLE="owner";
 // what the staff may do: the owner decides (settings → «شو بيقدر يعمل الموظف؟»); the server checks it too
 const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي والدليفري أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
   ["غير أقسام",[["ta","🥡 تاب التيك أواي (يشوف الطلبات ويغيّر حالتها)"],["menu","📖 تاب المنيو (بس يطفّي ويشغّل «متوفّر»)"]]]];
-const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,secs:false,reports:true,ta:false,menu:false};let ME=null;
+const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,secs:false,reports:true,ta:true,menu:false};let ME=null;
 const perm=k=>ROLE==="owner"||!!Object.assign({},SP0,(ME&&ME.perm)||{})[k];
 function applyPerms(){const st=ROLE==="staff";Object.keys(SP0).forEach(k=>{document.body.classList.toggle("np-"+k,st&&!perm(k));document.body.classList.toggle("p-"+k,st&&perm(k))});
   if((!st&&view==="sset")||(st&&((view==="ta"&&!perm("ta"))||(view==="menu"&&!perm("menu"))||view==="set"))){view="res";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v==="res")))}}
@@ -1208,9 +1209,9 @@ $("fOk").onclick=()=>{
 /* ---------- take-away ---------- */
 // the order text from the site: "• 2 × name (en) — $x" lines, "📝 note" under an item, "المجموع: $x"
 function parseOrd(o){const its=o.items||[];if(its.length!==1||!/^•/m.test(String(its[0][1])))return{items:its.map(([q,n,p])=>({q,ar:String(n),en:"",p:q*p,note:""})),total:its.reduce((a,[q,,p])=>a+q*p,0)};
-  const L=[];let tot=+its[0][2]||0;String(its[0][1]).split("\n").forEach(r=>{const m=/^•\s*(\d+)\s*×\s*(.+?)(?:\s*\(([^()]*)\))?\s*—\s*\$([\d.]+)/.exec(r.trim());
+  const L=[];let tot=+its[0][2]||0,disc=0;String(its[0][1]).split("\n").forEach(r=>{const m=/^•\s*(\d+)\s*×\s*(.+?)(?:\s*\(([^()]*)\))?\s*—\s*\$([\d.]+)/.exec(r.trim());
     if(m){L.push({q:+m[1],ar:m[2].trim(),en:(m[3]||"").trim(),p:+m[4],note:""});return}const n=/^📝\s*(.+)/.exec(r.trim());if(n&&L.length){L[L.length-1].note=n[1].trim();return}
-    const t=/المجموع:\s*\$([\d.]+)/.exec(r);if(t)tot=+t[1]});return{items:L,total:tot}}
+    const dc=/حسم\s*(\d+)%/.exec(r);if(dc)disc=+dc[1];const t=/^المجموع:\s*\$([\d.]+)/.exec(r.trim());if(t)tot=+t[1]});return{items:L,total:tot,disc}}
 // 🖨️ kitchen ticket (no prices) and 🧾 receipt, both sized for an 80mm printer (or saved as PDF)
 function ticketDoc(o,kind){const P=parseOrd(o),d=new Date(o.at||Date.now()),dt=DTXT(ymd(d))+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   const css=`@page{size:80mm auto;margin:3mm}*{box-sizing:border-box}body{font-family:Arial,Tahoma,sans-serif;width:74mm;margin:0 auto;color:#000;direction:rtl;font-size:14px}
@@ -1230,6 +1231,35 @@ function openPrint(o,kind){PRO={o,kind};let ov=$("prOv");if(!ov){ov=document.cre
     $("prP").onclick=()=>{const w=window.open("","_blank");if(!w){try{$("prF").contentWindow.focus();$("prF").contentWindow.print()}catch(e){toast("ما زبط، جرّب من الكمبيوتر")}return}w.document.open();w.document.write(ticketDoc(PRO.o,PRO.kind).replace("</body>","<script>onload=()=>{setTimeout(()=>print(),250)}<\/script></body>"));w.document.close()};
     $("prS").onclick=()=>{const t=ticketTxt(PRO.o,PRO.kind);if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}}
   $("prT").textContent=(kind==="k"?"🍳 ورقة المطبخ":"🧾 سند")+" · #"+o.id;$("prF").srcdoc=ticketDoc(o,kind);ov.hidden=false}
+// ✏️ edit a take-away order after talking to the customer: quantities, notes, add/remove items, name, phone, time
+let OED=null;
+function ordText(E1){const sub=E1.items.reduce((a,i)=>a+i.q*i.u,0),d=Math.round(sub*(E1.disc||0))/100;
+  return {text:E1.items.map(i=>`• ${i.q} × ${i.ar}${i.en?` (${i.en})`:""} — $${(i.q*i.u).toFixed(2)}`+(i.note?`\n   📝 ${i.note}`:"")).join("\n")+(E1.disc?`\nالمجموع قبل الحسم: $${sub.toFixed(2)}\n🎁 حسم ${E1.disc}%: −$${d.toFixed(2)}`:"")+`\nالمجموع: $${(sub-d).toFixed(2)}`,total:+(sub-d).toFixed(2)}}
+function openOrderEd(o){const P=parseOrd(o);OED={o,disc:P.disc||0,name:o.name,phone:o.phone,pick:o.pick||"",note:o.note||"",items:P.items.map(i=>({q:i.q,ar:i.ar,en:i.en,u:i.q?+(i.p/i.q).toFixed(2):+i.p,note:i.note||""}))};
+  let ov=$("oeOv");if(!ov){ov=document.createElement("div");ov.id="oeOv";ov.className="prov";document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.hidden=true}}
+  ov.hidden=false;renderOrderEd()}
+function renderOrderEd(){const E1=OED,R=ordText(E1),M=[];(DB.menu||[]).forEach(c=>c.items.forEach(it=>{if(it.ta!==false)M.push(it)}));
+  $("oeOv").innerHTML=`<div class="prbox oebox"><div class="prhd"><b>✏️ تعديل الطلب #${E1.o.id}</b><button type="button" class="btn sm" data-oex>✕</button></div>
+   <div class="oescroll"><div class="two"><label>الاسم<input data-oef="name" value="${esc(E1.name)}"></label><label>التلفون<input data-oef="phone" class="num" value="${esc(E1.phone)}"></label></div>
+   <label>وقت الاستلام<input data-oef="pick" value="${esc(E1.pick)}"></label>
+   ${E1.items.map((i,k)=>`<div class="oeit"><div class="oe1"><b>${esc(i.ar)}</b><span class="num">$${(i.q*i.u).toFixed(2)}</span></div><div class="oe2"><span class="bqty"><button type="button" data-oeq="${k}:-1">−</button><b class="num">${i.q}</b><button type="button" data-oeq="${k}:1">+</button></span><input data-oen="${k}" value="${esc(i.note)}" placeholder="📝 ملاحظة"><button type="button" class="bx" data-oer="${k}">✕</button></div></div>`).join("")||'<p class="empty">ما في أصناف.</p>'}
+   <label>➕ زيد صنف<select data-oeadd><option value="">— نقّي صنف —</option>${M.map((it,k)=>`<option value="${k}">${esc(it.ar)} · $${(+it.p).toFixed(2)}</option>`).join("")}</select></label>
+   <label>ملاحظات الطلب (العنوان، الموقع…)<textarea data-oef="note" rows="3">${esc(E1.note)}</textarea></label>
+   ${E1.disc?`<p class="mut">🎁 حسم ${E1.disc}% محسوب</p>`:""}<p class="oetot">المجموع: <b class="num">$${R.total.toFixed(2)}</b></p></div>
+   <div class="practs"><button type="button" class="btn pri" data-oes>💾 احفظ التعديل</button><button type="button" class="btn" data-oesw>💾 احفظ وابعتلو واتساب</button></div></div>`;
+  $("oeOv").__M=M}
+document.addEventListener("input",e=>{if(!OED)return;const f=e.target.closest("[data-oef]");if(f){OED[f.dataset.oef]=f.value;return}const n=e.target.closest("[data-oen]");if(n){OED.items[+n.dataset.oen].note=n.value.slice(0,80)}});
+document.addEventListener("change",e=>{const a=e.target.closest("[data-oeadd]");if(!a||!OED||a.value==="")return;const it=$("oeOv").__M[+a.value];const ex=OED.items.find(i=>i.ar===it.ar);if(ex)ex.q++;else OED.items.push({q:1,ar:it.ar,en:it.en,u:+it.p,note:""});renderOrderEd()});
+document.addEventListener("click",e=>{if(!OED||!$("oeOv")||$("oeOv").hidden)return;
+  if(e.target.closest("[data-oex]")){$("oeOv").hidden=true;return}
+  const q=e.target.closest("[data-oeq]");if(q){const[k,d]=q.dataset.oeq.split(":").map(Number);OED.items[k].q=Math.max(1,OED.items[k].q+d);renderOrderEd();return}
+  const r=e.target.closest("[data-oer]");if(r){OED.items.splice(+r.dataset.oer,1);renderOrderEd();return}
+  const sv=e.target.closest("[data-oes],[data-oesw]");if(sv){if(!OED.items.length){toast("لازم يكون في صنف واحد عالأقل");return}if(!OED.name.trim()||!OED.phone.trim()){toast("الاسم والتلفون لازم");return}
+    const R=ordText(OED),o=OED.o;o.name=OED.name.trim();o.phone=OED.phone.trim();o.pick=OED.pick.trim();o.note=OED.note.trim();o.items=[[1,R.text,R.total]];
+    if(GA&&TOK)call("adminEditOrder",TOK,o.id,{name:o.name,phone:o.phone,time:o.pick,order:R.text,total:R.total.toFixed(2),notes:o.note}).then(()=>toast("انحفظ تعديل الطلب ✓")).catch(()=>{});else toast("انحفظ تعديل الطلب ✓");
+    renderTa();$("oeOv").hidden=true;
+    if(sv.hasAttribute("data-oesw")){const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,""),P=parseOrd(o);
+      window.open(`https://wa.me/${intl}?text=${encodeURIComponent(`مرحبا ${o.name} 👋\nعدّلنا طلبيتك من قهوتنا متل ما حكينا ✅\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\nالمجموع: $${(+P.total).toFixed(2)}\n\nشكراً 🙏`)}`,"_blank")}}});
 let oFilter="open";const OSL={new:"جديد",conf:"مأكّد ✅",ready:"جاهز",done:"استلم",cancel:"ملغى"};
 function renderTa(){
   const F=[["open","شغّالين"],["all","الكل"]];
@@ -1242,7 +1272,7 @@ function renderTa(){
       <div class="row"><span class="nm">${esc(o.name)}</span><span class="mut">من ${ago} دقيقة</span><span class="sp"></span><span class="st ${o.status}">${OSL[o.status]||STL[o.status]}</span></div>
       <div class="meta"><span>استلام: <b>${esc(o.pick)}</b></span><span class="num">${esc(o.phone)}</span><span>المجموع: <b class="num">$${tot.toFixed(2)}</b></span></div>
       <pre class="ord">${parseOrd(o).items.map(i=>`<b>${i.q} ×</b> ${esc(i.ar)}  —  $${(+i.p).toFixed(2)}`+(i.note?`\n   📝 ${esc(i.note)}`:"")).join("\n")}${o.note?`\n📝 ${esc(o.note)}`:""}</pre>
-      <div class="acts prt"><button class="btn sm" data-pr="${o.id}:k">🍳 للمطبخ</button><button class="btn sm" data-pr="${o.id}:r">🧾 سند</button></div>
+      <div class="acts prt"><button class="btn sm" data-pr="${o.id}:k">🍳 للمطبخ</button><button class="btn sm" data-pr="${o.id}:r">🧾 سند</button>${!["done","cancel"].includes(o.status)?`<button class="btn sm" data-oed="${o.id}">✏️ عدّل</button>`:""}</div>
       <div class="acts">${next[o.status]?`<button class="btn sm ok" data-os="${o.id}:${next[o.status][0]}">${next[o.status][1]}</button>`:""}
         ${!["done","cancel"].includes(o.status)?`<button class="btn sm no" data-os="${o.id}:cancel">إلغي</button>`:""}
         <a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">واتساب</a></div>
@@ -1250,6 +1280,7 @@ function renderTa(){
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-of]");if(f){oFilter=f.dataset.of;renderTa();return}
+  const oe=e.target.closest("[data-oed]");if(oe){const o=DB.orders.find(x=>String(x.id)===oe.dataset.oed);if(o)openOrderEd(o);return}
   const pr=e.target.closest("[data-pr]");if(pr){const[id,k]=pr.dataset.pr.split(":");const o=DB.orders.find(x=>String(x.id)===id);if(o)openPrint(o,k);return}
   const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");if(!confirmInline(s))return;
     const o=DB.orders.find(o=>o.id==id);o.status=st;persist();pills();renderTa();toast((st==="conf"?"الطلب تأكّد":OSL[st])+" ✓");
