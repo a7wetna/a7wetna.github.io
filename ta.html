@@ -176,6 +176,7 @@ select:disabled{opacity:.45}
 .bdisc{display:flex;justify-content:space-between;margin:4px 10px 0;padding:6px 10px;border-radius:10px;background:rgba(47,191,113,.12);border:1px dashed #2fbf71;color:#7ee2a8;font-weight:800;font-size:13px}.bdisc b{font:800 14px Outfit,sans-serif}
 .bill .bhd{padding-left:104px}.bill{isolation:isolate}.bclr{position:absolute;left:8px;top:4px;height:26px;padding:0 9px;border-radius:9px;border:1px solid #a33;background:#1b0f0c;color:#ff8a7a;font:800 11.5px Cairo,sans-serif;cursor:pointer;z-index:2}.bclr.sure,.fb.clr.sure{background:#E5391B;color:#fff;border-color:#E5391B}
 .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.fb{min-height:44px;border-radius:12px;border:1.5px solid rgba(255,201,60,.5);background:#16100b;color:var(--ink);font:800 14px Cairo,sans-serif;cursor:pointer}.fb.clr{border-color:#a33;color:#ff8a7a}
+body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode #menu,body.formmode #howOn,body.formmode #bill{display:none!important}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -247,7 +248,7 @@ select:disabled{opacity:.45}
 </div></div>
 <div id="tail"><label for="notes" data-en="Notes">ملاحظات</label><textarea id="notes" placeholder="بلا بصل، كرسي ولاد، أي شي بدك…" data-en-ph="No onions, kids' chair, anything you need…"></textarea>
 <div class="sum" id="sum"></div>
-<button type="button" class="go" id="send">بعت عالواتساب</button><div class="fbtns" id="fBtns"><button type="button" class="fb" id="formBack" data-en="↩️ Back to the menu">↩️ رجوع عالمنيو</button><button type="button" class="fb clr" data-clr data-en="🗑️ Clear the order">🗑️ امسح الطلب</button></div>
+<button type="button" class="go" id="send">بعت عالواتساب</button><div class="fbtns" id="fBtns"><button type="button" class="fb" id="formBack" data-en="↩️ Back to edit the order">↩️ رجوع وعدّل الطلب</button><button type="button" class="fb clr" data-clr data-en="🗑️ Clear the order">🗑️ امسح الطلب</button></div>
 </div><div class="err" id="err" role="alert"></div>
 <div class="out" id="out">
 <p class="note" id="okMsg"></p><div id="codeBox" class="codebox" hidden></div>
@@ -354,8 +355,8 @@ document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");i
 document.addEventListener("click",e=>{
   if(e.target.closest("#billGo")){$("next").click();return}
   const cl=e.target.closest("[data-clr]");if(cl){if(!cl.dataset.sure){cl.dataset.sure="1";cl.dataset.t=cl.textContent;cl.textContent=E("أكيد؟ كبوس كمان مرّة","Sure? Tap again");cl.classList.add("sure");setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent=cl.dataset.t;cl.classList.remove("sure")}},4000);return}
-    cart={};NOTE={};save();$("form").hidden=true;$("err").textContent="";renderMenu();renderBar();window.scrollTo({top:0,behavior:"smooth"});return}
-  if(e.target.closest("#formBack")){$("form").hidden=true;$("err").textContent="";renderBar();window.__spy&&window.__spy();($("bill")&&!$("bill").hidden?$("bill"):$("catsBar")).scrollIntoView({behavior:"smooth",block:"start"});return}
+    document.body.classList.remove("formmode");cart={};NOTE={};save();$("form").hidden=true;$("err").textContent="";renderMenu();renderBar();window.scrollTo({top:0,behavior:"smooth"});return}
+  if(e.target.closest("#formBack")){document.body.classList.remove("formmode");$("form").hidden=true;$("err").textContent="";renderBar();window.__spy&&window.__spy();($("bill")&&!$("bill").hidden?$("bill"):$("catsBar")).scrollIntoView({behavior:"smooth",block:"start"});return}
   const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];delete NOTE[r.dataset.rm];save();renderMenu();renderBar()}},true);
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
@@ -379,7 +380,7 @@ document.addEventListener("click",e=>{
 });
 $("q").addEventListener("input",renderMenu);
 function setMode(m){
-  mode=m;$("t-del").setAttribute("aria-selected",m==="del");$("t-res").setAttribute("aria-selected",m==="res");
+  mode=m;document.body.classList.remove("formmode");$("t-del").setAttribute("aria-selected",m==="del");$("t-res").setAttribute("aria-selected",m==="res");
   $("resIntro").hidden=true;["cats","q","menu"].forEach(id=>$(id).hidden=m==="res");$("delF").hidden=m!=="del";$("resF").hidden=m!=="res";
   $("tail").hidden=m==="res";if($("fBtns"))$("fBtns").hidden=m==="res";if(typeof showDel==="function")showDel();
   $("fTitle").textContent=m==="del"?E("تفاصيل التيك أواي","Take-away details"):E("تفاصيل الحجز","Booking details");
@@ -387,7 +388,7 @@ function setMode(m){
   if(m==="res"){document.querySelectorAll("#meal .chip,#occ .chip").forEach(c=>c.setAttribute("aria-pressed","false"));$("occOther").hidden=true;["rName","rPhone","rPay","notes","occOther"].forEach(i=>{if($(i))$(i).value=""});sel.clear();people=0;$("pN").value="";$("rDate").min=today();$("rDate").value="";$("rTime").value="";fillFrom();fillTo();showAll=true;window.scrollTo(0,0);renderPlan();loadBooked()}const off=m==="res"&&!SHOP.resOpen;$("form").hidden=m!=="res"||off;$("resClosed").hidden=!off;document.body.classList.toggle("resoff",off);if($("cxBox"))$("cxBox").hidden=true;if($("mvBox"))$("mvBox").hidden=true;if($("cxBar"))$("cxBar").hidden=m!=="res";$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());$("sum").hidden=m==="res";$("out").classList.remove("on");$("err").textContent="";renderBar();
 }
 $("t-del").onclick=()=>setMode("del");$("t-res").onclick=()=>setMode("res");
-$("next").onclick=()=>{if(mode==="del"&&!taOpenNow()){$("taClosed").hidden=false;$("taClosed").scrollIntoView({behavior:"smooth",block:"center"});return}$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
+$("next").onclick=()=>{if(mode==="del")document.body.classList.add("formmode");if(mode==="del"&&!taOpenNow()){$("taClosed").hidden=false;$("taClosed").scrollIntoView({behavior:"smooth",block:"center"});return}$("form").hidden=false;renderBar();$("form").scrollIntoView({behavior:"smooth"})};
 $("showAll").onclick=()=>{showAll=true;renderPlan();$("plan-anchor").scrollIntoView({behavior:"smooth",block:"start"})};
 $("pMinus").onclick=()=>setPeople(Math.max(0,people-1));
 $("pN").oninput=()=>{const v=Math.floor(+$("pN").value);setPeople(v>=1?Math.min(200,v):0)};
