@@ -229,7 +229,9 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .oebox{width:min(460px,100%)}.oescroll{overflow-y:auto;max-height:68vh;padding:2px}.oebox label{display:block;margin:8px 0 2px;font-weight:700;font-size:13px}.oebox input,.oebox select,.oebox textarea{width:100%;margin-top:3px}.oebox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oeit{border:1px solid #3a2a20;border-radius:12px;padding:8px;margin:8px 0;background:#140d09}.oe1{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.oe2{display:flex;gap:6px;align-items:center}.oe2 input{flex:1;margin:0;height:34px}.oebox .bqty{display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px}.oebox .bqty button{width:32px;height:32px;border:0;background:none;color:#FFC93C;font:800 18px Outfit,sans-serif}.oebox .bqty b{min-width:24px;text-align:center}.oebox .bx{width:34px;height:34px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a}.oetot{font-size:17px;margin:10px 0 0}
 .picw{display:inline-flex;align-items:center;gap:6px}.pth{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #3a2a20;cursor:pointer}.picup{cursor:pointer}
 .st.tcode{background:#2a2108;color:#FFC93C;border:1px solid #D4A84A;font-weight:800;letter-spacing:2px}
+.shbox .shday{display:flex;gap:8px;align-items:center;margin:4px 0}.shbox .shday input{flex:1;min-width:0;text-align:center;font-size:16px}
 .shbox .shtop{display:flex;gap:8px;margin:4px 0}.shbox .shtop input{flex:1;min-width:0}.shrow .tcode{font-size:16px}
+.rstbox{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1.5px solid #a33;border-radius:14px;background:#1b0f0c}.rstbox>div{flex:1}.rstbox b{display:block;color:#ff8a7a}.rstbox .mut{font-size:13px}
 .gmbox{margin-top:10px;padding:10px 12px;border:1.5px solid #D4A84A;border-radius:14px;background:#1d1708}.gmbox>b{display:block;color:#FFC93C}.gmbox>small{display:block;margin:2px 0 8px}.gmnew{display:flex;gap:8px}.gmnew input{flex:1;min-width:0;font-size:18px;text-align:center}.gmrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #3a2e14;margin-top:8px}.gmt{font-weight:800}.gmc{font-size:22px;letter-spacing:4px;color:#FFC93C}.gmrow .btn{margin-inline-start:auto}
 .gmcode{display:block;margin-top:8px;padding:8px 10px;border:1.5px dashed #D4A84A;border-radius:12px;background:#2a2108;color:#FFC93C;font-weight:700}.gmcode b{font-size:22px;letter-spacing:4px;color:#fff}.gmcode small{display:block;color:#d9c9a0;font-weight:400;margin-top:2px}
 </style></head>
@@ -277,7 +279,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
     <div class="d" id="dLbl"></div>
     <button class="btn" id="dNext" aria-label="النهار يلي بعد">←</button>
     <input type="date" id="dPick" style="width:150px">
-  </div><p class="mut" style="margin:2px 0 8px;font-size:12px">كبوس على نهار لتنزل على حجوزاتو</p><div id="rDaysBody"></div></section>
+  </div><p class="mut" style="margin:2px 0 8px;font-size:12px">اضغط على نهار لتنزل على حجوزاتو</p><div id="rDaysBody"></div></section>
   <div class="split">
     <div class="planbox pane">
       <button type="button" class="ph maptog" id="mapTog" aria-expanded="true">🗺️ الطاولات <span class="mut" id="mapHint"></span></button>
@@ -287,7 +289,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
       <div class="legend"><span><i style="background:#7a5332"></i>فاضي</span><span><i style="background:#FFC93C"></i>طلب حجز (بانتظار التأكيد)</span><span><i style="background:#2EAD5B"></i>حجز مؤكد ✓</span><span><i style="background:#7a5332;opacity:.3"></i>مسكّر</span></div>
 
 
-      <p class="mut" style="text-align:center;margin:6px 0 0">كبوس على طاولة لتشوف حجوزاتها</p>
+      <p class="mut" style="text-align:center;margin:6px 0 0">اضغط على طاولة لتشوف حجوزاتها</p>
       </div>
     </div>
     <div class="pane listpane">
@@ -335,6 +337,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 <section id="v-self" hidden>
   <h3>⚡ تشغيل وتسكير «اطلب بنفسك»</h3>
   <div class="tadbox"><div class="resgate tagate"><div><b>🪑 اطلب بنفسك</b><span class="mut selfGateHint"></span></div><button type="button" class="gate selfGate"></button></div></div>
+  <div class="tadbox rstbox"><div><b>🧹 فضّي كل الطاولات</b><span class="mut">بيسكّر كل الحسابات المفتوحة، بيلغي كل طلبات الموافقة، وبيوقّف أكواد الألعاب. كل الطاولات بترجع فاضية. الأرشيف بيضلّ محفوظ.</span></div><button type="button" class="btn no" id="selfRst">🧹 فضّي الكل</button></div>
   <div class="tadbox"><div class="resgate tagate"><div><b>🎮 زاوية الألعاب</b><span class="mut">بتشتغل بس جوّا المحل: لحالها للطاولة اللي عليها حساب مفتوح، أو بكود الطاولة.</span></div><button type="button" class="gate gmGate"></button></div>
   <div class="gmbox"><b>🎮 أكواد الألعاب للطاولات</b><small class="mut">كل طاولة إلها كود. بيضلّ شغّال طول ما الطاولة مفتوحة، وبس تسكّرها بيبطل يمشي. طاولات «اطلب بنفسك» بياخدوا كود لحالن.</small>
    <div class="gmnew"><input id="gmT" type="tel" inputmode="numeric" maxlength="3" placeholder="رقم الطاولة"><button type="button" class="btn sm pri" id="gmGo">🎮 أعطي كود</button></div>
@@ -344,7 +347,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <h3 id="stH">🧾 الطاولات المفتوحة (الحسابات) <span class="badge num" id="stN"></span></h3>
   <div id="stBox"></div>
   <h3 id="shH">🗂️ كل الطاولات اللي انحجزت (الأرشيف)</h3>
-  <div class="shbox"><div class="shtop"><input id="shQ" placeholder="🔎 رقم طاولة، رقم حجز، اسم أو تلفون"><button type="button" class="btn sm" id="shR">🔄 حدّث</button></div><p class="mut" style="margin:4px 0">كل حجز بيضلّ محفوظ هون مع رقم الحجز، حتى بعد ما يتسكّر أو تنتهي صلاحيتو.</p><div id="shList"><p class="mut">اضغط 🔄 حدّث.</p></div></div>
+  <div class="shbox"><div class="shday"><button type="button" class="btn sm" id="shPrev" aria-label="النهار اللي قبل">›</button><input type="date" id="shD"><button type="button" class="btn sm" id="shNext" aria-label="النهار اللي بعد">‹</button></div><div class="shtop"><input id="shQ" placeholder="🔎 رقم طاولة، رقم حجز، اسم أو تلفون"><button type="button" class="btn sm" id="shR">🔄 حدّث</button></div><p class="mut" style="margin:4px 0">نقّي النهار. كل حجز بيضلّ محفوظ هون مع رقم الحجز، حتى بعد ما يتسكّر أو تنتهي صلاحيتو.</p><div id="shList"><p class="mut">اضغط 🔄 حدّث.</p></div></div>
   <h3>🎁 الحسم</h3>
   <div class="topbox"><p class="mut" style="margin:0 0 8px">للزبون القاعد بالمطعم يلي بيطلب من تلفونو. إذا حطّيت رقم (مثلاً 10)، بيطلعلو فوق «🎁 اطلب بنفسك واحصل على حسم 10%»، وبينحسب لحالو بالفاتورة. <b>0</b> = ما في حسم.</p>
     <div class="row" style="gap:8px"><label for="selfDiscX" style="margin:0">الحسم %</label><input id="selfDiscX" type="number" min="0" max="90" class="num" style="max-width:110px" placeholder="0"><button type="button" class="btn sm pri" id="selfDiscSave">💾 احفظ</button></div></div>
@@ -403,7 +406,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <h3>أيّام وساعات الفتح</h3>
   <div class="card"><p class="mut" style="margin-top:0">لكل نهار: أيّا ساعة منفتح وأيّا ساعة منسكّر. إذا نهار ما منفتح فيه (مثلاً التنين)، طفّي الزر حدّو: الزبون بيشوف «لا نفتح اليوم»، وما بيقدر يحجز هالنهار ولا يطلب تيك أواي.</p><div id="hours"></div></div>
   <h3>طاولات مسكّرة</h3>
-  <div class="card"><p class="mut" style="margin-top:0">كبوس على طاولة لتسكّرها أو تفتحها (مثلاً مكسورة أو محجوزة لحدا خاص). المسكّرة ما بتبيّن للحجز.</p><div id="sPlan"></div></div>
+  <div class="card"><p class="mut" style="margin-top:0">اضغط على طاولة لتسكّرها أو تفتحها (مثلاً مكسورة أو محجوزة لحدا خاص). المسكّرة ما بتبيّن للحجز.</p><div id="sPlan"></div></div>
   <h3>قواعد الحجز: نهار عادي / نهار عيد</h3>
   <div class="card">
     <div class="setrow"><div class="tx"><b>اليوم عيد 🎉</b><span>بتولّعها، بتمشي قواعد العيد عحجوزات اليوم.</span></div><button class="tg" role="switch" id="todayHol"><span class="sw"></span></button></div>
@@ -417,7 +420,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <div class="card"><div class="row"><input type="date" id="cdIn" style="max-width:200px"><button class="btn" id="cdAdd">سكّر هالنهار</button></div><div class="chips" id="cdList" style="margin-top:10px"></div></div>
   <h3>🔒 صالة أو طاولة محجوزة نهار كامل</h3>
   <div class="card"><p class="mut" style="margin-top:0">مثلاً الأربعا الـ VIP محجوزة لمناسبة: نقّي النهار والصالة (أو طاولات معيّنة). الزباين بيشوفوها «محجوزة» وما بيقدروا يحجزوها أونلاين هالنهار. بعد ما يقطع النهار بتنشال لحالها.</p>
-    <b style="display:block;margin:4px 0">1. نقّي النهارات (كبوس على قدّ ما بدك نهارات):</b>
+    <b style="display:block;margin:4px 0">1. نقّي النهارات (اضغط على قدّ ما بدك نهارات):</b>
     <div class="dbcal" id="dbCal"></div>
     <p class="mut" id="dbSel" style="margin:6px 0"></p>
     <b style="display:block;margin:8px 0 4px">2. شو المحجوز؟</b>
@@ -739,7 +742,7 @@ function cxRender(){if(ROLE==="staff")return;document.querySelectorAll("#cxScope
     $("cxYes").onclick=()=>{L.forEach(b=>{b.status="cancel";b.cxReason=r;b.by="صاحب المحل";b.bulk=true});persist();pills();renderRes();
       const dlS=DTXT;
       $("cxPrev").innerHTML=`<b style="color:#8fe3ad">✅ انلغوا ${L.length} حجوزات — ابعت لكل زبون</b>`;
-      box.innerHTML=`<p class="mut" style="margin:0 0 6px">كبوس «ابعت» حدّ كل اسم، بيفتح الواتساب والرسالة جاهزة.</p>`+L.map(b=>`<div class="cxrow"><span><b>${esc(b.name)}</b> · <bdi dir="ltr">${dlS(b.date)} ${b.time}</bdi> · <bdi dir="ltr">${esc(b.phone)}</bdi></span><button type="button" class="btn sm ok" data-bulkwa="${b.id}">📲 ابعت</button></div>`).join("")+`<div class="row" style="margin-top:8px"><button type="button" class="btn" id="cxAllDone">خلصت</button></div>`;
+      box.innerHTML=`<p class="mut" style="margin:0 0 6px">اضغط «ابعت» حدّ كل اسم، بيفتح الواتساب والرسالة جاهزة.</p>`+L.map(b=>`<div class="cxrow"><span><b>${esc(b.name)}</b> · <bdi dir="ltr">${dlS(b.date)} ${b.time}</bdi> · <bdi dir="ltr">${esc(b.phone)}</bdi></span><button type="button" class="btn sm ok" data-bulkwa="${b.id}">📲 ابعت</button></div>`).join("")+`<div class="row" style="margin-top:8px"><button type="button" class="btn" id="cxAllDone">خلصت</button></div>`;
       box.querySelectorAll("[data-bulkwa]").forEach(btn=>btn.onclick=()=>{const b=DB.bookings.find(x=>x.id==btn.dataset.bulkwa);waTo(b,"bulk");btn.textContent="✓ انبعت";btn.classList.remove("ok")});
       $("cxAllDone").onclick=()=>{cxDays.clear();$("cxPanel").open=false;cxRender()};toast(`انلغوا ${L.length} حجوزات`)}}}
 $("cxScope").onclick=e=>{const c=e.target.closest("[data-sc]");if(!c)return;cxSc=c.dataset.sc;cxRender()};
@@ -747,23 +750,27 @@ $("cxMonth").onchange=cxRender;
 $("cxCal").onclick=e=>{const m=e.target.closest("[data-xm]");if(m){cxMon=new Date(cxMon.getFullYear(),cxMon.getMonth()+ +m.dataset.xm,1);cxCal();return}const d=e.target.closest("[data-xd]");if(d&&!d.disabled){const k=d.dataset.xd;cxDays.has(k)?cxDays.delete(k):cxDays.add(k);cxRender()}};
 $("cxPanel").addEventListener("toggle",()=>{if($("cxPanel").open)cxRender()});
 function taGateBtn(){const s=DB.settings,on=!!s.taOpen,link=/^https:\/\//.test(String(s.totersUrl||""));
-  document.querySelectorAll(".taGate").forEach(g=>{g.className="gate taGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"});
+  document.querySelectorAll(".taGate").forEach(g=>{g.className="gate taGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
   document.querySelectorAll(".taGateHint").forEach(h=>h.textContent=on?"الزباين بيطلبوا من الموقع وبيمرقوا ياخدوا (بساعات الفتح).":"مسكّر: زر التيك أواي مسكّر عند الزبون.");
-  const dOn=s.delOpen!==false;document.querySelectorAll(".delGate").forEach(g=>{g.className="gate delGate "+(dOn?"on":"off");delete g.dataset.sure;g.innerHTML=dOn?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"});
+  const dOn=s.delOpen!==false;document.querySelectorAll(".delGate").forEach(g=>{g.className="gate delGate "+(dOn?"on":"off");delete g.dataset.sure;g.innerHTML=dOn?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
   document.querySelectorAll(".delGateHint").forEach(h=>h.textContent=!link?"ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.":dOn?"زر الدليفري مفتوح للزباين (بساعات الفتح).":"مسكّر: زر الدليفري مسكّر عند الزبون.")}
 function selfGateBtn(){const on=DB.settings.selfOpen===true;document.querySelectorAll(".selfGate").forEach(g=>{g.className="gate selfGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
   document.querySelectorAll(".selfGateHint").forEach(h=>h.textContent=on?"مفتوح: الزباين القاعدين بالمطعم بيطلبوا من تلفونن (بساعات الفتح)، وكبستها بتبيّن بالصفحة الرئيسية.":"مسكّر: الكبسة مخفية بالصفحة الرئيسية، وما حدا فيه يطلب.")}
+document.addEventListener("click",e=>{const b=e.target.closest("#selfRst");if(!b)return;if(!confirmInline(b))return;b.disabled=true;
+  call("adminSelfReset",TOK).then(r=>{b.disabled=false;delete b.dataset.sure;b.classList.remove("sure");b.innerHTML="🧹 فضّي الكل";if(r&&r.ok){STABS=[];SRQ=r.reqs||[];GMS=[];DB.orders.forEach(o=>{if(oKind(o)==="self"&&o.status!=="done"&&o.status!=="cancel")o.status="done"});persist();renderTabs();renderSR();renderGm();renderTa();pills();toast("🧹 كل الطاولات فضيت ✓")}else toast("ما زبط، جرّب كمان مرّة")}).catch(()=>{b.disabled=false;toast("ما زبط، جرّب كمان مرّة")})});
 let SHR=[];
-function shLoad(){if(!GA){renderSh();return}const L=$("shList");if(L&&!SHR.length)L.innerHTML=`<p class="mut">⏳ لحظة…</p>`;call("adminSelfHist",TOK,400).then(r=>{if(r&&r.rows){SHR=r.rows;renderSh()}}).catch(()=>{if(L)L.innerHTML=`<p class="mut">ما زبط، اضغط 🔄 حدّث.</p>`})}
+function shDay(){const i=$("shD");if(i&&!i.value)i.value=ymd(new Date());return i?i.value:""}
+function shLoad(){shDay();if(!GA){renderSh();return}const L=$("shList");if(L)L.innerHTML=`<p class="mut">⏳ لحظة…</p>`;call("adminSelfHist",TOK,1500,shDay()).then(r=>{if(r&&r.rows){SHR=r.rows;renderSh()}}).catch(()=>{if(L)L.innerHTML=`<p class="mut">ما زبط، اضغط 🔄 حدّث.</p>`})}
 function renderSh(){const L=$("shList");if(!L)return;const G={},ord=[];SHR.forEach(x=>{const k=x.sid||("r"+x.row);if(!G[k]){G[k]={k,rows:[]};ord.push(k)}G[k].rows.push(x)});
   const q=String(($("shQ")||{}).value||"").trim();
   const items=ord.map(k=>{const g=G[k],R=g.rows,first=R[R.length-1],code=(R.find(x=>x.code)||{}).code||"",acc=(R.find(x=>x.acc)||{}).acc||"",names=[...new Set(R.map(x=>x.name).filter(Boolean))],phones=[...new Set(R.map(x=>x.phone).filter(Boolean))],rounds=R.filter(x=>/طلب/.test(x.st)).length,tot=R.reduce((a,x)=>a+(parseFloat(String(x.total).replace(/[^\d.]/g,""))||0),0);
     const st=acc||(g.k[0]==="r"?(R[0].st==="موافق ✅"?"موافق، ما طلبوا بعد":R[0].st):"مفتوح 🟢");return{g,first,code,acc,names,phones,rounds,tot,st}}).filter(it=>!q||[it.first.tname,it.first.table,it.code,it.names.join(" "),it.phones.join(" ")].join(" ").includes(q));
   L.innerHTML=items.length?items.slice(0,120).map(it=>`<article class="bk shrow"><div class="row"><span class="okind self">🪑 ${esc(it.first.tname||("طاولة "+it.first.table))}</span><span class="mut">${esc(it.first.at)}</span>${it.code?`<span class="st tcode">🔑 ${esc(it.code)}</span>`:`<span class="mut">بلا رقم حجز</span>`}</div>
     <div class="meta"><span>${esc(it.st)}</span>${it.rounds?`<span>${it.rounds} جولة</span>`:""}${it.tot?`<span>المجموع <b class="num">$${it.tot.toFixed(2)}</b></span>`:""}${it.g.k[0]!=="r"?`<span class="mut">حساب ${esc(it.g.k)}</span>`:""}</div>
-    ${it.names.length||it.phones.length?`<div class="meta">${it.names.length?`<span>👤 ${esc(it.names.join("، "))}</span>`:""}${it.phones.length?`<span>📞 <b class="num">${esc(it.phones.join(" · "))}</b></span>`:""}</div>`:""}</article>`).join(""):`<p class="mut">ما في شي.</p>`}
-document.addEventListener("click",e=>{if(e.target.id==="shR"){shLoad();return}const h=e.target.closest("#shH");if(h)setTimeout(()=>{if(!h.classList.contains("folded"))shLoad()},0)});
+    ${it.names.length||it.phones.length?`<div class="meta">${it.names.length?`<span>👤 ${esc(it.names.join("، "))}</span>`:""}${it.phones.length?`<span>📞 <b class="num">${esc(it.phones.join(" · "))}</b></span>`:""}</div>`:""}</article>`).join(""):`<p class="mut">ما في طاولات انحجزت بهالنهار.</p>`}
+document.addEventListener("click",e=>{if(e.target.id==="shR"){shLoad();return}if(e.target.id==="shPrev"||e.target.id==="shNext"){const i=$("shD"),d=new Date(shDay()+"T12:00:00");d.setDate(d.getDate()+(e.target.id==="shNext"?1:-1));i.value=ymd(d);shLoad();return}const h=e.target.closest("#shH");if(h)setTimeout(()=>{if(!h.classList.contains("folded"))shLoad()},0)});
 document.addEventListener("input",e=>{if(e.target.id==="shQ")renderSh()});
+document.addEventListener("change",e=>{if(e.target.id==="shD")shLoad()});
 let GMS=[];
 function renderGm(){const B=$("gmList");if(!B)return;const L=GMS.slice().sort((a,b)=>a.table-b.table);
   B.innerHTML=L.length?L.map(g=>`<div class="gmrow"><span class="gmt">🪑 ${esc(g.tname||("طاولة "+g.table))}</span><b class="num gmc">${esc(g.code)}</b><span class="mut">${g.src==="self"?"اطلب بنفسك":"من الماتر"}</span><button type="button" class="btn sm no" data-gmx="${g.table}">✕ سكّر</button></div>`).join(""):`<p class="mut" style="margin:6px 0 0">ما في أكواد شغّالة هلّق.</p>`}
@@ -771,8 +778,8 @@ document.addEventListener("click",e=>{if(e.target.id==="gmGo"){const t=($("gmT")
     call("adminGameOpen",TOK,t).then(r=>{b.disabled=false;if(r&&r.ok){GMS=r.games||GMS;renderGm();$("gmT").value="";toast("🎮 كود طاولة "+t+": "+r.code)}else toast(r&&r.error==="table"?"ما في طاولة بهالرقم":"ما زبط، جرّب كمان مرّة")}).catch(()=>{b.disabled=false;toast("ما زبط، جرّب كمان مرّة")});return}
   const x=e.target.closest("[data-gmx]");if(x){if(!confirmInline(x))return;call("adminGameClose",TOK,x.dataset.gmx).then(r=>{if(r&&r.ok){GMS=r.games||[];renderGm();toast("الكود تسكّر ✓")}}).catch(()=>toast("ما زبط، جرّب كمان مرّة"))}});
 function gmGateBtn(){const on=DB.settings.gamesOn!==false;document.querySelectorAll(".gmGate").forEach(g=>{g.className="gate gmGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوحة<small>اضغط لتسكّرها</small>":"🔴 مسكّرة<small>اضغط لتفتحها</small>"})}
-function gateBtn(){taGateBtn();selfGateBtn();gmGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
-$("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — كبوس احفظ")};
+function gateBtn(){taGateBtn();selfGateBtn();gmGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"}
+$("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — اضغط احفظ")};
 // archive: everything that already happened (past days), with all the details
 /* upcoming bookings, one after the other with their dates (today on) */
 function renderUp(){if(!$("rUpBody"))return;const today=ymd(new Date()),nowM=new Date().getHours()*60+new Date().getMinutes();
@@ -1147,7 +1154,7 @@ const nextOn=b=>dayBookings().filter(x=>x.id!==b.id&&live(x)&&mins(x.time)>=mins
 const openBk=new Set();
 const narrow=()=>matchMedia("(max-width:599px)").matches;
 let MAPOPEN=false;function mapOpen(){return MAPOPEN}
-function mapApply(){const o=mapOpen();$("mapBody").hidden=!o;$("mapTog").setAttribute("aria-expanded",o);$("mapHint").textContent=o?"(كبوس لتطويها)":"(كبوس لتفتحها)";const pb=$("mapTog").closest(".planbox");pb&&pb.classList.toggle("mapshut",!o)}
+function mapApply(){const o=mapOpen();$("mapBody").hidden=!o;$("mapTog").setAttribute("aria-expanded",o);$("mapHint").textContent=o?"(اضغط لتطويها)":"(اضغط لتفتحها)";const pb=$("mapTog").closest(".planbox");pb&&pb.classList.toggle("mapshut",!o)}
 function renderRes(){renderSecGate();mapApply();
   const d=new Date(day+"T12:00"),today=ymd(new Date());
   const rel=day===today?"اليوم":day===addDays(today,1)?"بكرا":day===addDays(today,-1)?"مبارح":"";
@@ -1222,7 +1229,7 @@ document.addEventListener("click",e=>{
   const ed=e.target.closest("[data-edit]");if(ed){openForm(DB.bookings.find(x=>x.id==ed.dataset.edit));return}
 });
 /* two-tap cancel instead of a blocking browser dialog */
-function confirmInline(btn,q){if(btn.dataset.sure)return true;const o=btn.innerHTML;btn.dataset.sure=1;btn.classList.add("sure");btn.innerHTML=(q||"متأكد؟")+"<small>كبوس كمان مرّة لتأكّد</small>";setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.classList.remove("sure");btn.innerHTML=o}},4000);return false}
+function confirmInline(btn,q){if(btn.dataset.sure)return true;const o=btn.innerHTML;btn.dataset.sure=1;btn.classList.add("sure");btn.innerHTML=(q||"✓ تأكيد")+"<small>اضغط كمان مرّة لتأكّد</small>";setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.classList.remove("sure");btn.innerHTML=o}},4000);return false}
 
 /* ---------- phone booking form ---------- */
 let editing=null,fSel=new Set();
@@ -1239,7 +1246,7 @@ function renderFPlan(){const busy=fConflicts();
     if(SPOTS[n].cap<+$("fPpl").value&&!fSel.has(n)&&+$("fPpl").value<=7)return{cls:"small",label:spotName(n)+" صغيرة"};
     return{cls:fSel.has(n)?"pick":"",clickable:true,label:spotName(n)}},closedSecs(),{tagBelow:true,only});
   const cap=[...fSel].reduce((a,n)=>a+SPOTS[n].cap,0);
-  $("fPickLbl").textContent=fSel.size?`(${[...fSel].sort((a,b)=>a-b).join("، ")} · ${cap} محل)`:"(كبوس عالخريطة، أو خلّيها فاضية)";}
+  $("fPickLbl").textContent=fSel.size?`(${[...fSel].sort((a,b)=>a-b).join("، ")} · ${cap} محل)`:"(اضغط عالخريطة، أو خلّيها فاضية)";}
 function openForm(b){editing=b||null;
   $("dT").textContent=b?"عدّل الحجز":"حجز تلفون";
   $("fDate").value=b?b.date:day;$("fTime").value=b?b.time:(TIMES.includes(`${hour}:00`)?`${hour}:00`:"20:00");fillFTo(b?toOf(b):"");
@@ -1557,7 +1564,7 @@ function renderSet(){const s=DB.settings;setTimeout(renderSelf);setTimeout(rende
    s.notify=Object.assign({},N0,s.notify||{});
    $("sNotify").innerHTML=NE.map(([k,l])=>`<tr><td>${l}</td>${["owner","staff"].map(w=>`<td><button type="button" class="tg" role="switch" aria-checked="${!!s.notify[k][w]}" data-nt="${k}:${w}" style="margin:auto"><span class="sw"></span></button></td>`).join("")}</tr>`).join("");
    $("sNotify").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;const[k,w]=b.dataset.nt.split(":");s.notify[k]={...s.notify[k],[w]:!s.notify[k][w]};b.setAttribute("aria-checked",String(s.notify[k][w]));persist();toast("انحفظ ✓")}}$("sTopAr").value=s.topAr||"";$("sTopEn").value=s.topEn||"";const tp=()=>{$("sTopPrev").textContent="بيطلع هيك: "+(($("sTopAr").value.trim()||"نفتح اليوم من الساعة {من} إلى الساعة {لـ}").replace(/\{من\}/g,"12:00 PM").replace(/\{لـ\}/g,"11:30 PM"))};$("sTopAr").oninput=tp;tp();const DN=["الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت","الأحد"];s.discount=s.discount||[0,0,0,0,0,0,0];$("sDiscAr").value=s.discAr||"";$("sDiscEn").value=s.discEn||"";$("sDiscToday").value=s.discToday&&s.discToday.date===ymd(new Date())?s.discToday.pct:"";const dp=()=>{$("sDiscPrev").textContent="بيطلع هيك: "+($("sDiscAr").value.trim()||"🎁 احجز أونلاين اليوم واحصل على حسم {%}").replace(/\{%\}/g,(($("sDiscToday").value||s.discount[(new Date().getDay()+6)%7])||0)+"%")};$("sDiscAr").oninput=dp;autoTr("sTopAr","sTopEn");autoTr("sTaTopAr","sTaTopEn");autoTr("sDiscAr","sDiscEn");document.querySelectorAll("textarea.grow").forEach(grow);$("sDiscToday").oninput=dp;$("sDiscTodayClr").onclick=()=>{$("sDiscToday").value="";dp()};setTimeout(dp);$("sDelName").value=s.delName||"";$("sToters").value=s.totersUrl||"";$("sTaTopAr").value=s.taTopAr||"";$("sTaTopEn").value=s.taTopEn||"";$("sTaDisc").value=s.taDisc?String(s.taDisc):"";const th=()=>{const u=$("sToters").value.trim(),ok=/^https:\/\/\S+$/.test(u);$("sTotersHint").textContent=!u?"⚪ ما في لينك: زر الدليفري ما بيبيّن للزباين.":ok?"✅ اللينك منيح. بس تكبس 💾 حفظ بيبيّن الزر للزباين.":"⚠️ اللينك لازم يبلّش بـ https://";$("sTotersTry").hidden=!ok;$("sTotersTry").href=ok?u:"#"};$("sToters").oninput=th;th();
-  const dOn=()=>{const g=$("sDiscOn"),on=s.discOn!==false;g.className="gate "+(on?"on":"off");g.innerHTML=on?"🟢 مفعّل<small>كبوس لتشيلو</small>":"🔴 مطفي<small>كبوس لتحطّو</small>";$("sDisc").classList.toggle("off",!on)};$("sDiscOn").onclick=()=>{s.discOn=s.discOn===false;persist();dOn();toast(s.discOn?"الحسم أونلاين انحطّ ✓":"الحسم أونلاين انشال")};setTimeout(dOn);$("sDisc").innerHTML=DN.map((d,i)=>`<label><span>${d}</span><input type="number" min="0" max="90" class="num" data-disc="${i}" value="${s.discount[i]||0}"><i>%</i></label>`).join("");$("sTg").value=s.tgToken||"";$("tgState").textContent=s.tgToken?"✅ الـ token محفوظ. الإشعارات بتشتغل بعد ما نطلّع على جوجل.":"⚪ لسّا ما في token: الإشعارات مطفية.";$("sWa").value=s.wa;$("sBlock").value=String(s.block);$("sPw").value="";$("sOwU").value=users().owner.u;
+  const dOn=()=>{const g=$("sDiscOn"),on=s.discOn!==false;g.className="gate "+(on?"on":"off");g.innerHTML=on?"🟢 مفعّل<small>اضغط لتشيلو</small>":"🔴 مطفي<small>اضغط لتحطّو</small>";$("sDisc").classList.toggle("off",!on)};$("sDiscOn").onclick=()=>{s.discOn=s.discOn===false;persist();dOn();toast(s.discOn?"الحسم أونلاين انحطّ ✓":"الحسم أونلاين انشال")};setTimeout(dOn);$("sDisc").innerHTML=DN.map((d,i)=>`<label><span>${d}</span><input type="number" min="0" max="90" class="num" data-disc="${i}" value="${s.discount[i]||0}"><i>%</i></label>`).join("");$("sTg").value=s.tgToken||"";$("tgState").textContent=s.tgToken?"✅ الـ token محفوظ. الإشعارات بتشتغل بعد ما نطلّع على جوجل.":"⚪ لسّا ما في token: الإشعارات مطفية.";$("sWa").value=s.wa;$("sBlock").value=String(s.block);$("sPw").value="";$("sOwU").value=users().owner.u;
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-set]");if(b){const k=b.dataset.set;DB.settings[k]=k==="extraChair"?DB.settings[k]===false:!DB.settings[k];persist();pills();renderSet();toast(DB.settings[k]?"انفتح ✓":"تسكّر");return}
