@@ -152,6 +152,11 @@ select:disabled{opacity:.45}
 .hb span{font-size:38px;line-height:1}.hb b{font-size:19px;color:var(--yel)}.hb small{font-size:12.5px;opacity:.85}.hb.del{border-color:#E5391B}.hb.del b{color:#ff8a6a}
 .howon{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 14px;border-radius:12px;background:#14100c;border:1px solid rgba(255,201,60,.35);font-weight:800}.howon button{background:none;border:1px solid rgba(255,255,255,.25);color:var(--ink);border-radius:10px;padding:6px 12px;font:700 13px Cairo,sans-serif;cursor:pointer}
 .bar.wait{display:none}
+/* categories in their own frame, swipe left/right */
+.catsbar{padding:8px 0}.catsbar .cats{border:1.5px solid rgba(255,201,60,.55);border-radius:18px;background:#16100b;padding:10px 10px 8px;margin:0;gap:8px}
+.catsbar.stuck{padding:6px 0}.catsbar.stuck .cats{padding:6px 8px 4px}
+.cats .cat.on .badge{box-shadow:0 0 0 3px var(--yel)}.cats .cat.on{color:var(--yel);font-weight:800}
+.catnav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 6px}.catnav button{flex:1;min-height:48px;border-radius:14px;border:1.5px solid rgba(255,201,60,.5);background:#16100b;color:var(--ink);font:800 15px Cairo,sans-serif;cursor:pointer}.catnav .nx{border-color:var(--yel);color:var(--yel)}.catnav span{flex:1}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -288,21 +293,28 @@ renderCats();
 (function(){let tk=0;const C=$("cats"),CB=$("catsBar");
   function spy(){tk=0;if(!C||C.hidden||!C.offsetParent)return;const T=$("tabs")||document.querySelector(".tabs");const tH=T&&T.offsetParent&&getComputedStyle(T).position==="sticky"?T.offsetHeight:0;const Bl=$("bill");const top=tH+(Bl&&!Bl.hidden?Bl.offsetHeight:0);
     document.documentElement.style.setProperty("--tabsH",tH+"px");document.documentElement.style.setProperty("--cbH",(CB.classList.contains("stuck")?CB.offsetHeight:76)+"px");document.documentElement.style.setProperty("--catsTop",top+"px");const r=CB.getBoundingClientRect();CB.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
-    const line=r.bottom+40;let cur=null;document.querySelectorAll("#menu h2.sec").forEach(h=>{if(h.getBoundingClientRect().top<=line)cur=h});
-    const id=cur?cur.id.slice(1):(document.querySelector("#menu h2.sec")||{id:"c"}).id.slice(1);
-    C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
+    const id=String(OPENC);
+    C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id&&!$("q").value.trim();if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
   window.__spy=spy;addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",spy);setTimeout(spy,300)})();
+var OPENC=null;
+const catOk=ci=>MENU[ci]&&MENU[ci].items.some(onTA);
 function renderMenu(){
   const q=$("q").value.trim().toLowerCase();
+  if(OPENC===null||!catOk(OPENC))OPENC=MENU.findIndex((c,ci)=>catOk(ci));
   let html="";
   MENU.forEach((c,ci)=>{
+    if(!q&&ci!==OPENC)return;
     const rows=c.items.map((it,ii)=>[it,ii]).filter(([it])=>onTA(it)).filter(([it])=>!q||it[0].toLowerCase().includes(q)||it[1].includes(q));
     if(!rows.length)return;
     html+=`<h2 class="sec" id="c${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`;
     html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;return `<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
   });
+  if(html&&!q){const ok=MENU.map((c,i)=>i).filter(catOk),at=ok.indexOf(OPENC),pv=ok[at-1],nx=ok[at+1],nm=i=>esc(E(AR[MENU[i].en]||MENU[i].en,MENU[i].en));
+    html+=`<div class="catnav">${pv!==undefined?`<button type="button" data-go="${pv}">→ ${nm(pv)}</button>`:"<span></span>"}${nx!==undefined?`<button type="button" class="nx" data-go="${nx}">${nm(nx)} ←</button>`:"<span></span>"}</div>`}
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
+  window.__spy&&window.__spy();
 }
+function openCat(ci){OPENC=+ci;$("q").value="";renderMenu();const bar=$("catsBar");if(bar&&!bar.hidden){const y=bar.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--catsTop"))||0);if(scrollY>y)window.scrollTo({top:y,behavior:"auto"})}}
 const lines=()=>Object.entries(cart).filter(([,n])=>n>0).map(([k,n])=>{const[ci,ii]=k.split("|").map(Number);const it=MENU[ci]&&MENU[ci].items[ii];return it&&onTA(it)&&avail(it)?{k,n,ar:it[1],en:it[0],p:+it[2],note:String(NOTE[k]||"").trim()}:null}).filter(Boolean);
 const total=()=>lines().reduce((s,l)=>s+l.n*l.p,0);
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
@@ -332,7 +344,8 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-k]");
   if(b){const k=b.dataset.k;if(+b.dataset.d>0)LASTK=k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));if(!cart[k])delete cart[k];save();renderMenu();renderBar();return}
   const c=e.target.closest(".cat");
-  if(c){document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x===c));$("q").value="";renderMenu();$("c"+c.dataset.c)?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(c){openCat(c.dataset.c);return}
+  const gb=e.target.closest("[data-go]");if(gb){openCat(gb.dataset.go);return}
   const ch=e.target.closest(".chip");
   if(ch&&ch.classList.contains("no")){$("mealHint").hidden=false;$("mealHint").classList.remove("flash");void $("mealHint").offsetWidth;$("mealHint").classList.add("flash");return}
   if(ch){const g=ch.parentElement;if(g.id==="occ"){const on=ch.getAttribute("aria-pressed")!=="true";g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));ch.setAttribute("aria-pressed",String(on));$("occOther").hidden=!(on&&ch.dataset.v==="other");if(!$("occOther").hidden)$("occOther").focus()}else{g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===ch)))}}
