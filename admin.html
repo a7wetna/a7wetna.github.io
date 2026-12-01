@@ -223,6 +223,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .prov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px}.prov[hidden]{display:none}.prbox{background:#1b140e;border:1px solid #3a2a20;border-radius:16px;padding:12px;width:min(420px,100%);max-height:94vh;display:flex;flex-direction:column}.prhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#prF{flex:1;min-height:55vh;width:100%;border:0;border-radius:10px;background:#fff}.practs{display:flex;gap:8px;margin-top:10px}.practs .btn{flex:1}.acts.prt{margin-top:6px}
 .tadbox{border:1.5px solid rgba(255,201,60,.4);border-radius:16px;padding:10px;margin:0 0 12px;background:#100b08}.tadbox .tadh{display:block;margin:0 4px 8px;font-size:16px;color:#FFC93C}.tadbox .resgate{margin-bottom:8px}.tadbox .resgate:last-child{margin-bottom:0}
 .oebox{width:min(460px,100%)}.oescroll{overflow-y:auto;max-height:68vh;padding:2px}.oebox label{display:block;margin:8px 0 2px;font-weight:700;font-size:13px}.oebox input,.oebox select,.oebox textarea{width:100%;margin-top:3px}.oebox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oeit{border:1px solid #3a2a20;border-radius:12px;padding:8px;margin:8px 0;background:#140d09}.oe1{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.oe2{display:flex;gap:6px;align-items:center}.oe2 input{flex:1;margin:0;height:34px}.oebox .bqty{display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px}.oebox .bqty button{width:32px;height:32px;border:0;background:none;color:#FFC93C;font:800 18px Outfit,sans-serif}.oebox .bqty b{min-width:24px;text-align:center}.oebox .bx{width:34px;height:34px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a}.oetot{font-size:17px;margin:10px 0 0}
+.picw{display:inline-flex;align-items:center;gap:6px}.pth{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #3a2a20;cursor:pointer}.picup{cursor:pointer}
 </style></head>
 <body>
 
@@ -539,7 +540,7 @@ const GA=(typeof google!=="undefined"&&google.script&&google.script.run)?google.
 let TOK=null,SNAP=null,syncT=0,syncing=0;
 const cp=o=>JSON.parse(JSON.stringify(o));
 const call=(fn,...args)=>new Promise((ok,no)=>GA.withSuccessHandler(ok).withFailureHandler(e=>{const m=String(e&&e.message||e);if(/LOGIN/.test(m)){try{sessionStorage.removeItem("a7w-tok");localStorage.removeItem("a7w-tok")}catch(_){}toast("انتهت الجلسة، فوت من جديد");setTimeout(()=>location.reload(),1500)}else toast("⚠️ ما انحفظ: "+m.slice(0,80));no(e)})[fn](...args));
-function fromServer(r){const base=seed();GURL=r.url||"";
+function fromServer(r){const base=seed();GURL=r.url||"";IMGS=r.imgs||IMGS||{};
   const s=Object.assign({},base.settings,r.settings||{});if(r.tgOn&&!s.tgToken)s.tgToken="…محفوظ";
   DB={pw:"",settings:s,menu:r.menu&&r.menu.length?r.menu:base.menu,bookings:r.bookings||[],orders:r.orders||[],users:r.users?{owner:{u:r.users.owner.u,pw:""},staff:(r.users.staff||[]).map(m=>({id:m.id,name:m.name||"",u:m.u,pw:"",has:true,perm:Object.assign({},SP0,m.perm||{})}))}:null};ME=r.me||null;SNAP=cp(DB)}
 function syncGA(){clearTimeout(syncT);syncT=setTimeout(async()=>{if(!SNAP||!TOK)return;syncing++;
@@ -1260,6 +1261,13 @@ document.addEventListener("click",e=>{if(!OED||!$("oeOv")||$("oeOv").hidden)retu
     renderTa();$("oeOv").hidden=true;
     if(sv.hasAttribute("data-oesw")){const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,""),P=parseOrd(o);
       window.open(`https://wa.me/${intl}?text=${encodeURIComponent(`مرحبا ${o.name} 👋\nعدّلنا طلبيتك من قهوتنا متل ما حكينا ✅\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\nالمجموع: $${(+P.total).toFixed(2)}\n\nشكراً 🙏`)}`,"_blank")}}});
+// 📷 dish photos: picked on the phone, made smaller here, saved on Google Drive
+var IMGS={};
+function shrinkImg(file){return new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const M=1000,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82).split(",")[1])};im.src=fr.result};fr.readAsDataURL(file)})}
+document.addEventListener("change",async e=>{const u=e.target.closest("[data-pup]");if(!u||!u.files[0])return;if(!GA||!TOK){toast("الصور بتنحفظ عالموقع الحقيقي (a7wetna.com/admin)");return}
+  toast("📷 عم إرفع الصورة…");try{const b64=await shrinkImg(u.files[0]);const r=await call("adminUploadItemImg",TOK,u.dataset.pup,b64,"image/jpeg");if(r&&r.imgs){IMGS=r.imgs;renderMenu();toast("📷 انحفظت الصورة ✓")}else toast((r&&r.error)||"ما زبطت")}catch(err){toast("ما زبط رفع الصورة")}});
+document.addEventListener("click",async e=>{const d=e.target.closest("[data-pdel]");if(d){e.preventDefault();if(!confirmInline(d))return;const r=await call("adminUploadItemImg",TOK,d.dataset.pdel,"","");if(r&&r.imgs){IMGS=r.imgs;renderMenu();toast("انشالت الصورة")}return}
+  const v=e.target.closest("[data-pview]");if(v){window.open(`https://lh3.googleusercontent.com/d/${v.dataset.pview}=w1200`,"_blank")}});
 let oFilter="open";const OSL={new:"جديد",conf:"مأكّد ✅",ready:"جاهز",done:"استلم",cancel:"ملغى"};
 function renderTa(){
   const F=[["open","شغّالين"],["all","الكل"]];
@@ -1322,7 +1330,7 @@ function renderMenu(){
         <input class="pr" inputmode="decimal" value="${it.p}" data-pr="${ci}:${ii}" aria-label="سعر ${esc(it.ar)} بالدولار">
         <button class="tg res" role="switch" aria-checked="${it.res}" data-tg="${ci}:${ii}:res"><span class="sw"></span>حجز طاولات</button>
         <button class="tg ta" role="switch" aria-checked="${it.ta}" data-tg="${ci}:${ii}:ta"><span class="sw"></span>تيك أواي</button>
-        <button class="tg av" role="switch" aria-checked="${it.av}" data-tg="${ci}:${ii}:av"><span class="sw"></span>متوفّر</button></div>`).join("")}
+        <button class="tg av" role="switch" aria-checked="${it.av}" data-tg="${ci}:${ii}:av"><span class="sw"></span>متوفّر</button>${(()=>{const id=(IMGS||{})[String(it.en).toLowerCase().trim()];return `<span class="picw">${id?`<img class="pth" src="https://lh3.googleusercontent.com/d/${id}=w160" alt="" data-pview="${id}"><button type="button" class="btn sm" data-pdel="${esc(it.en)}">✕</button>`:""}<label class="btn sm picup">📷${id?" غيّر":" صورة"}<input type="file" accept="image/*" hidden data-pup="${esc(it.en)}"></label></span>`})()}</div>`).join("")}
     </details>`}).join("")||`<p class="empty">ما في شي بهالاسم.</p>`;
   $("mSave").disabled=$("mUndo").disabled=!dirty();
 }

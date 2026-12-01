@@ -185,6 +185,8 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 .catsbar,.catsbar.stuck{border-bottom:1px solid rgba(255,201,60,.25)}
 #wa.big{flex:2;font-size:17px;font-weight:800;background:#25D366;color:#06210f}
 .howseg .sg.ask{background:#E5391B;color:#fff;opacity:1;font-size:13.5px}
+[data-pic]{cursor:pointer}.picico{font-size:13px;opacity:.85}.picov{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}.picov[hidden]{display:none}.picbox{position:relative;width:min(520px,100%);background:#14100c;border:1.5px solid var(--yel);border-radius:18px;overflow:hidden}.picbox img{display:block;width:100%;max-height:70vh;object-fit:cover;background:#000}.pict{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:17px}.pict span{color:var(--yel);font:800 17px Outfit,sans-serif}.picx{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;cursor:pointer}
+.mvmenu h2.mvsec{position:sticky;top:calc(var(--mvTopH,150px) - 1px);z-index:5;background:#140d09;margin:0 0 6px;padding:10px 0 8px;border-bottom:1px solid rgba(255,201,60,.2)}.mvcats .cat.on .badge{box-shadow:0 0 0 3px var(--yel)}.mvcats .cat.on{color:var(--yel)}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -329,7 +331,10 @@ renderCats();
     const id=String(OPENC);
     C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id&&!$("q").value.trim();if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
   window.__spy=spy;addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",spy);setTimeout(spy,300)})();
-var OPENC=null;
+var OPENC=null,IMGS={};
+const imgOf=en=>{const id=IMGS[String(en||"").toLowerCase().trim()];return id?`https://lh3.googleusercontent.com/d/${id}=w900`:""};
+function showPic(en,ar,p){const u=imgOf(en);if(!u)return;let ov=$("picOv");if(!ov){ov=document.createElement("div");ov.id="picOv";ov.className="picov";document.body.appendChild(ov);ov.onclick=()=>{ov.hidden=true}}
+  ov.innerHTML=`<div class="picbox"><img src="${u}" alt=""><div class="pict"><b>${esc(E(ar,en))}</b><span class="num">$${(+p).toFixed(2)}</span></div><button type="button" class="picx" aria-label="${E("سكّر","Close")}">✕</button></div>`;ov.hidden=false}
 const catOk=ci=>MENU[ci]&&MENU[ci].items.some(onTA);
 function renderMenu(){
   const q=$("q").value.trim().toLowerCase();
@@ -340,7 +345,7 @@ function renderMenu(){
     const rows=c.items.map((it,ii)=>[it,ii]).filter(([it])=>onTA(it)).filter(([it])=>!q||it[0].toLowerCase().includes(q)||it[1].includes(q));
     if(!rows.length)return;
     html+=`<h2 class="sec" id="c${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`;
-    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;if(mode==="del"&&typeof taOpenNow==="function"&&!(HOW==="del"?delOpenNow():taOpenNow()))return `<div class="item view"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`;return `<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
+    html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;const pic=imgOf(it[0]),PA=pic?` data-pic="${ci}|${ii}"`:"",PI=pic?` <span class="picico">📷</span>`:"";if(mode==="del"&&typeof taOpenNow==="function"&&!(HOW==="del"?delOpenNow():taOpenNow()))return `<div class="item view"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`;return `<div class="item"><div class="n"${PA}><div class="a">${esc(E(it[1],it[0]))}${PI}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
   });
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
   window.__spy&&window.__spy();
@@ -364,6 +369,7 @@ function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del
 document.addEventListener("input",e=>{const n=e.target.closest("[data-note]");if(n){NOTE[n.dataset.note]=n.value.slice(0,80);save()}});
 document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");if(n)renderBar()});
 document.addEventListener("click",e=>{
+  const pc=e.target.closest("[data-pic]");if(pc){const[ci,ii]=pc.dataset.pic.split("|").map(Number),it=MENU[ci].items[ii];showPic(it[0],it[1],it[2]);return}
   if(e.target.closest("#billGo")){$("next").click();return}
   const cl=e.target.closest("[data-clr]");if(cl){if(!cl.dataset.sure){cl.dataset.sure="1";cl.dataset.t=cl.textContent;cl.textContent=E("أكيد؟ ✓ تأكيد","Sure? ✓ Confirm");cl.classList.add("sure");setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent=cl.dataset.t;cl.classList.remove("sure")}},4000);return}
     document.body.classList.remove("formmode");cart={};NOTE={};save();$("form").hidden=true;$("err").textContent="";renderMenu();renderBar();window.scrollTo({top:0,behavior:"smooth"});return}
@@ -759,7 +765,7 @@ const PAGE=(()=>{const v="ta";if(/^(res|ta)$/.test(v))return v;try{const q=new U
 if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":"قهوتنا — تيك أواي"}
 renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
-if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
+if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(r.imgs)IMGS=r.imgs;if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
   if(r.menu&&r.menu.length){MENU=r.menu;renderCats();renderMenu();renderBar()}
   fillFrom();fillTo();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());showHours();showDel();if(mode==="del"){renderMenu();renderBar()}$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan()}).getPublic();
 
@@ -802,9 +808,13 @@ function mvShow(){const P=SHOP.menuPdf,box=$("mvBody");
   else{const cats=MENU.map((c,ci)=>[c,ci]).filter(([c])=>c.items.some(onRes));
     $("mvCats").innerHTML=`<div class="mvwrap"><button type="button" class="mvarr r" data-arr="1" aria-label="more">›</button><button type="button" class="mvarr l" data-arr="-1" aria-label="more">‹</button><div class="cats mvcats">${cats.map(([c,ci])=>`<button type="button" class="cat" data-mv="${ci}"><div class="badge" style="--c:${COL[ci]}"><img src="${IMG[String(ci).padStart(2,"0")]}" alt=""></div>${esc(E(AR[c.en]||c.en,c.en))}</button>`).join("")}</div></div>`;
     $("mvCats").querySelectorAll("[data-arr]").forEach(b=>b.onclick=()=>{const c=$("mvCats").querySelector(".mvcats");c.scrollBy({left:(+b.dataset.arr)*-260,behavior:"smooth"})});
-    box.innerHTML=`<div class="mvmenu">`+
-      cats.map(([c,ci])=>`<h2 class="sec" id="mv${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`+c.items.filter(onRes).map(it=>`<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`).join("")).join("")+`</div>`;
-    $("mvCats").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>{const t=document.getElementById("mv"+b.dataset.mv);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(document.querySelector(".mvtop").offsetHeight+12),behavior:"smooth"})})}
+    // one category at a time: tap a category on top, only its dishes show, its title stays fixed
+    const mvRender=ci=>{const c=MENU[ci];box.innerHTML=`<div class="mvmenu"><h2 class="sec mvsec" id="mv${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`+
+        c.items.map((it,ii)=>[it,ii]).filter(([it])=>onRes(it)).map(([it,ii])=>{const pic=imgOf(it[0]);return `<div class="item"><div class="n"${pic?` data-pic="${ci}|${ii}"`:""}><div class="a">${esc(E(it[1],it[0]))}${pic?' <span class="picico">📷</span>':""}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span></div>`}).join("")+`</div>`;
+      $("mvCats").querySelectorAll("[data-mv]").forEach(b=>b.classList.toggle("on",+b.dataset.mv===ci));const mt=document.querySelector(".mvtop");if(mt)document.documentElement.style.setProperty("--mvTopH",mt.offsetHeight+"px");
+      const top=$("mvBox").getBoundingClientRect().top+scrollY;if(scrollY>top)window.scrollTo({top,behavior:"auto"})};
+    if(cats.length)mvRender(cats[0][1]);
+    $("mvCats").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>mvRender(+b.dataset.mv))}
   $("form").hidden=true;$("cxBar").hidden=true;$("mvBox").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
 $("mvOpen").onclick=mvShow;
 $("mvBack").onclick=$("mvBook").onclick=()=>{$("mvBox").hidden=true;$("mvBody").innerHTML="";$("mvCats").innerHTML="";$("form").hidden=false;$("cxBar").hidden=false;window.scrollTo({top:0,behavior:"smooth"})};
