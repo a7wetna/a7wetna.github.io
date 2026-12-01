@@ -324,14 +324,18 @@ let PUBOK=false;let SHOP={taOpen:true,resOpen:true,closed:["t1","t2","t3"],extra
   // opening hours per weekday, Monday first: [name, opens, closes, open that day?] — set in the admin
   hours:[["الاتنين","13:00","01:00",false],["التلاتا","13:00","01:00",true],["الأربعا","13:00","01:00",true],["الخميس","13:00","01:00",true],["الجمعة","13:00","01:00",true],["السبت","13:00","01:00",true],["الأحد","13:00","01:00",true]]};
 const HR=d=>{const wd=(new Date(d+"T12:00").getDay()+6)%7,h=(SHOP.hours||[])[wd]||["","12:00","23:30",true];const o=mins(h[1]);let c=mins(h[2]);if(c<=o)c+=1440;return{open:h[3]!==false&&!(SHOP.closedDays||[]).includes(d),o,c,from:h[1],to:h[2]}};
+// 🕗 Lebanon time, whatever the phone/computer clock says: server clock offset + Asia/Beirut wall time
+let TOFF=0;try{const o=+localStorage.getItem("a7w-toff");if(isFinite(o))TOFF=o}catch(e){}
+const sNow=()=>Date.now()+TOFF;
+function bNow(){const u=new Date(sNow());try{const p={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Beirut",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(u).forEach(x=>p[x.type]=x.value);return new Date(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)}catch(e){return u}}
 const ymdL=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
-function openNow(){const t=new Date(),m=t.getHours()*60+t.getMinutes(),h=HR(ymdL(t)),y=new Date(t);y.setDate(y.getDate()-1);const hy=HR(ymdL(y));return (h.open&&m>=h.o&&m<h.c)||(hy.open&&hy.c>1440&&m<hy.c-1440)}
+function openNow(){const t=bNow(),m=t.getHours()*60+t.getMinutes(),h=HR(ymdL(t)),y=new Date(t);y.setDate(y.getDate()-1);const hy=HR(ymdL(y));return (h.open&&m>=h.o&&m<h.c)||(hy.open&&hy.c>1440&&m<hy.c-1440)}
 const t12=v=>{const m=mins(v)%1440,h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return`${h%12||12}:${mm} ${h<12?"AM":"PM"}`};
 // online-booking discount for a day (admin sets a % per weekday, Monday first)
 const DISC=d=>{if(SHOP.discOn===false)return 0;if(SHOP.discToday&&SHOP.discToday.date===d)return Math.max(0,Math.min(90,+SHOP.discToday.pct||0));const L=SHOP.discount||[];const v=+L[(new Date(d+"T12:00").getDay()+6)%7]||0;return Math.max(0,Math.min(90,v))};
-function showDisc(){const t=DISC(ymdL(new Date())),el=$("discLine");if(!el)return;el.hidden=!t||mode!=="res";if(t){const own=LANG==="en"?SHOP.discEn:SHOP.discAr;el.innerHTML=own?esc(own).replace(/\{%\}/g,`<b>${t}%</b>`):E(`🎁 احجز أونلاين اليوم واحصل على <b>حسم ${t}%</b>`,`🎁 Book online today and get <b>${t}% off</b>`)}
+function showDisc(){const t=DISC(ymdL(bNow())),el=$("discLine");if(!el)return;el.hidden=!t||mode!=="res";if(t){const own=LANG==="en"?SHOP.discEn:SHOP.discAr;el.innerHTML=own?esc(own).replace(/\{%\}/g,`<b>${t}%</b>`):E(`🎁 احجز أونلاين اليوم واحصل على <b>حسم ${t}%</b>`,`🎁 Book online today and get <b>${t}% off</b>`)}
   const d=$("rDate").value,v=d?DISC(d):0,el2=$("discDay");if(el2){el2.hidden=!v;if(v)el2.innerHTML=E(`🎁 حجزك أونلاين بهالنهار إلو <b>حسم ${v}%</b>`,`🎁 Your online booking this day gets <b>${v}% off</b>`)}}
-function showHours(){showDisc();const h=HR(ymdL(new Date())),el=$("hrsLine");if(!el)return;el.classList.toggle("off",!h.open);const own=mode==="del"?(LANG==="en"?SHOP.taTopEn:SHOP.taTopAr):(LANG==="en"?SHOP.topEn:SHOP.topAr);if(own&&h.open){el.innerHTML=esc(own).replace(/\{(من|from)\}/g,`<b class="num" dir="ltr">${t12(h.from)}</b>`).replace(/\{(لـ|to)\}/g,`<b class="num" dir="ltr">${t12(h.to)}</b>`);return}
+function showHours(){showDisc();const h=HR(ymdL(bNow())),el=$("hrsLine");if(!el)return;el.classList.toggle("off",!h.open);const own=mode==="del"?(LANG==="en"?SHOP.taTopEn:SHOP.taTopAr):(LANG==="en"?SHOP.topEn:SHOP.topAr);if(own&&h.open){el.innerHTML=esc(own).replace(/\{(من|from)\}/g,`<b class="num" dir="ltr">${t12(h.from)}</b>`).replace(/\{(لـ|to)\}/g,`<b class="num" dir="ltr">${t12(h.to)}</b>`);return}
   el.innerHTML=h.open?E(`نفتح اليوم من الساعة <b class="num" dir="ltr">${t12(h.from)}</b> إلى الساعة <b class="num" dir="ltr">${t12(h.to)}</b>`,`Today we open from <b class="num">${t12(h.from)}</b> to <b class="num">${t12(h.to)}</b>`):E("<b>لا نفتح اليوم</b>","<b>We are closed today</b>")}
 const isHoliday=d=>{if(!d)return false;const wd=new Date(d+"T12:00").getDay();return (SHOP.holidays||[]).includes(d)||SHOP.todayHoliday===d||(SHOP.weekendHoliday&&(wd===0||wd===6))};
 const RU=d=>Object.assign({},RULES0[isHoliday(d)?"holiday":"normal"],(SHOP.rules||{})[isHoliday(d)?"holiday":"normal"]||{});
@@ -721,8 +725,8 @@ document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".spot[data-n]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(g)}});
 
 // date & time
-const today=()=>{const t=new Date();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
-const nowM=()=>{const t=new Date();return t.getHours()*60+t.getMinutes()};
+const today=()=>{const t=bNow();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+const nowM=()=>{const t=bNow();return t.getHours()*60+t.getMinutes()};
 $("rDate").min=today();$("rDate").value="";
 const times=[];for(let h=12;h<=23;h++)for(const m of["00","30"])times.push(`${h}:${m}`);
 $("dTime").innerHTML=`<option value="بأقرب وقت">${E("بأقرب وقت","As soon as possible")}</option>`+times.map(x=>`<option value="${x}">${fmtT(x)}</option>`).join("");
@@ -828,9 +832,9 @@ let TBL=SP?SP.table:"";
 function selfOpenNow(){return !!(SHOP.selfOpen===true&&openNow())}
 function howOpen(){return HOW==="self"?selfOpenNow():HOW==="del"?delOpenNow():taOpenNow()}
 let TKEY=SP?SP.token:"";
-const selfPass=()=>!!(SP&&SP.exp>Date.now());
+const selfPass=()=>!!(SP&&SP.exp>sNow());
 let OPENT=[],SSEC="",SREQ=null,STIMER=0,SBILL="",NAMESOK=false,NSEL=[];
-// 👥 «كل شخص فاتورتو»: first the names, then order for each one; next rounds: pick who is adding
+// 👥 «كل شخص فاتورة»: first the names, then order for each one; next rounds: pick who is adding
 // names already on this table's open bill come from the server (kept until the bill is closed)
 const knownNames=()=>(typeof SP!=="undefined"&&SP&&Array.isArray(SP.names))?SP.names:[];
 function renderNames(){const G=$("selfGate");const K=knownNames(),round2=K.length>0;if(!NSEL.length&&!round2&&SP&&SP.name)NSEL=[SP.name];const all=[...new Set(K.concat(NSEL))];
@@ -849,7 +853,7 @@ const PAGE=(()=>{const v="res";if(/^(res|ta|self)$/.test(v))return v;try{const q
 if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":PAGE==="self"?"اطلب بنفسك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":PAGE==="self"?"Self Order":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":PAGE==="self"?"قهوتنا — اطلب بنفسك":"قهوتنا — تيك أواي";if(PAGE==="self"){HOW="self";document.body.classList.add("one-ta","selfpg");pt.insertAdjacentHTML("afterend",`<p class="tblbadge" id="tblBadge">${tblTxt()}</p>`)}}
 renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
-if(GAS)GAS.withSuccessHandler(r=>{PUBOK=true;if(!r){if(HOW==="self")showSelf();return}if(Array.isArray(r.openTabs))OPENT=r.openTabs;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(r.imgs)IMGS=r.imgs;if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
+if(GAS)GAS.withSuccessHandler(r=>{PUBOK=true;if(!r){if(HOW==="self")showSelf();return}if(r.now&&isFinite(+r.now)){TOFF=+r.now-Date.now();if(Math.abs(TOFF)<90000)TOFF=0;try{localStorage.setItem("a7w-toff",String(TOFF))}catch(e){}}if(Array.isArray(r.openTabs))OPENT=r.openTabs;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(r.imgs)IMGS=r.imgs;if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
   if(r.menu&&r.menu.length){MENU=r.menu;renderCats();renderMenu();renderBar()}
   fillFrom();fillTo();$("taClosed").hidden=(typeof mode!=="undefined"&&mode==="res")||(typeof anyOpen==="function"&&anyOpen());showHours();showDel();if(mode==="del"){renderMenu();renderBar()}$("resClosed").hidden=mode!=="res"||SHOP.resOpen;if(mode==="res"&&!SHOP.resOpen){$("form").hidden=true;document.body.classList.add("resoff")}if(mode==="res")renderPlan();if(HOW==="self")showSelf()}).withFailureHandler(()=>{PUBOK=true;if(HOW==="self")showSelf()}).getPublic();
 
@@ -923,13 +927,13 @@ $("dLoc").onclick=()=>{const S=$("dLocS");if(!navigator.geolocation){S.textConte
   navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(6),lo=p.coords.longitude.toFixed(6);LOC=`https://maps.google.com/?q=${la},${lo}`;S.innerHTML=E(`✅ انحطّ موقعك. <a href="${LOC}" target="_blank" rel="noopener">شوفو عالخريطة</a>`,`✅ Location added. <a href="${LOC}" target="_blank" rel="noopener">See it on the map</a>`);$("dLoc").classList.add("ok")},
     ()=>{S.textContent=E("ما قدرنا ناخد موقعك. اكتب العنوان بالتفصيل، أو اسمح للموقع من إعدادات التلفون.","Could not get your location. Write the full address, or allow location in your phone settings.")},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
 var HOW;try{HOW=sessionStorage.getItem("a7w-how")||undefined}catch(e){}if(SELF)HOW="self";
-function hoursOk(){return !!(openNow()&&RU(new Date().toISOString().slice(0,10)).ta)}
+function hoursOk(){return !!(openNow()&&RU(ymdL(bNow())).ta)}
 function delLink(){const u=String(SHOP.totersUrl||"").trim();return /^https:\/\//.test(u)?u:""}
 function delOpenNow(){return !!(SHOP.delOpen!==false&&hoursOk())}
 function delUrl(){return delOpenNow()?delLink():""}
 function anyOpen(){return taOpenNow()||delOpenNow()}
 function taOpenNow(){return !!(SHOP.taOpen&&hoursOk())}
-function taClosedMsg(){const h=HR(ymdL(new Date())),m=new Date().getHours()*60+new Date().getMinutes();
+function taClosedMsg(){const h=HR(ymdL(bNow())),m=bNow().getHours()*60+bNow().getMinutes();
   if(!SHOP.taOpen&&SHOP.delOpen===false)return E("التيك أواي والدليفري مسكّرين هلّق. فيك تتطلّع عالمنيو.","Take-away and delivery are closed right now. You can still browse the menu.");
   if(h.open&&m<h.o)return E(`منفتح اليوم الساعة ${t12(h.from)}. فيك تتطلّع عالمنيو هلّق.`,`We open today at ${t12(h.from)}. You can browse the menu now.`);
   return E("مسكّرين هلّق. فيك تتطلّع عالمنيو، وجرّب بعدين.","We are closed right now. You can browse the menu and try later.")}
@@ -962,7 +966,7 @@ function renderGate(open){const G=$("selfGate");if(!G)return;
   if(SREQ&&SREQ.state==="done"){G.innerHTML=`<div class="sgbox"><div class="sgic">🪑</div>${msg}</div>`;return}
   G.innerHTML=`<div class="sgbox"><div class="sgic">🪑</div><b>${E("قاعد عنّا؟ اطلب من تلفونك","Sitting with us? Order from your phone")}</b><p>${E("نقّي طاولتك واكتب رقم تلفونك. بس توافق الإدارة، بتختار وبتبعت طلبيتك.","Pick your table and enter your phone. Once the management approves, choose and send your order.")}</p>${msg}
     <label>${E("نقّي طاولتك","Pick your table")} <span style="color:var(--org)">*</span></label><div class="sgtbl" id="sgTbl">${selfTables()}</div><input type="hidden" id="sgT"><p class="sgok" id="sgOpenN" hidden></p><div class="sgcodein" id="sgCodeW" hidden><label for="sgC">🔑 ${E("أدخل رقم الحجز لطلب المزيد على نفس الطاولة","Enter the booking code to order more for the same table")}</label><div class="sgcrow"><input id="sgC" type="tel" inputmode="numeric" maxlength="4" class="num" placeholder="• • • •" autocomplete="off"><button type="button" class="sgbtn" id="sgCGo">${E("زيد ✓","Add ✓")}</button></div><p class="err" id="sgCErr"></p><div class="sgor"><span>${E("أو","or")}</span></div></div>
-    <label>${E("الفاتورة","The bill")} <span style="color:var(--org)">*</span></label><div class="sgbill" id="sgBill"><button type="button" class="sgc sgb${SBILL==="one"?" on":""}" data-sgb="one">🧾 ${E("فاتورة وحدة للطاولة","One bill for the table")}</button><button type="button" class="sgc sgb${SBILL==="split"?" on":""}" data-sgb="split">👥 ${E("كل شخص فاتورتو","Each person pays own")}</button></div>
+    <label>${E("الفاتورة","The bill")} <span style="color:var(--org)">*</span></label><div class="sgbill" id="sgBill"><button type="button" class="sgc sgb${SBILL==="one"?" on":""}" data-sgb="one">🧾 ${E("فاتورة وحدة للطاولة","One bill for the table")}</button><button type="button" class="sgc sgb${SBILL==="split"?" on":""}" data-sgb="split">👥 ${E("كل شخص فاتورة","Each person pays own")}</button></div>
     <label for="sgP">${E("رقم تلفونك","Your phone number")} <span style="color:var(--org)">*</span></label><input id="sgP" type="tel" inputmode="tel" autocomplete="tel" class="num" placeholder="03 123 456" style="text-align:center">
     <div id="sgNameW"${SBILL==="split"?" hidden":""}><label for="sgN">${E("اسمك","Your name")} <span style="color:var(--org)">*</span></label><input id="sgN" maxlength="40" autocomplete="name"></div>
     <button type="button" class="sgbtn" id="sgGo">📩 ${E("أرسل طلب الموافقة","Send approval request")}</button><p class="err" id="sgErr"></p></div>`}
@@ -1001,7 +1005,7 @@ document.addEventListener("click",e=>{
     GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){try{sessionStorage.removeItem("a7w-ppl")}catch(_){}PEOPLE=null;sgGrant(r,{phone:String($("sgP").value||"").trim(),tname:spotName(+t),code:c});sgDing(true)}else{$("sgCErr").textContent=sgCodeErr(r);if(r&&r.error==="locked")$("sgC").disabled=true}}).withFailureHandler(()=>{b.disabled=false;$("sgCErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfCode({table:t,code:c,phone:String($("sgP").value||"").trim()});return}
   if(e.target.closest("#sgCx")){SREQ=null;try{sessionStorage.removeItem("a7w-sreq")}catch(_){}clearTimeout(STIMER);showSelf();return}
   if(!e.target.closest("#sgGo"))return;const t=String($("sgT").value||"").replace(/\D/g,"");if(!t||+t<1){$("sgErr").textContent=E("نقّي طاولتك.","Pick your table.");return}
-  if(!SBILL){$("sgErr").textContent=E("نقّي: فاتورة وحدة ولا كل شخص فاتورتو.","Choose: one bill or each person pays.");return}
+  if(!SBILL){$("sgErr").textContent=E("نقّي: فاتورة وحدة ولا كل شخص فاتورة.","Choose: one bill or each person pays.");return}
   const ph=String($("sgP").value||"").trim();if(ph.replace(/\D/g,"").length<7){$("sgErr").textContent=E("اكتب رقم تلفونك.","Enter your phone number.");$("sgP").focus();return}
   if(SBILL==="one"&&!$("sgN").value.trim()){$("sgErr").textContent=E("اكتب اسمك.","Enter your name.");$("sgN").focus();return}
   if(!GAS){$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.");return}
@@ -1010,7 +1014,7 @@ document.addEventListener("click",e=>{
   GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){SREQ={id:r.id,secret:r.secret,table:t,tname:spotName(+t),phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL,state:"wait"};try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(_){}showSelf();sgPoll();return}
     $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL})});
 // the hour ran out while ordering → back to the request screen
-setInterval(()=>{if(HOW==="self"&&SP&&SP.exp<=Date.now()){SP=null;TBL="";TKEY="";try{localStorage.removeItem("a7w-self")}catch(e){}SREQ={state:"expired"};showSelf();renderBar()}},20000);
+setInterval(()=>{if(HOW==="self"&&SP&&SP.exp<=sNow()){SP=null;TBL="";TKEY="";try{localStorage.removeItem("a7w-self")}catch(e){}SREQ={state:"expired"};showSelf();renderBar()}},20000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;e.preventDefault();
   if(b.dataset.pp==="+"){const w=$("ppAdd");w.innerHTML=`<input id="ppNew" maxlength="20" placeholder="${E("الإسم (مثلاً شربل)","Name (e.g. Charbel)")}"><button type="button" id="ppOk">✓</button>`;$("ppNew").focus();return}
   pplSwitch(+b.dataset.pp)});
