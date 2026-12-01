@@ -190,6 +190,7 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 #mvBook{display:none!important}body.mvopen #bar{display:none!important}
 #mvSec h2.mvsec{position:static;margin:6px 0 0;padding:8px 0 4px;border:0;background:none}
 .bhow{color:var(--yel);font-weight:800}.bill .bhd.bempty{cursor:default;padding-left:12px}.bemp{padding:4px 12px 10px;font-size:13px;color:#cdbfae;text-align:center}.catsbar{position:-webkit-sticky;position:sticky}
+.homefab{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;z-index:60;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 12px;border-radius:999px;background:rgba(14,9,6,.92);border:1.5px solid var(--yel);color:var(--yel);text-decoration:none;font:800 14px Cairo,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 12px rgba(255,201,60,.25);backdrop-filter:blur(6px)}.homefab span{font-size:17px;line-height:1}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -319,7 +320,7 @@ const $=id=>document.getElementById(id);
 // scallop shape like the logo
 const pts=[];for(let k=0;k<180;k++){const a=2*Math.PI*k/180,r=.5-.03+.03*Math.cos(14*a);pts.push(`${(50+100*r*Math.cos(a)).toFixed(2)}% ${(50+100*r*Math.sin(a)).toFixed(2)}%`)}
 document.documentElement.style.setProperty("--sc",`polygon(${pts.join(",")})`);
-$("logo").src=IMG.logo;if(/a7wetna\.(com|github\.io)$/.test(location.hostname)){const L=$("logo");L.style.cursor="pointer";L.title=E("الصفحة الرئيسية","Home");L.onclick=()=>{location.href="/"}}
+$("logo").src=IMG.logo;if(/a7wetna\.(com|github\.io)$/.test(location.hostname)){const L=$("logo");L.style.cursor="pointer";L.title=E("الصفحة الرئيسية","Home");L.onclick=()=>{location.href="/"}};if(/a7wetna\.(com|github\.io)$/.test(location.hostname)||location.protocol==="file:"){const H=document.createElement("a");H.className="homefab";H.href=location.protocol==="file:"?"index.html":"/";H.innerHTML=`<span>🏠</span><b>${E("الرئيسية","Home")}</b>`;H.setAttribute("aria-label",E("الصفحة الرئيسية","Home page"));document.body.appendChild(H)}
 $("bulbs").innerHTML=[8,22,36,50,64,78,92].map(x=>{const y=4+46*(1-Math.pow((x-50)/50,2))*.5;return `<span style="position:absolute;left:${x}%;top:${y}px;width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 35%,#fff,#FFD27A);box-shadow:0 0 14px 4px rgba(255,190,90,.6);transform:translateX(-50%)"></span>`}).join("");
 let mode="del",cart={},people=0;
 var NOTE={};try{localStorage.removeItem("a7w");const s=JSON.parse(sessionStorage.getItem("a7w")||"{}");if(s.cart)cart=s.cart;if(s.note)NOTE=s.note}catch(e){}
@@ -756,7 +757,7 @@ $("send").onclick=()=>{
   }
 };
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").textContent);$("copy").textContent=E("انتسخت ✓","Copied ✓")}catch(e){$("copy").textContent=E("ما زبط النسخ","Copy failed")}};
-function applyLang(){const en=LANG==="en";document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
+function applyLang(){const en=LANG==="en";{const HF=document.querySelector(".homefab b");if(HF)HF.textContent=en?"Home":"الرئيسية"}document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";
   document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.ar===undefined)el.dataset.ar=el.textContent;el.textContent=en?el.dataset.en:el.dataset.ar});
   document.querySelectorAll("[data-en-ph]").forEach(el=>{if(el.dataset.arPh===undefined)el.dataset.arPh=el.placeholder;el.placeholder=en?el.dataset.enPh:el.dataset.arPh});
   $("lang").textContent=en?"عربي":"EN";$("lang").setAttribute("aria-label",en?"العربية":"English");
