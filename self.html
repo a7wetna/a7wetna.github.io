@@ -820,7 +820,7 @@ $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-
 const SELF=("self"==="self")||/[?&]p=self\b/.test(location.search);
 // the pass we get once the restaurant approves the table (valid 1 hour), kept on this phone
 // every visit to «اطلب بنفسك» starts fresh: pick the table again and ask again (nothing kept from before)
-let SP=null;try{localStorage.removeItem("a7w-self");sessionStorage.removeItem("a7w-sreq")}catch(e){}
+let SP=null;try{localStorage.removeItem("a7w-self");sessionStorage.removeItem("a7w-sreq");sessionStorage.removeItem("a7w-ppl")}catch(e){}
 let TBL=SP?SP.table:"";
 function selfOpenNow(){return !!(SHOP.selfOpen===true&&openNow())}
 function howOpen(){return HOW==="self"?selfOpenNow():HOW==="del"?delOpenNow():taOpenNow()}
@@ -993,6 +993,7 @@ document.addEventListener("click",e=>{
   const ph=String($("sgP").value||"").trim();if(ph.replace(/\D/g,"").length<7){$("sgErr").textContent=E("اكتب رقم تلفونك.","Enter your phone number.");$("sgP").focus();return}
   if(SBILL==="one"&&!$("sgN").value.trim()){$("sgErr").textContent=E("اكتب اسمك.","Enter your name.");$("sgN").focus();return}
   if(!GAS){$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.");return}
+  try{sessionStorage.removeItem("a7w-ppl")}catch(_){}PEOPLE=null;NSEL=[];
   const b=$("sgGo");b.disabled=true;b.textContent=E("لحظة…","One moment…");
   GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){SREQ={id:r.id,secret:r.secret,table:t,tname:spotName(+t),phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL,state:"wait"};try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(_){}showSelf();sgPoll();return}
     $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL})});
