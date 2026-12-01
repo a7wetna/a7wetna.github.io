@@ -236,16 +236,19 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 <label for="dPhone"><span data-en="Phone number">رقم التلفون</span> <span style="color:var(--org)">*</span></label><input id="dPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 123 456" class="num" style="text-align:right"><small class="pnote" data-en="We receive your number so we can contact you about your order.">رقمك بيوصلنا لنقدر نتواصل معك بخصوص طلبك.</small>
 <label for="dAddr"><span data-en="Address (area, street, building, floor)">العنوان (المنطقة، الشارع، البناية، الطابق)</span> <span style="color:var(--org)">*</span></label><textarea id="dAddr" rows="2" maxlength="300" placeholder="مثلاً: الحمرا، شارع المقدسي، بناية النور، طابق 3" data-en-ph="e.g. Hamra, Makdessi St., Al Nour bldg, 3rd floor"></textarea>
 <button type="button" class="locbtn" id="dLoc" data-en="📍 Share my location (if you can)">📍 إبعت موقعي (إذا فيك)</button><small class="pnote" id="dLocS"></small>
+<label data-en="How will you pay?">كيف بدك تدفع؟ <span style="color:var(--org)">*</span></label>
+<div class="chips paych" id="dPay"><button type="button" class="chip" aria-pressed="false" data-pay="كاش دولار 💵" data-en="💵 Cash USD">💵 كاش دولار</button><button type="button" class="chip" aria-pressed="false" data-pay="كاش ليرة 💵" data-en="💵 Cash LBP">💵 كاش ليرة</button><button type="button" class="chip" aria-pressed="false" data-pay="بطاقة 💳" data-en="💳 Card">💳 بطاقة</button><button type="button" class="chip" aria-pressed="false" data-pay="Whish 📱" data-en="📱 Whish">📱 Whish</button><button type="button" class="chip" aria-pressed="false" data-pay="OMT 📱" data-en="📱 OMT">📱 OMT</button></div>
+<input id="dChange" hidden maxlength="40" placeholder="معك فراطة؟ مثلاً: معي 50$ (اختياري)" data-en-ph="Need change? e.g. paying with a $50 bill (optional)">
 <label for="dTime" id="dTimeL">إيمتى بتجي تاخدو؟</label><select id="dTime"></select>
 <p class="note" id="payNote">بتدفع لما تستلم الطلب من المحل.</p>
 </div></div>
 <div id="resF" hidden>
 <label for="rDate"><i class="sn">1</i><span data-en="Day">النهار</span></label><input id="rDate" type="date">
 <div class="row2"><div><label for="rTime"><i class="sn">2</i><span data-en="From">من الساعة</span></label><select id="rTime"></select></div><div><label for="rTo"><i class="sn">3</i><span data-en="Until (approx.)">لحدّ الساعة (تقريباً)</span></label><select id="rTo"></select></div></div>
-<label for="pN"><i class="sn">4</i><span data-en="How many people?">كم شخص؟</span> <span style="color:var(--org)">*</span> <span class="note" style="font-weight:400" data-en="(type the number or tap + and −)">(اكتب العدد أو كبوس + و −)</span></label><p class="lockNote" id="pplLock" data-en="🔒 You can’t choose the number of people before filling in 1, 2 and 3.">🔒 ما فيك تنقّي كم شخص قبل ما تعبّي 1 و 2 و 3.</p><div class="step" id="pplStep"><div class="qty"><button type="button" id="pMinus" aria-label="أقل">−</button></div><input class="num pin" id="pN" type="number" inputmode="numeric" min="0" max="60" placeholder="—" aria-label="عدد الأشخاص"><div class="qty"><button type="button" id="pPlus" aria-label="أكتر">+</button></div></div>
+<label for="pN"><i class="sn">4</i><span data-en="How many people?">كم شخص؟</span> <span style="color:var(--org)">*</span> <span class="note" style="font-weight:400" data-en="(type the number or tap + and −)">(اكتب العدد أو اضغط + و −)</span></label><p class="lockNote" id="pplLock" data-en="🔒 You can’t choose the number of people before filling in 1, 2 and 3.">🔒 ما فيك تنقّي كم شخص قبل ما تعبّي 1 و 2 و 3.</p><div class="step" id="pplStep"><div class="qty"><button type="button" id="pMinus" aria-label="أقل">−</button></div><input class="num pin" id="pN" type="number" inputmode="numeric" min="0" max="60" placeholder="—" aria-label="عدد الأشخاص"><div class="qty"><button type="button" id="pPlus" aria-label="أكتر">+</button></div></div>
 <div id="bigGroup" class="biggroup" hidden><b data-en="Big group? Call us 📞">مجموعة كبيرة؟ احكونا 📞</b><p></p><div class="bgbtns"><a href="tel:+9613338711" data-en="📞 Call">📞 اتصل</a><a href="https://wa.me/9613338711" target="_blank" rel="noopener" data-en="💬 WhatsApp">💬 واتساب</a></div></div>
 <div id="pickWrap" hidden><label id="plan-anchor"><i class="sn">5</i><span data-en="Pick your table">اختار مكانك</span></label>
-<p class="note" style="margin:0 0 8px" data-en="Tap the table you want: in the hall, the VIP room or a terrace. Tables too small for your group switch off. More than 7? You can pick more than one table.">كبوس عالطاولة يلي بدك ياها: بالصالة، بغرفة الـ VIP، أو عالتراس. الطاولات يلي ما بتساعكن بتطفي لحالها. إذا أكتر من 7، فيك تختار أكتر من طاولة.</p>
+<p class="note" style="margin:0 0 8px" data-en="Tap the table you want: in the hall, the VIP room or a terrace. Tables too small for your group switch off. More than 7? You can pick more than one table.">اضغط عالطاولة يلي بدك ياها: بالصالة، بغرفة الـ VIP، أو عالتراس. الطاولات يلي ما بتساعكن بتطفي لحالها. إذا أكتر من 7، فيك تختار أكتر من طاولة.</p>
 <div class="room"><div class="legend top"><span><i class="lg free"></i><span data-en="Brown = free, you can book it">بنّي = فاضية، فيك تحجزها</span></span><span><i class="lg bk"></i><span data-en="Red = booked or a booking request">أحمر = محجوزة أو عليها طلب حجز</span></span><span><i class="lg on"></i><span data-en="Selected">اخترتها</span></span><span><i class="lg off"></i><span data-en="Not bookable">مش للحجز</span></span></div><div id="tables"></div></div>
 <p class="note" id="capNote"></p></div><p class="note" id="pickHint" data-en="Enter the number of people above to see the tables.">حدّد عدد الأشخاص فوق، وبتطلعلك الطاولات.</p>
 <p id="discDay" class="discday" hidden></p><div id="afterPick" hidden><div class="picked"><span>✓ <b id="chosen"></b></span><button type="button" class="showall" id="showAll"></button></div><label id="mealLbl"><span data-en="Food">نوع الأكل</span> <span style="color:var(--org)">*</span></label><div class="chips" id="meal"><button type="button" class="chip" aria-pressed="false" data-v="فورمول" data-en="Set menu (formule)">فورمول</button><button type="button" class="chip" aria-pressed="false" data-v="ألا كارت" data-en="À la carte">ألا كارت</button></div><p class="hint" id="mealHint" hidden data-en="Set menu is for 4 people or more.">الفورمول لـ 4 أشخاص على الأقل.</p>
@@ -362,7 +365,7 @@ document.addEventListener("input",e=>{const n=e.target.closest("[data-note]");if
 document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");if(n)renderBar()});
 document.addEventListener("click",e=>{
   if(e.target.closest("#billGo")){$("next").click();return}
-  const cl=e.target.closest("[data-clr]");if(cl){if(!cl.dataset.sure){cl.dataset.sure="1";cl.dataset.t=cl.textContent;cl.textContent=E("أكيد؟ كبوس كمان مرّة","Sure? Tap again");cl.classList.add("sure");setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent=cl.dataset.t;cl.classList.remove("sure")}},4000);return}
+  const cl=e.target.closest("[data-clr]");if(cl){if(!cl.dataset.sure){cl.dataset.sure="1";cl.dataset.t=cl.textContent;cl.textContent=E("أكيد؟ ✓ تأكيد","Sure? ✓ Confirm");cl.classList.add("sure");setTimeout(()=>{if(cl.isConnected){delete cl.dataset.sure;cl.textContent=cl.dataset.t;cl.classList.remove("sure")}},4000);return}
     document.body.classList.remove("formmode");cart={};NOTE={};save();$("form").hidden=true;$("err").textContent="";renderMenu();renderBar();window.scrollTo({top:0,behavior:"smooth"});return}
   if(e.target.closest("#formBack")){document.body.classList.remove("formmode");$("form").hidden=true;$("err").textContent="";renderBar();window.__spy&&window.__spy();($("bill")&&!$("bill").hidden?$("bill"):$("catsBar")).scrollIntoView({behavior:"smooth",block:"start"});return}
   const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];delete NOTE[r.dataset.rm];save();renderMenu();renderBar()}},true);
@@ -691,8 +694,9 @@ $("send").onclick=()=>{
     if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب اسمك الكامل ورقم التلفون.","Enter your full name and phone number.");
     else if($("dPhone").value.replace(/\D/g,"").length<7)err=E("رقم التلفون ناقص.","The phone number looks incomplete.");
     else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
+    else if(!PAY)err=E("اختار كيف بدك تدفع.","Choose how you will pay.");
     else if($("dAddr").value.trim().length<6)err=E("اكتب العنوان بالتفصيل (المنطقة، الشارع، البناية، الطابق).","Write your full address (area, street, building, floor).");
-    m=[(HOW==="del"?"🛵 طلب دليفري — قهوتنا":"🥡 طلب تيك أواي — قهوتنا")+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,"",`الاسم: ${$("dName").value.trim()}`,`التلفون: ${$("dPhone").value.trim()}`,`العنوان: ${$("dAddr").value.trim()||"(بعت موقعو 📍)"}`].concat(LOC?[`📍 الموقع: ${LOC}`]:[],[`${HOW==="del"?"وقت التوصيل":"وقت الاستلام"}: ${$("dTime").value}`]);
+    m=[(HOW==="del"?"🛵 طلب دليفري — قهوتنا":"🥡 طلب تيك أواي — قهوتنا")+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,"",`الاسم: ${$("dName").value.trim()}`,`التلفون: ${$("dPhone").value.trim()}`,`العنوان: ${$("dAddr").value.trim()||"(بعت موقعو 📍)"}`].concat(LOC?[`📍 الموقع: ${LOC}`]:[],[`💳 الدفع: ${PAY}${$("dChange").value.trim()&&/كاش/.test(PAY)?" ("+$("dChange").value.trim()+")":""}`,`${HOW==="del"?"وقت التوصيل":"وقت الاستلام"}: ${$("dTime").value}`]);
   }else{
     if(!$("rName").value.trim()||!$("rPhone").value.trim())err=E("اكتب الاسم ورقم التلفون.","Enter your name and phone number.");
     else if(!$("rDate").value)err=E("اختار النهار.","Pick a day.");
@@ -717,27 +721,27 @@ $("send").onclick=()=>{
   $("err").textContent=err;if(err){$("out").classList.remove("on");return}
   const txt0=m.join("\n");
   const show=(ok,code)=>{const txt=code?txt0+"\n\n"+`رقم الحجز: ${code}`:txt0;$("okMsg").textContent=ok;$("msg").textContent=txt;$("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-    $("codeBox").hidden=!code;if(code)$("codeBox").innerHTML=E(`رقم حجزك: <b class="num">${code}</b><small>احفظو. إذا بدك تلغي، فوت عالصفحة واكبس «إلغاء حجز» وحطّ تلفونك وهالرقم.</small>`,`Your booking code: <b class="num">${code}</b><small>Keep it. To cancel, open this page, tap “Cancel a booking” and enter your phone and this code.</small>`);
+    $("codeBox").hidden=!code;if(code)$("codeBox").innerHTML=E(`رقم حجزك: <b class="num">${code}</b><small>احفظو. إذا بدك تلغي، فوت عالصفحة واضغط «إلغاء حجز» وحطّ تلفونك وهالرقم.</small>`,`Your booking code: <b class="num">${code}</b><small>Keep it. To cancel, open this page, tap “Cancel a booking” and enter your phone and this code.</small>`);
     $("wa").textContent=mode==="del"?E("✅ تأكيد وإرسال الطلبية","✅ Confirm & send the order"):E("افتح واتساب","Open WhatsApp");$("wa").classList.toggle("big",mode==="del");$("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
-  const plain=mode==="del"?E("آخر خطوة 👇 كبوس «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! كبوس «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
+  const plain=mode==="del"?E("آخر خطوة 👇 اضغط «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! اضغط «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
   const markBooked=code=>{if(mode!=="res"||!sel.size)return;const d=$("rDate").value;BOOKED[d]=dayList(d).concat([{from:$("rTime").value,to:$("rTo").value,tables:[...sel],code,ph:$("rPhone").value.replace(/\D/g,"").slice(-8),people,name:$("rName").value.trim()}]);saveBooked();sel.clear();renderPlan()};
-  if(mode==="del"){window.__PEND={kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")};
-    show(E("📋 راجع طلبك تحت. إذا كلّو صح، كبوس «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
+  if(mode==="del"){window.__PEND={kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[`💳 الدفع: ${PAY}${$("dChange").value.trim()&&/كاش/.test(PAY)?" ("+$("dChange").value.trim()+")":""}`,$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")};
+    show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
   if(!GAS){const code=mode==="res"?String(100000+Math.floor(Math.random()*900000)):"";markBooked(code);show(plain,code);return}
   const btn=$("send"),old=btn.textContent;btn.disabled=true;btn.textContent=E("لحظة…","One moment…");
   const done=()=>{btn.disabled=false;btn.textContent=old};
   const fail=()=>{done();show(plain)};
   if(mode==="res"){
     GAS.withSuccessHandler(r=>{done();
-      if(r&&r.ok){track("done");markBooked(r.code);show(E("انسجل حجزك ✓ الطاولة صارت محجوزة إلك. كبوس «افتح واتساب» وبعت الرسالة لنأكّدلك.","Booking saved ✓ The table is held for you. Tap “Open WhatsApp” and send the message so we can confirm."),r.code);loadBooked();return}
+      if(r&&r.ok){track("done");markBooked(r.code);show(E("انسجل حجزك ✓ الطاولة صارت محجوزة إلك. اضغط «افتح واتساب» وبعت الرسالة لنأكّدلك.","Booking saved ✓ The table is held for you. Tap “Open WhatsApp” and send the message so we can confirm."),r.code);loadBooked();return}
       if(r&&r.taken){r.taken.forEach(n=>sel.delete(n));BOOKED[$("rDate").value]=r.booked||{};renderPlan();
         $("err").textContent=E(`سبقك حدا! ${r.taken.map(n=>sName(n)).join("، ")} انحجزت هلّق. اختار غيرها.`,`Someone just booked ${r.taken.map(n=>sName(n)).join(", ")}. Please pick another.`);$("plan-anchor")?.scrollIntoView({behavior:"smooth"});return}
       $("err").textContent=(r&&r.error)||E("صار في غلط، جرّب كمان مرّة.","Something went wrong, please try again.");
     }).withFailureHandler(fail).saveBooking({date:$("rDate").value,time:$("rTime").value,to:$("rTo").value,people,tables:[...sel],
       name:$("rName").value.trim(),phone:$("rPhone").value.trim(),occ:[pick("meal"),pick("occ")].filter(Boolean).join(" · "),notes:[$("rPay").value.trim()?`الدفع: ${$("rPay").value.trim()}`:"",$("notes").value.trim()].filter(Boolean).join(" · "),order:"",meal:pick("meal"),pay:$("rPay").value.trim()});
   }else{
-    GAS.withSuccessHandler(()=>{done();track("done");show(E("آخر خطوة 👇 كبوس «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب.","Last step 👇 Tap “✅ Confirm & send the order” and it reaches us on WhatsApp."))}).withFailureHandler(fail)
-      .saveOrder({kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")});
+    GAS.withSuccessHandler(()=>{done();track("done");show(E("آخر خطوة 👇 اضغط «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب.","Last step 👇 Tap “✅ Confirm & send the order” and it reaches us on WhatsApp."))}).withFailureHandler(fail)
+      .saveOrder({kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[`💳 الدفع: ${PAY}${$("dChange").value.trim()&&/كاش/.test(PAY)?" ("+$("dChange").value.trim()+")":""}`,$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")});
   }
 };
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("msg").textContent);$("copy").textContent=E("انتسخت ✓","Copied ✓")}catch(e){$("copy").textContent=E("ما زبط النسخ","Copy failed")}};
@@ -762,7 +766,7 @@ if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP
 // after "Open WhatsApp": start fresh, so coming back shows an empty form
 $("wa").addEventListener("click",()=>{const P=window.__PEND;if(mode==="del"&&P){window.__PEND=null;if(GAS)try{GAS.withSuccessHandler(()=>track("done")).withFailureHandler(()=>{}).saveOrder(P)}catch(e){}}},true);
 $("wa").addEventListener("click",()=>{setTimeout(()=>{
-  if(mode==="del"){cart={};NOTE={};save();LOC=null;$("dLocS").textContent="";["dName","dPhone","dAddr","notes"].forEach(i=>$(i).value="");if($("dTime"))$("dTime").selectedIndex=0;renderMenu()}
+  if(mode==="del"){cart={};NOTE={};save();LOC=null;PAY="";$("dPay").querySelectorAll("[data-pay]").forEach(x=>x.setAttribute("aria-pressed","false"));$("dChange").hidden=true;$("dLocS").textContent="";["dName","dPhone","dAddr","notes","dChange"].forEach(i=>$(i).value="");if($("dTime"))$("dTime").selectedIndex=0;renderMenu()}
   setMode(mode);$("out").classList.remove("on");window.scrollTo(0,0)},600)});
 // left alone on the booking for a few minutes (admin: idleMin) -> wipe it and start over
 let __idle=0;const idleKick=()=>{clearTimeout(__idle);const m=+(SHOP.idleMin??3);if(!m||mode!=="res")return;__idle=setTimeout(()=>{
@@ -812,7 +816,8 @@ const VID=(()=>{let v="";try{v=localStorage.getItem("a7w-vid")||""}catch(e){}if(
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);for(const k of["qr","ig","fb","tt","wa"])if(q.has(k))return k;return q.get("src")||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):"")}catch(e){return""}})();
 const TR={};
 // 🛵 delivery goes through Toters: the owner puts the Toters link in the admin
-var LOC=null;
+var LOC=null,PAY="";
+$("dPay").onclick=e=>{const c=e.target.closest("[data-pay]");if(!c)return;PAY=c.dataset.pay;$("dPay").querySelectorAll("[data-pay]").forEach(x=>x.setAttribute("aria-pressed",String(x===c)));$("dChange").hidden=!/كاش/.test(PAY)};
 // 📍 the customer's location as a Google Maps link
 $("dLoc").onclick=()=>{const S=$("dLocS");if(!navigator.geolocation){S.textContent=E("تلفونك ما بيدعم الموقع، اكتب العنوان بالتفصيل.","Location is not supported, please write the full address.");return}
   S.textContent=E("عم جيب موقعك… اسمحلنا إذا سألك.","Getting your location… allow it if asked.");
@@ -846,7 +851,7 @@ $("hbPick").onclick=()=>{setHow("pick");$("howOn").scrollIntoView({behavior:"smo
 $("hbDel").onclick=()=>{setHow("del");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
 document.querySelectorAll("#howOn .sg").forEach(b=>b.onclick=()=>{if(b.disabled||b.dataset.how===HOW)return;
   if(!b.dataset.sure){document.querySelectorAll("#howOn .sg").forEach(x=>{if(x.dataset.sure){delete x.dataset.sure;x.innerHTML=x.dataset.html}});b.dataset.sure="1";b.dataset.html=b.innerHTML;
-    b.innerHTML=b.dataset.how==="del"?E("أكيد بدك دليفري؟ كبوس ✓","Switch to delivery? Tap ✓"):E("أكيد بدك تيك أواي؟ كبوس ✓","Switch to take-away? Tap ✓");b.classList.add("ask");
+    b.innerHTML=b.dataset.how==="del"?E("أكيد بدك دليفري؟ ✓ تأكيد","Switch to delivery? ✓ Confirm"):E("أكيد بدك تيك أواي؟ ✓ تأكيد","Switch to take-away? ✓ Confirm");b.classList.add("ask");
     setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.innerHTML=b.dataset.html;b.classList.remove("ask")}},4000);return}
   delete b.dataset.sure;b.innerHTML=b.dataset.html;b.classList.remove("ask");setHow(b.dataset.how)});
 function track(ev,extra){if(!GAS||!GAS.trackVisit)return;const pg=mode==="del"?"ta":"res";if(ev!=="lead"&&TR[ev+pg])return;TR[ev+pg]=1;
