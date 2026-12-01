@@ -914,7 +914,7 @@ function renderGate(open){const G=$("selfGate");if(!G)return;
     <label>${E("نقّي طاولتك","Pick your table")} <span style="color:var(--org)">*</span></label><div class="sgtbl" id="sgTbl">${selfTables()}</div><input type="hidden" id="sgT">
     <label for="sgP">${E("رقم تلفونك","Your phone number")} <span style="color:var(--org)">*</span></label><input id="sgP" type="tel" inputmode="tel" autocomplete="tel" class="num" placeholder="03 123 456" style="text-align:center">
     <label for="sgN">${E("اسمك (اختياري)","Your name (optional)")}</label><input id="sgN" maxlength="40" autocomplete="name">
-    <button type="button" class="sgbtn" id="sgGo">📩 ${E("اطلب الإذن","Ask to order")}</button><p class="err" id="sgErr"></p></div>`}
+    <button type="button" class="sgbtn" id="sgGo">📩 ${E("أرسل طلب الموافقة","Send approval request")}</button><p class="err" id="sgErr"></p></div>`}
 // the tables come from the admin: same tables as the booking, without the closed ones
 function selfTables(){const cl=SHOP.closed||[];const by={};Object.keys(SPOTS).map(Number).sort((a,b)=>a-b).forEach(n=>{const sp=SPOTS[n];if(!sp||sp.off||cl.includes(sp.sec))return;(by[sp.sec]=by[sp.sec]||[]).push(n)});
   const secs=SECTIONS.filter(x=>by[x.id]);if(!secs.length)return `<p class="sgno">${E("ما في طاولات مفتوحة هلّق.","No tables are open right now.")}</p>`;
@@ -930,7 +930,7 @@ document.addEventListener("click",e=>{
   if(!GAS){$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.");return}
   const b=$("sgGo");b.disabled=true;b.textContent=E("لحظة…","One moment…");
   GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){SREQ={id:r.id,secret:r.secret,table:t,tname:spotName(+t),phone:ph,name:$("sgN").value.trim(),state:"wait"};try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(_){}showSelf();sgPoll();return}
-    $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("اطلب الإذن","Ask to order")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("اطلب الإذن","Ask to order");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,phone:ph,name:$("sgN").value.trim()})});
+    $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,phone:ph,name:$("sgN").value.trim()})});
 // the hour ran out while ordering → back to the request screen
 setInterval(()=>{if(HOW==="self"&&SP&&SP.exp<=Date.now()){SP=null;TBL="";TKEY="";try{localStorage.removeItem("a7w-self")}catch(e){}SREQ={state:"expired"};showSelf();renderBar()}},20000);
 function setHow(v){if(SELF)v="self";HOW=v;try{sessionStorage.setItem("a7w-how",v)}catch(e){}showDel();renderMenu();renderBar();window.__spy&&window.__spy()}
