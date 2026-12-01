@@ -79,7 +79,7 @@ function call(fn,...args){if(window.__MOCK)return Promise.resolve(window.__MOCK(
   return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args}),credentials:"omit",redirect:"follow"}).then(r=>r.json())}
 // what this phone already has from «اطلب بنفسك»: the approval token, or the table's booking code
 function creds(){const c=[];const g=(k,s)=>{try{return JSON.parse((s?sessionStorage:localStorage).getItem(k)||"null")}catch(e){return null}};
-  const G=g("a7w-game");if(G&&G.day===DAY)c.push(G);
+  const G=g("a7w-game");if(G&&(G.code||G.token))c.push(G);
   const SP=g("a7w-self");if(SP&&SP.table){if(SP.code)c.push({table:SP.table,code:SP.code});if(SP.token)c.push({table:SP.table,token:SP.token})}
   const SR=g("a7w-sreq",1);if(SR&&SR.table&&SR.code)c.push({table:SR.table,code:SR.code});
   return c.filter(x=>!QT||!x.table||String(x.table)===QT)}
@@ -88,15 +88,15 @@ async function verify(list){for(const c of list){try{const r=await call("gameChe
 function lock(state){UNL=null;try{localStorage.removeItem("a7w-game")}catch(e){}$("play").hidden=true;const L=$("lock");L.hidden=false;
   if(state==="off"){L.innerHTML=`<div class="ic">🎮</div><b>${E("زاوية الألعاب مسكّرة هلّق","The games corner is closed right now")}</b><p>${E("رجعوا جرّبوا بعدين 🌷","Please try again later 🌷")}</p>`;return}
   if(state==="wait"){L.innerHTML=`<div class="ic">⏳</div><b>${E("لحظة…","One moment…")}</b>`;return}
-  L.innerHTML=`<div class="ic">🎮</div><b>${E("الألعاب بس جوّا قهوتنا","Games are for our guests inside A7wetna")}</b><p>${E("اكتب كود الألعاب اللي بيعطيك ياه الماتر","Enter the games code from your waiter")}${QT?E(" أو رقم الحجز تبع طاولتك"," or your table’s booking code"):""}.</p>
+  L.innerHTML=`<div class="ic">🎮</div><b>${E("الألعاب بس جوّا قهوتنا","Games are for our guests inside A7wetna")}</b><p>${E("اكتب كود الألعاب تبع طاولتك، بيعطيك ياه الماتر","Enter your table’s games code from your waiter")}.</p>
   <div class="row"><input id="gc" type="tel" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off"><button class="btn" id="go">${E("يلا نلعب","Let’s play")}</button></div><p class="err" id="ge"></p>
-  <div class="how"><div>🪑 ${E("طالبين من «اطلب بنفسك»؟ الألعاب بتنفتح لحالها طول ما طاولتكن مفتوحة.","Ordered with Self Order? Games open by themselves while your table is open.")}</div><div>🙋 ${E("طالبين من الماتر؟ اسألوه عن كود الألعاب.","Ordered from the waiter? Ask for the games code.")}</div></div>`;
+  <div class="how"><div>🪑 ${E("طالبين من «اطلب بنفسك»؟ الألعاب بتنفتح لحالها طول ما طاولتكن مفتوحة.","Ordered with Self Order? Games open by themselves while your table is open.")}</div><div>🙋 ${E("طالبين من الماتر؟ اسألوه عن كود الألعاب لطاولتكن. بيضلّ شغّال طول ما طاولتكن مفتوحة.","Ordered from the waiter? Ask for your table’s games code. It works while your table is open.")}</div></div>`;
   $("gc").focus()}
 document.addEventListener("click",async e=>{if(e.target.id!=="go")return;const c=$("gc").value.replace(/\D/g,"");if(c.length<4){$("ge").textContent=E("الكود 4 أرقام.","The code is 4 digits.");return}
-  const b=e.target;b.disabled=true;const ok=await verify([{table:QT,code:c}]);b.disabled=false;if(ok===true)open();else if(ok==="off")lock("off");else $("ge").textContent=E("الكود غلط، اسأل الماتر.","Wrong code, ask your waiter.")});
+  const b=e.target;b.disabled=true;const ok=await verify([{table:QT,code:c}]);if(ok===true){try{localStorage.setItem("a7w-game",JSON.stringify(UNL))}catch(_){}}b.disabled=false;if(ok===true)open();else if(ok==="off")lock("off");else $("ge").textContent=E("الكود غلط، اسأل الماتر.","Wrong code, ask your waiter.")});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gc")$("go").click()});
 // re-check every 3 minutes: bill asked / table closed / new day → locked again
-setInterval(async()=>{if(!UNL)return;if(UNL.day!==DAY){lock();return}const ok=await verify([UNL]);if(ok!==true)lock(ok==="off"?"off":"")},180000);
+setInterval(async()=>{if(!UNL)return;const ok=await verify([UNL]);if(ok!==true)lock(ok==="off"?"off":"")},180000);
 
 /* ---------------- games ---------------- */
 const GAMES=[{id:"xo",ic:"❌⭕",ar:"إكس أو",en:"Tic-Tac-Toe"},{id:"mem",ic:"🧠",ar:"ذاكرة المازة",en:"Meza Memory"},{id:"sd",ic:"🔢",ar:"سودوكو",en:"Sudoku"},{id:"qz",ic:"❓",ar:"قدّيش بتعرف أكلنا؟",en:"Food Quiz"}];
