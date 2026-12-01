@@ -220,6 +220,7 @@ nav .navsave{margin-inline-start:auto;flex:none;font-weight:800;border-radius:99
 textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;overflow:hidden}.trn{margin:2px 0 8px;font-size:12px}
 .bksum .bkd{grid-area:d;font-size:12.5px;font-weight:800;color:#FFC93C}
 .delcard .dhd{display:flex;align-items:center;gap:10px}.delcard .gate{flex:none}
+.prov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px}.prov[hidden]{display:none}.prbox{background:#1b140e;border:1px solid #3a2a20;border-radius:16px;padding:12px;width:min(420px,100%);max-height:94vh;display:flex;flex-direction:column}.prhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#prF{flex:1;min-height:55vh;width:100%;border:0;border-radius:10px;background:#fff}.practs{display:flex;gap:8px;margin-top:10px}.practs .btn{flex:1}.acts.prt{margin-top:6px}
 </style></head>
 <body>
 
@@ -1194,18 +1195,43 @@ $("fOk").onclick=()=>{
 };
 
 /* ---------- take-away ---------- */
+// the order text from the site: "• 2 × name (en) — $x" lines, "📝 note" under an item, "المجموع: $x"
+function parseOrd(o){const its=o.items||[];if(its.length!==1||!/^•/m.test(String(its[0][1])))return{items:its.map(([q,n,p])=>({q,ar:String(n),en:"",p:q*p,note:""})),total:its.reduce((a,[q,,p])=>a+q*p,0)};
+  const L=[];let tot=+its[0][2]||0;String(its[0][1]).split("\n").forEach(r=>{const m=/^•\s*(\d+)\s*×\s*(.+?)(?:\s*\(([^()]*)\))?\s*—\s*\$([\d.]+)/.exec(r.trim());
+    if(m){L.push({q:+m[1],ar:m[2].trim(),en:(m[3]||"").trim(),p:+m[4],note:""});return}const n=/^📝\s*(.+)/.exec(r.trim());if(n&&L.length){L[L.length-1].note=n[1].trim();return}
+    const t=/المجموع:\s*\$([\d.]+)/.exec(r);if(t)tot=+t[1]});return{items:L,total:tot}}
+// 🖨️ kitchen ticket (no prices) and 🧾 receipt, both sized for an 80mm printer (or saved as PDF)
+function ticketDoc(o,kind){const P=parseOrd(o),d=new Date(o.at||Date.now()),dt=DTXT(ymd(d))+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  const css=`@page{size:80mm auto;margin:3mm}*{box-sizing:border-box}body{font-family:Arial,Tahoma,sans-serif;width:74mm;margin:0 auto;color:#000;direction:rtl;font-size:14px}
+  h1{font-size:22px;text-align:center;margin:2px 0}h2{font-size:15px;text-align:center;margin:0 0 6px;font-weight:normal}.c{text-align:center}.row{display:flex;justify-content:space-between;gap:6px}
+  .hr{border-top:2px dashed #000;margin:6px 0}.it{padding:5px 0;border-bottom:1px dashed #000}.q{font-size:24px;font-weight:900;min-width:40px;display:inline-block}.n{font-size:18px;font-weight:bold}
+  .nt{border:2px solid #000;border-radius:4px;padding:3px 6px;margin-top:4px;font-size:16px;font-weight:bold}.tot{font-size:20px;font-weight:900}.sm{font-size:12px}.en{font-size:12px;color:#333}`;
+  let b="";if(kind==="k"){b=`<h1>🍳 المطبخ</h1><h2>طلب تيك أواي #${o.id}</h2><div class="row"><span>${esc(dt)}</span><span>${esc(o.name)}</span></div><div class="row"><b>الاستلام: ${esc(o.pick||"")}</b></div><div class="hr"></div>`+
+    P.items.map(i=>`<div class="it"><span class="q">${i.q}×</span> <span class="n">${esc(i.ar)}</span>${i.note?`<div class="nt">📝 ${esc(i.note)}</div>`:""}</div>`).join("")+(o.note?`<div class="nt">📝 ملاحظة عامة: ${esc(o.note)}</div>`:"")+`<div class="c sm" style="margin-top:6px">عدد القطع: ${P.items.reduce((a,i)=>a+i.q,0)}</div>`}
+  else{b=`<h1>قهوتنا</h1><h2>مازة لبنانية · 03 33 87 11</h2><div class="hr"></div><div class="c"><b>سند طلب تيك أواي #${o.id}</b></div><div class="row"><span>${esc(dt)}</span></div><div class="row"><span>الزبون: ${esc(o.name)}</span><span dir="ltr">${esc(o.phone)}</span></div><div class="row"><span>الاستلام: ${esc(o.pick||"")}</span></div><div class="hr"></div>`+
+    P.items.map(i=>`<div class="it"><div class="row"><span><b>${i.q} × ${esc(i.ar)}</b>${i.en?`<br><span class="en">${esc(i.en)}</span>`:""}</span><b dir="ltr">$${(+i.p).toFixed(2)}</b></div>${i.note?`<div class="sm">📝 ${esc(i.note)}</div>`:""}</div>`).join("")+
+    `<div class="row tot" style="margin-top:6px"><span>المجموع</span><span dir="ltr">$${(+P.total).toFixed(2)}</span></div><div class="hr"></div><div class="c">شكراً إلكن 🙏 صحتين!</div>`}
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${kind==="k"?"المطبخ":"سند"} #${o.id}</title><style>${css}</style></head><body>${b}</body></html>`}
+function ticketTxt(o,kind){const P=parseOrd(o);return (kind==="k"?`🍳 المطبخ — طلب #${o.id}\n${o.name} · استلام ${o.pick||""}\n\n`:`🧾 قهوتنا — سند طلب #${o.id}\n${o.name} · ${o.phone}\n\n`)+P.items.map(i=>`${i.q} × ${i.ar}`+(kind==="k"?"":` — $${(+i.p).toFixed(2)}`)+(i.note?`\n   📝 ${i.note}`:"")).join("\n")+(kind==="k"?(o.note?`\n📝 ${o.note}`:""):`\n\nالمجموع: $${(+P.total).toFixed(2)}`)}
+let PRO=null;
+function openPrint(o,kind){PRO={o,kind};let ov=$("prOv");if(!ov){ov=document.createElement("div");ov.id="prOv";ov.className="prov";ov.innerHTML=`<div class="prbox"><div class="prhd"><b id="prT"></b><button type="button" class="btn sm" id="prX">✕</button></div><iframe id="prF" title="معاينة"></iframe><div class="practs"><button type="button" class="btn pri" id="prP">🖨️ اطبع / احفظ PDF</button><button type="button" class="btn" id="prS">📤 ابعت</button></div><p class="mut" style="margin:6px 0 0;font-size:12px">للـ PDF: كبوس «اطبع» ونقّي «Save as PDF / حفظ كـ PDF».</p></div>`;document.body.appendChild(ov);
+    $("prX").onclick=()=>{ov.hidden=true};ov.onclick=e=>{if(e.target===ov)ov.hidden=true};
+    $("prP").onclick=()=>{const w=window.open("","_blank");if(!w){try{$("prF").contentWindow.focus();$("prF").contentWindow.print()}catch(e){toast("ما زبط، جرّب من الكمبيوتر")}return}w.document.open();w.document.write(ticketDoc(PRO.o,PRO.kind).replace("</body>","<script>onload=()=>{setTimeout(()=>print(),250)}<\/script></body>"));w.document.close()};
+    $("prS").onclick=()=>{const t=ticketTxt(PRO.o,PRO.kind);if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}}
+  $("prT").textContent=(kind==="k"?"🍳 ورقة المطبخ":"🧾 سند")+" · #"+o.id;$("prF").srcdoc=ticketDoc(o,kind);ov.hidden=false}
 let oFilter="open";
 function renderTa(){
   const F=[["open","شغّالين"],["all","الكل"]];
   $("oFilt").innerHTML=F.map(([k,l])=>`<button class="chip" data-of="${k}" aria-pressed="${oFilter===k}">${l}</button>`).join("");
   const L=DB.orders.filter(o=>oFilter==="all"||!["done","cancel"].includes(o.status)).sort((a,b)=>b.at-a.at);
   const next={new:["ready","جاهز ✓"],ready:["done","استلم ✓"]};
-  $("oList").innerHTML=L.length?L.map(o=>{const tot=o.items.reduce((a,[q,,p])=>a+q*p,0),ago=Math.round((Date.now()-o.at)/60000);
+  $("oList").innerHTML=L.length?L.map(o=>{const tot=parseOrd(o).total,ago=Math.round((Date.now()-o.at)/60000);
     const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,"");
     return `<article class="bk ${o.status==="new"?"":o.status==="ready"?"conf":"cancel"}">
       <div class="row"><span class="nm">${esc(o.name)}</span><span class="mut">من ${ago} دقيقة</span><span class="sp"></span><span class="st ${o.status}">${STL[o.status]}</span></div>
       <div class="meta"><span>استلام: <b>${esc(o.pick)}</b></span><span class="num">${esc(o.phone)}</span><span>المجموع: <b class="num">$${tot.toFixed(2)}</b></span></div>
-      <pre class="ord">${o.items.map(([q,n,p])=>`${q} × ${esc(n)}  —  $${(q*p).toFixed(2)}`).join("\n")}${o.note?`\n📝 ${esc(o.note)}`:""}</pre>
+      <pre class="ord">${parseOrd(o).items.map(i=>`<b>${i.q} ×</b> ${esc(i.ar)}  —  $${(+i.p).toFixed(2)}`+(i.note?`\n   📝 ${esc(i.note)}`:"")).join("\n")}${o.note?`\n📝 ${esc(o.note)}`:""}</pre>
+      <div class="acts prt"><button class="btn sm" data-pr="${o.id}:k">🍳 للمطبخ</button><button class="btn sm" data-pr="${o.id}:r">🧾 سند</button></div>
       <div class="acts">${next[o.status]?`<button class="btn sm ok" data-os="${o.id}:${next[o.status][0]}">${next[o.status][1]}</button>`:""}
         ${!["done","cancel"].includes(o.status)?`<button class="btn sm no" data-os="${o.id}:cancel">إلغي</button>`:""}
         <a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}?text=${encodeURIComponent(`مرحبا ${o.name}، طلبك من قهوتنا جاهز، فيك تمرق تاخدو 👍`)}" target="_blank" rel="noopener">قلّو جاهز</a></div>
@@ -1213,6 +1239,7 @@ function renderTa(){
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-of]");if(f){oFilter=f.dataset.of;renderTa();return}
+  const pr=e.target.closest("[data-pr]");if(pr){const[id,k]=pr.dataset.pr.split(":");const o=DB.orders.find(x=>String(x.id)===id);if(o)openPrint(o,k);return}
   const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");if(st==="cancel"&&!confirmInline(s))return;
     DB.orders.find(o=>o.id==id).status=st;persist();pills();renderTa();toast(STL[st]+" ✓")}});
 

@@ -125,11 +125,13 @@ select:disabled{opacity:.45}
 .pnote{display:block;margin:4px 2px 0;font-size:12px;color:#b8a898}
 .delbox{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:16px;border:2px solid #E5391B;background:linear-gradient(135deg,rgba(229,57,27,.16),rgba(255,106,26,.06))}.delbox .dlt{flex:1;display:flex;flex-direction:column;gap:2px}.delbox .dlt b{font-size:17px;color:var(--yel)}.delbox .dlt span{font-size:13px;opacity:.9}.dlbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#E5391B;color:#fff;font-weight:800;text-decoration:none}.dlbtn.big{display:flex;width:100%;min-height:52px;font-size:17px;margin:8px 0}.totf{margin:10px 0;padding:12px;border-radius:14px;border:1px dashed #E5391B;background:rgba(229,57,27,.06)}.totf p{margin:0 0 4px;font-weight:600}.totf small{opacity:.8}
 /* menu categories stay on top while scrolling; the one in view lights up */
-.cats{position:sticky;top:var(--catsTop,0px);z-index:15;background:#0a0807;box-shadow:0 0 0 100vmax #0a0807;clip-path:inset(0 -100vmax -14px);transition:padding .2s}
-.cats.stuck{padding-top:8px;padding-bottom:6px;border-bottom:1px solid rgba(255,201,60,.25);filter:drop-shadow(0 8px 6px rgba(0,0,0,.6))}
-.cats.stuck .cat{width:66px;font-size:12px}.cats.stuck .badge{width:42px;height:42px;padding:3px}
+.catsbar{position:sticky;top:var(--catsTop,0px);z-index:15;background:#0a0807;box-shadow:0 0 0 100vmax #0a0807;clip-path:inset(0 -100vmax -14px)}
+.cats{scroll-snap-type:none!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;transition:padding .2s}
+.catsbar.stuck{border-bottom:1px solid rgba(255,201,60,.25)}.catsbar.stuck .cats{padding-top:8px;padding-bottom:6px}
+.catsbar.stuck .cat{width:66px;font-size:12px}.catsbar.stuck .badge{width:42px;height:42px;padding:3px}
 .cats .cat.on{color:var(--yel)}
-.sec{scroll-margin-top:calc(var(--catsTop,0px) + 86px)}
+.sec{scroll-margin-top:calc(var(--catsTop,0px) + var(--cbH,80px))}
+#menu h2.sec{position:sticky;top:calc(var(--catsTop,0px) + var(--cbH,80px) - 1px);z-index:12;background:#0a0807;margin:18px 0 6px;padding:10px 0 8px;box-shadow:0 0 0 100vmax #0a0807;clip-path:inset(0 -100vmax -10px);border-bottom:1px solid rgba(255,201,60,.18)}
 /* 🧾 running bill on top of the take-away menu */
 .bill{position:sticky;top:var(--tabsH,0px);z-index:16;background:#14100c;border:1.5px solid var(--yel);border-radius:0 0 16px 16px;margin:0 0 4px;box-shadow:0 6px 14px rgba(0,0,0,.55)}
 .bill .bhd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 14px;background:none;border:0;color:var(--ink);font:800 15px Cairo,sans-serif;cursor:pointer}
@@ -146,6 +148,10 @@ select:disabled{opacity:.45}
 .bqty{flex:none;display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px;overflow:hidden}.bqty button{width:32px;height:32px;border:0;background:none;color:var(--yel);font:800 18px Outfit,sans-serif;cursor:pointer}.bqty b{min-width:26px;text-align:center;font:800 16px Outfit,sans-serif;color:#fff}
 .bnote{flex:1;min-width:0;height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:#0a0807;color:var(--ink);font:600 13px Cairo,sans-serif}
 .bl .bx{flex:none;width:32px;height:32px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a;font-size:13px;cursor:pointer}
+.howbig{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:16px;border:2px solid var(--yel);background:#1b140e;color:var(--ink);text-decoration:none;cursor:pointer;font-family:Cairo,sans-serif;text-align:center}
+.hb span{font-size:38px;line-height:1}.hb b{font-size:19px;color:var(--yel)}.hb small{font-size:12.5px;opacity:.85}.hb.del{border-color:#E5391B}.hb.del b{color:#ff8a6a}
+.howon{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 14px;border-radius:12px;background:#14100c;border:1px solid rgba(255,201,60,.35);font-weight:800}.howon button{background:none;border:1px solid rgba(255,255,255,.25);color:var(--ink);border-radius:10px;padding:6px 12px;font:700 13px Cairo,sans-serif;cursor:pointer}
+.bar.wait{display:none}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -157,8 +163,10 @@ select:disabled{opacity:.45}
 <button class="tab" role="tab" id="t-res" aria-selected="false" data-en="Book a table">حجز طاولة</button>
 </div></nav>
 <main class="wrap">
-<div class="howtop" id="howTop" hidden><b data-en="How do you want your order?">كيف بدك طلبك؟</b><div class="chips how" id="how1"><button type="button" class="chip" aria-pressed="true" data-v="pick" data-en="🥡 Take-away">🥡 تيك أواي</button><button type="button" class="chip" aria-pressed="false" data-v="del" data-en="🛵 Delivery">🛵 دليفري</button></div>
-<div class="totf" id="totTop" hidden><p class="dltxt"></p><a class="dlbtn big" id="delLink" href="#" target="_blank" rel="noopener"></a></div></div>
+<div class="howtop" id="howTop" hidden><b data-en="First: take-away or delivery?">أوّل شي: تيك أواي ولا دليفري؟</b>
+<div class="howbig"><button type="button" class="hb" id="hbPick"><span>🥡</span><b data-en="Take-away">تيك أواي</b><small data-en="Order here, pick it up">بتطلب من هون وبتمرق تاخدو</small></button>
+<a class="hb del" id="delLink" href="#" target="_blank" rel="noopener"><span>🛵</span><b data-en="Delivery">دليفري</b><small class="dlsub"></small></a></div></div>
+<div class="howon" id="howOn" hidden><span data-en="🥡 Take-away order">🥡 طلب تيك أواي</span><button type="button" id="hbChange" data-en="Change">غيّر</button></div>
 <p class="closed" id="taClosed" hidden data-en="Take-away is closed right now. You can still browse the menu.">التيك أواي مسكّر هلّق. فيك تتطلّع عالمنيو، وجرّب بعدين.</p>
 <div class="roff" id="resClosed" hidden><div class="ro-ic">🗓️</div><b data-en="Online booking isn’t open yet">الحجز أونلاين بعد ما فتح</b><p data-en="To book a table now, call us or send us a WhatsApp and we’ll sort it out for you.">لتحجز طاولة هلّق، اتصل فينا أو ابعتلنا واتساب ومنرتّبلك ياها.</p><div class="bgbtns"><a href="tel:+9613338711" data-en="📞 Call">📞 اتصل</a><a href="https://wa.me/9613338711" target="_blank" rel="noopener" data-en="💬 WhatsApp">💬 واتساب</a></div></div>
 <section id="resIntro" class="panel" hidden>
@@ -166,7 +174,7 @@ select:disabled{opacity:.45}
 <p class="note" style="margin:0">عبّي التفاصيل تحت. فيك كمان تختار من المنيو شو بدك، لحتى يكون جاهز لما توصل (اختياري).</p>
 </section>
 <div class="bill" id="bill" hidden aria-live="polite"></div>
-<div class="cats" id="cats" aria-label="أقسام المنيو"></div>
+<div class="catsbar" id="catsBar"><div class="cats" id="cats" aria-label="أقسام المنيو"></div></div>
 <input class="search" id="q" type="search" placeholder="فتّش بالمنيو… (مثلاً: فخارة، pizza)" aria-label="فتّش بالمنيو" data-en-ph="Search the menu… (e.g. pizza, fekhara)">
 <div id="menu"></div>
 <div class="cxbar" id="cxBar" hidden><button type="button" id="mvOpen" class="mvlink" data-en="📖 Menu">📖 لائحة الطعام (Menu)</button><button type="button" id="cxOpen" class="cxlink" data-en="❌ Cancel a booking">❌ إلغاء حجز</button></div>
@@ -277,9 +285,9 @@ const key=(c,i)=>c+"|"+i;
 function renderCats(){$("cats").innerHTML=MENU.map((c,ci)=>!c.items.some(onTA)?"":`<button class="cat" data-c="${ci}"><div class="badge" style="--c:${COL[ci]}"><img src="${IMG[String(ci).padStart(2,"0")]}" alt=""></div>${esc(E(AR[c.en]||c.en,c.en))}</button>`).join("")}
 renderCats();
 // sticky categories: shrink once stuck, and light up the category being looked at
-(function(){let tk=0;const C=$("cats");
+(function(){let tk=0;const C=$("cats"),CB=$("catsBar");
   function spy(){tk=0;if(!C||C.hidden||!C.offsetParent)return;const T=$("tabs")||document.querySelector(".tabs");const tH=T&&T.offsetParent&&getComputedStyle(T).position==="sticky"?T.offsetHeight:0;const Bl=$("bill");const top=tH+(Bl&&!Bl.hidden?Bl.offsetHeight:0);
-    document.documentElement.style.setProperty("--tabsH",tH+"px");document.documentElement.style.setProperty("--catsTop",top+"px");const r=C.getBoundingClientRect();C.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
+    document.documentElement.style.setProperty("--tabsH",tH+"px");document.documentElement.style.setProperty("--cbH",(CB.classList.contains("stuck")?CB.offsetHeight:76)+"px");document.documentElement.style.setProperty("--catsTop",top+"px");const r=CB.getBoundingClientRect();CB.classList.toggle("stuck",r.top<=top+1&&scrollY>40);
     const line=r.bottom+40;let cur=null;document.querySelectorAll("#menu h2.sec").forEach(h=>{if(h.getBoundingClientRect().top<=line)cur=h});
     const id=cur?cur.id.slice(1):(document.querySelector("#menu h2.sec")||{id:"c"}).id.slice(1);
     C.querySelectorAll(".cat").forEach(b=>{const on=b.dataset.c===id;if(on!==b.classList.contains("on")){b.classList.toggle("on",on);if(on){const br=b.getBoundingClientRect(),cr=C.getBoundingClientRect();C.scrollBy({left:(br.left+br.width/2)-(cr.left+cr.width/2),behavior:"smooth"})}}})}
@@ -691,7 +699,7 @@ function applyLang(){const en=LANG==="en";document.documentElement.lang=en?"en":
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){};applyLang();showHours()};
 // one page per link: "res" = booking only, "ta" = take-away only, "" = both (with tabs)
 const PAGE=(()=>{const v="res";if(/^(res|ta)$/.test(v))return v;try{const q=new URLSearchParams(location.search).get("p");if(/^(res|ta)$/.test(q))return q}catch(e){}return ""})();
-if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":"اطلب تيك أواي";pt.dataset.en=PAGE==="res"?"Book your table":"Order take-away";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":"قهوتنا — تيك أواي"}
+if(PAGE){document.querySelector("nav.tabs").hidden=true;const pt=$("pageTitle");pt.hidden=false;pt.textContent=PAGE==="res"?"احجز طاولتك":"اطلب طلبيتك";pt.dataset.en=PAGE==="res"?"Book your table":"Place your order";pt.dataset.ar=pt.textContent;document.body.classList.add("one-"+PAGE);document.title=PAGE==="res"?"قهوتنا — حجز طاولة":"قهوتنا — تيك أواي"}
 renderMenu();setMode(PAGE==="res"?"res":"del");applyLang();showHours();$("taClosed").hidden=mode==="res"||(SHOP.taOpen&&openNow());
 // on Google: take the menu, prices and open/closed switches the owner set in the admin
 if(GAS)GAS.withSuccessHandler(r=>{if(!r)return;if(r.shop)SHOP=Object.assign(SHOP,r.shop);if(SHOP.wa&&String(SHOP.wa).replace(/\D/g,"").length>=8)WA=String(SHOP.wa).replace(/\D/g,"");
@@ -750,14 +758,26 @@ const VID=(()=>{let v="";try{v=localStorage.getItem("a7w-vid")||""}catch(e){}if(
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);for(const k of["qr","ig","fb","tt","wa"])if(q.has(k))return k;return q.get("src")||(document.referrer?new URL(document.referrer).hostname.replace(/^www\./,""):"")}catch(e){return""}})();
 const TR={};
 // 🛵 delivery goes through Toters: the owner puts the Toters link in the admin
-var HOW;
+var HOW;try{HOW=sessionStorage.getItem("a7w-how")||undefined}catch(e){}
 function delUrl(){const u=String(SHOP.totersUrl||"").trim();const open=SHOP.taOpen&&openNow()&&RU(new Date().toISOString().slice(0,10)).ta;return open&&/^https:\/\//.test(u)?u:""}
-function showDel(){const u=delUrl();if(!u||!HOW)HOW="pick";$("howTop").hidden=!u||mode!=="del";$("howBox").hidden=!u;$("totTop").hidden=HOW!=="del";
+function taOpenNow(){return !!(SHOP.taOpen&&openNow()&&RU(new Date().toISOString().slice(0,10)).ta)}
+function taClosedMsg(){const h=HR(ymdL(new Date())),m=new Date().getHours()*60+new Date().getMinutes();
+  if(!SHOP.taOpen)return E("التيك أواي والدليفري مسكّرين هلّق. فيك تتطلّع عالمنيو.","Take-away and delivery are closed right now. You can still browse the menu.");
+  if(h.open&&m<h.o)return E(`منفتح اليوم الساعة ${t12(h.from)}. فيك تتطلّع عالمنيو هلّق.`,`We open today at ${t12(h.from)}. You can browse the menu now.`);
+  return E("مسكّرين هلّق. فيك تتطلّع عالمنيو، وجرّب بعدين.","We are closed right now. You can browse the menu and try later.")}
+// first the customer picks: take-away (order here) or delivery (opens the delivery app link)
+function showDel(){const u=delUrl(),ta=mode==="del",open=taOpenNow();if(!u&&HOW!=="pick")HOW=u?HOW:"pick";
+  const choose=ta&&open&&!!u&&HOW!=="pick";$("howTop").hidden=!choose;$("howOn").hidden=!(ta&&open&&u&&HOW==="pick");
+  if(ta)["catsBar","q","menu"].forEach(i=>{if($(i))$(i).hidden=choose});else if($("catsBar"))$("catsBar").hidden=true;if(ta&&$("bar"))$("bar").classList.toggle("wait",choose);
+  if(ta&&!open){$("taClosed").textContent=taClosedMsg()}
+  $("howBox").hidden=true;
   const nm=String(SHOP.delName||"").trim();document.querySelectorAll(".dltxt").forEach(p=>p.textContent=nm?E(`الدليفري بيصير عبر ${nm}: بتطلب من هونيك، وقهوتنا موجودة بنفس المنيو.`,`Delivery is done through ${nm}: you order there, same Qahwetna menu.`):E("الدليفري بيصير عبر تطبيق الدليفري: بتطلب من هونيك، وقهوتنا موجودة بنفس المنيو.","Delivery is done through a delivery app: you order there, same Qahwetna menu."));
-  ["delLink","delLink2"].forEach(i=>{$(i).href=u||"#";$(i).textContent=nm?E(`🛵 اطلب دليفري عبر ${nm}`,`🛵 Order delivery on ${nm}`):E("🛵 اطلب دليفري","🛵 Order delivery")});
+  $("delLink").href=u||"#";document.querySelectorAll(".dlsub").forEach(x=>x.textContent=nm?E(`بتطلب عبر ${nm}`,`Order on ${nm}`):E("بتطلب عبر تطبيق الدليفري","Order on the delivery app"));$("delLink2").href=u||"#";$("delLink2").textContent=nm?E(`🛵 اطلب دليفري عبر ${nm}`,`🛵 Order delivery on ${nm}`):E("🛵 اطلب دليفري","🛵 Order delivery");
   $("pickF").hidden=HOW!=="pick";$("totF").hidden=HOW!=="del";$("tail").hidden=mode==="res"||HOW==="del";$("err").textContent="";
   document.querySelectorAll(".how .chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===HOW)))}
 document.querySelectorAll(".how").forEach(h=>h.onclick=e=>{const c=e.target.closest(".chip");if(!c)return;HOW=c.dataset.v;showDel()});
+$("hbPick").onclick=()=>{HOW="pick";try{sessionStorage.setItem("a7w-how","pick")}catch(e){}showDel();renderBar();window.__spy&&window.__spy();$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
+$("hbChange").onclick=()=>{HOW=undefined;try{sessionStorage.removeItem("a7w-how")}catch(e){}showDel();window.scrollTo({top:0,behavior:"smooth"})};
 ["delLink","delLink2"].forEach(i=>$(i).addEventListener("click",()=>track("toters")));
 function track(ev,extra){if(!GAS||!GAS.trackVisit)return;const pg=mode==="del"?"ta":"res";if(ev!=="lead"&&TR[ev+pg])return;TR[ev+pg]=1;
   try{GAS.withSuccessHandler(()=>{}).withFailureHandler(()=>{}).trackVisit(Object.assign({vid:VID,page:pg,ev,src:SRC},extra||{}))}catch(e){}}
