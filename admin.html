@@ -310,6 +310,8 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
+  <div class="resgate tagate"><div><b>🥡 التيك أواي أونلاين</b><span class="mut" id="taGateHint">الزباين بيقدروا يطلبوا من الموقع؟</span></div><button type="button" id="taGate" class="gate"></button></div>
+  <div class="resgate tagate owneronly"><div><b>🛵 الدليفري (توترز)</b><span class="mut" id="delGateHint"></span></div><button type="button" id="delGate" class="gate"></button></div>
   <h3>🥡 طلبات اليوم</h3>
   <div class="row" style="margin-bottom:10px"><span class="sp"></span><div class="chips" id="oFilt"></div></div>
   <div class="list" id="oList"></div>
@@ -537,7 +539,7 @@ function syncGA(){clearTimeout(syncT);syncT=setTimeout(async()=>{if(!SNAP||!TOK)
       if(JSON.stringify(DB.menu)!==JSON.stringify(SNAP.menu))await call("adminSaveMenu",TOK,cp(DB.menu));
       const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status);
     }else{
-      const ch={};if(perm("gate")&&DB.settings.resOpen!==SNAP.settings.resOpen)ch.resOpen=DB.settings.resOpen;if(perm("secs")&&JSON.stringify(DB.settings.closedSecs||[])!==JSON.stringify(SNAP.settings.closedSecs||[]))ch.closedSecs=DB.settings.closedSecs;
+      const ch={};if(perm("gate")&&DB.settings.resOpen!==SNAP.settings.resOpen)ch.resOpen=DB.settings.resOpen;if(perm("gate")&&DB.settings.taOpen!==SNAP.settings.taOpen)ch.taOpen=DB.settings.taOpen;if(perm("secs")&&JSON.stringify(DB.settings.closedSecs||[])!==JSON.stringify(SNAP.settings.closedSecs||[]))ch.closedSecs=DB.settings.closedSecs;
       if(Object.keys(ch).length)await call("adminSaveSettings",TOK,ch,null);
       if(perm("menu")&&JSON.stringify(DB.menu)!==JSON.stringify(SNAP.menu))await call("adminSaveMenu",TOK,cp(DB.menu));
       if(perm("ta")){const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status)}}
@@ -554,14 +556,14 @@ setInterval(()=>{if(!GA||!TOK||syncing||$("app").hidden||(document.getElementByI
 // two kinds of user: owner = everything; staff = bookings only (confirm / cancel / left), no settings, menu or take-away
 let ROLE="owner";
 // what the staff may do: the owner decides (settings → «شو بيقدر يعمل الموظف؟»); the server checks it too
-const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
+const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
   ["غير أقسام",[["ta","🥡 تاب التيك أواي (يشوف الطلبات ويغيّر حالتها)"],["menu","📖 تاب المنيو (بس يطفّي ويشغّل «متوفّر»)"]]]];
 const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,secs:false,reports:true,ta:false,menu:false};let ME=null;
 const perm=k=>ROLE==="owner"||!!Object.assign({},SP0,(ME&&ME.perm)||{})[k];
 function applyPerms(){const st=ROLE==="staff";Object.keys(SP0).forEach(k=>{document.body.classList.toggle("np-"+k,st&&!perm(k));document.body.classList.toggle("p-"+k,st&&perm(k))});
   if((!st&&view==="sset")||(st&&((view==="ta"&&!perm("ta"))||(view==="menu"&&!perm("menu"))||view==="set"))){view="res";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v==="res")))}}
 // the «online booking» switch and the sections row live in a settings tab, not on the bookings page (too busy on phones)
-function placeGates(){const g=document.querySelector(".resgate"),sg=$("secGate");if(!g||!sg)return;
+function placeGates(){const g=$("resGate")&&$("resGate").closest(".resgate"),sg=$("secGate");if(!g||!sg)return;
   const to=ROLE==="staff"?$("ssetBox"):$("ownGates");if(to&&g.parentNode!==to){to.append(g,sg)}
   // staff: the tables map lives in their settings tab; owner: next to the bookings
   const pb=document.querySelector(".planbox"),home=document.querySelector(".split");if(!pb||!home)return;
@@ -692,7 +694,12 @@ $("cxScope").onclick=e=>{const c=e.target.closest("[data-sc]");if(!c)return;cxSc
 $("cxMonth").onchange=cxRender;
 $("cxCal").onclick=e=>{const m=e.target.closest("[data-xm]");if(m){cxMon=new Date(cxMon.getFullYear(),cxMon.getMonth()+ +m.dataset.xm,1);cxCal();return}const d=e.target.closest("[data-xd]");if(d&&!d.disabled){const k=d.dataset.xd;cxDays.has(k)?cxDays.delete(k):cxDays.add(k);cxRender()}};
 $("cxPanel").addEventListener("toggle",()=>{if($("cxPanel").open)cxRender()});
-function gateBtn(){const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
+function taGateBtn(){const s=DB.settings,g=$("taGate"),d=$("delGate");if(g){const on=!!s.taOpen;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>";
+    $("taGateHint").textContent=on?"الزباين بيقدروا يطلبوا، بس بساعات الفتح (الإعدادات ← أيّام وساعات الفتح).":"مسكّر: الزبون بيشوف «التيك أواي مسكّر هلّق».";}
+  if(d){const link=/^https:\/\//.test(String(s.totersUrl||"")),on=link&&s.delOn!==false;d.className="gate "+(on?"on":"off");delete d.dataset.sure;
+    d.innerHTML=!link?"➕ حطّ اللينك<small>بالإعدادات</small>":on?"🟢 مفعّل<small>كبوس لتشيلو</small>":"🔴 مطفي<small>كبوس لتحطّو</small>";
+    $("delGateHint").textContent=!link?"ما في لينك توترز بعد. حطّو بالإعدادات ← 🛵 الدليفري (توترز).":on?"الزبون بيشوف «🛵 اطلب عتوترز».":"زر الدليفري مخفي عن الزباين."}}
+function gateBtn(){taGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
 $("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — كبوس احفظ")};
 // archive: everything that already happened (past days), with all the details
 /* upcoming bookings, one after the other with their dates (today on) */
@@ -770,6 +777,8 @@ function periodTable(){const v=$("dayRange").value,t=new Date();let from,to;
   if(!L.length)return head+`<p class="empty">ما في حجوزات بهالفترة.</p>`;
   return head+`<table class="ptab"><thead><tr><th>الساعة</th><th>الاسم</th><th>أشخاص</th><th>الطاولة</th><th>الحالة</th></tr></thead>${Object.keys(byDay).map(d=>{const B=byDay[d];
     return `<tbody><tr class="pday" data-day="${d}"><td colspan="5">📅 ${dl(d)} — حجوزات: <b class="num">${B.length}</b> · طاولات محجوزة: <b class="num">${B.reduce((s,b)=>s+b.tables.length,0)}</b> · أشخاص: <b class="num">${B.reduce((s,b)=>s+b.people,0)}</b></td></tr>${B.map(b=>`<tr><td class="num">${b.time}–${toOf(b)}</td><td>${esc(b.name)}</td><td class="num">${b.people}</td><td class="num">${b.tables.join("، ")||"—"}</td><td><span class="st ${b.status}">${RSTL[b.status]}</span></td></tr>`).join("")}</tbody>`}).join("")}</table>`}
+$("taGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.taOpen&&!confirmInline(g))return;s.taOpen=!s.taOpen;persist();pills();toast(s.taOpen?"التيك أواي انفتح ✓":"التيك أواي تسكّر — الزباين ما بيقدروا يطلبوا من الموقع")};
+$("delGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(!/^https:\/\//.test(String(s.totersUrl||""))){toast("حطّ لينك توترز بالإعدادات ← 🛵 الدليفري (توترز)");return}const on=s.delOn!==false;if(on&&!confirmInline(g))return;s.delOn=!on;persist();pills();toast(s.delOn?"الدليفري انحطّ ✓":"الدليفري انشال")};
 $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!confirmInline(g))return;s.resOpen=!s.resOpen;persist();pills();toast(s.resOpen?"الحجز أونلاين انفتح ✓":"الحجز أونلاين تسكّر — الزباين ما بيقدروا يحجزوا من الموقع")};
 function pills(){const s=DB.settings;gateBtn();
   $("pRes").className="pill "+(s.resOpen?"on":"off");$("pRes").textContent="الحجز "+(s.resOpen?"مفتوح":"مسكّر");
