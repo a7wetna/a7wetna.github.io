@@ -56,6 +56,11 @@ h2{margin:0 0 8px;font-size:22px;text-align:center}.sub{text-align:center;color:
 .qz .op{display:block;width:100%;margin:0 0 8px;min-height:52px;border-radius:14px;border:1.5px solid #4a3528;background:#160f0b;color:var(--ink);font:700 17px Cairo,sans-serif;cursor:pointer}
 .qz .op.ok{border-color:var(--teal);background:#0f2a27}.qz .op.no{border-color:#ff6b6b;background:#2a1010}
 .qz .bar{height:6px;border-radius:3px;background:#2a1d14;margin-bottom:10px;overflow:hidden}.qz .bar i{display:block;height:100%;background:var(--pink)}
+.mpnew{display:grid;gap:8px;margin:8px 0}.mpnew .btn{height:auto;min-height:52px;font-size:16px;padding:8px 12px}
+.mpc{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1.5px solid #4a3528;border-radius:14px;padding:10px 12px;margin:8px 0;background:#160f0b}.mpc b{font-size:16px}.mpc span{flex:1;min-width:150px;color:var(--mut);font-size:14px}
+.btn.sm2{height:40px;font-size:15px;padding:0 14px}
+.mpb{margin-top:12px}.mprow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #2a1d14;padding:6px 4px}.mprow span{flex:1;font-weight:700}.mprow.me{background:#22140f;border-radius:8px}.mprow small{color:var(--mut)}
+.xo button:disabled{cursor:default}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
 [hidden]{display:none!important}
 </style></head>
@@ -78,34 +83,91 @@ const DAYN=Math.floor(Date.parse(DAY+"T12:00:00Z")/864e5);
 function call(fn,...args){if(window.__MOCK)return Promise.resolve(window.__MOCK(fn,args));if(!/^https/.test(API))return Promise.resolve({error:"off"});
   return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,args}),credentials:"omit",redirect:"follow"}).then(r=>r.json())}
 // what this phone already has from «اطلب بنفسك»: the approval token, or the table's booking code
-function creds(){const c=[];const g=(k,s)=>{try{return JSON.parse((s?sessionStorage:localStorage).getItem(k)||"null")}catch(e){return null}};
+function creds(){return []}
+function creds_old(){const c=[];const g=(k,s)=>{try{return JSON.parse((s?sessionStorage:localStorage).getItem(k)||"null")}catch(e){return null}};
   const G=g("a7w-game");if(G&&(G.code||G.token))c.push(G);
   const SP=g("a7w-self");if(SP&&SP.table){if(SP.code)c.push({table:SP.table,code:SP.code});if(SP.token)c.push({table:SP.table,token:SP.token})}
   const SR=g("a7w-sreq",1);if(SR&&SR.table&&SR.code)c.push({table:SR.table,code:SR.code});
   return c.filter(x=>!QT||!x.table||String(x.table)===QT)}
 let UNL=null;
-async function verify(list){for(const c of list){try{const r=await call("gameCheck",{table:c.table||QT,code:c.code||"",token:c.token||""});if(r&&r.ok){UNL={table:r.table||c.table||"",code:c.code||"",token:c.token||"",by:r.by,day:DAY};try{localStorage.setItem("a7w-game",JSON.stringify(UNL))}catch(e){}return true}if(r&&r.error==="off")return "off"}catch(e){}}return false}
+async function verify(list){for(const c of list){try{const r=await call("gameCheck",{table:c.table||QT,code:c.code||"",token:c.token||""});if(r&&r.ok){UNL={table:r.table||c.table||"",code:c.code||"",token:c.token||"",by:r.by,day:DAY};return true}if(r&&r.error==="off")return "off"}catch(e){}}return false}
 function lock(state){UNL=null;try{localStorage.removeItem("a7w-game")}catch(e){}$("play").hidden=true;const L=$("lock");L.hidden=false;
   if(state==="off"){L.innerHTML=`<div class="ic">🎮</div><b>${E("زاوية الألعاب مسكّرة هلّق","The games corner is closed right now")}</b><p>${E("رجعوا جرّبوا بعدين 🌷","Please try again later 🌷")}</p>`;return}
   if(state==="wait"){L.innerHTML=`<div class="ic">⏳</div><b>${E("لحظة…","One moment…")}</b>`;return}
   L.innerHTML=`<div class="ic">🎮</div><b>${E("الألعاب بس جوّا قهوتنا","Games are for our guests inside A7wetna")}</b><p>${E("اكتب كود الألعاب تبع طاولتك، بيعطيك ياه الماتر","Enter your table’s games code from your waiter")}.</p>
   <div class="row"><input id="gc" type="tel" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off"><button class="btn" id="go">${E("يلا نلعب","Let’s play")}</button></div><p class="err" id="ge"></p>
-  <div class="how"><div>🪑 ${E("طالبين من «اطلب بنفسك»؟ الألعاب بتنفتح لحالها طول ما طاولتكن مفتوحة.","Ordered with Self Order? Games open by themselves while your table is open.")}</div><div>🙋 ${E("طالبين من الماتر؟ اسألوه عن كود الألعاب لطاولتكن. بيضلّ شغّال طول ما طاولتكن مفتوحة.","Ordered from the waiter? Ask for your table’s games code. It works while your table is open.")}</div></div>`;
+  <div class="how"><div>🪑 ${E("طالبين من «اطلب بنفسك»؟ كود الألعاب بيطلعلكن بعد ما تبعتوا الطلبية.","Ordered with Self Order? Your games code shows after you send the order.")}</div><div>🙋 ${E("طالبين من الماتر؟ اسألوه عن كود الألعاب لطاولتكن. بيضلّ شغّال طول ما طاولتكن مفتوحة.","Ordered from the waiter? Ask for your table’s games code. It works while your table is open.")}</div></div>`;
   $("gc").focus()}
 document.addEventListener("click",async e=>{if(e.target.id!=="go")return;const c=$("gc").value.replace(/\D/g,"");if(c.length<4){$("ge").textContent=E("الكود 4 أرقام.","The code is 4 digits.");return}
-  const b=e.target;b.disabled=true;const ok=await verify([{table:QT,code:c}]);if(ok===true){try{localStorage.setItem("a7w-game",JSON.stringify(UNL))}catch(_){}}b.disabled=false;if(ok===true)open();else if(ok==="off")lock("off");else $("ge").textContent=E("الكود غلط، اسأل الماتر.","Wrong code, ask your waiter.")});
+  const b=e.target;b.disabled=true;const ok=await verify([{table:QT,code:c}]);b.disabled=false;if(ok===true)open();else if(ok==="off")lock("off");else $("ge").textContent=E("الكود غلط، اسأل الماتر.","Wrong code, ask your waiter.")});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gc")$("go").click()});
 // re-check every 3 minutes: bill asked / table closed / new day → locked again
 setInterval(async()=>{if(!UNL)return;const ok=await verify([UNL]);if(ok!==true)lock(ok==="off"?"off":"")},180000);
 
 /* ---------------- games ---------------- */
-const GAMES=[{id:"xo",ic:"❌⭕",ar:"إكس أو",en:"Tic-Tac-Toe"},{id:"mem",ic:"🧠",ar:"ذاكرة المازة",en:"Meza Memory"},{id:"sd",ic:"🔢",ar:"سودوكو",en:"Sudoku"},{id:"qz",ic:"❓",ar:"قدّيش بتعرف أكلنا؟",en:"Food Quiz"}];
-const TODAY=GAMES[((DAYN%GAMES.length)+GAMES.length)%GAMES.length].id;let CUR=TODAY;
+/* 👥 together: everyone who opened the games with the same table code shares one room */
+let PID,PNAME;try{PID=localStorage.getItem("a7w-gpid");if(!PID){PID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem("a7w-gpid",PID)}PNAME=localStorage.getItem("a7w-gname")||""}catch(e){PID=Math.random().toString(36).slice(2,12);PNAME=""}
+const AUTH=()=>({table:UNL&&UNL.table||QT,code:UNL&&UNL.code||"",token:UNL&&UNL.token||""});
+const gcall=(fn,x)=>call(fn,Object.assign(AUTH(),{pid:PID,name:PNAME},x||{}));
+let MP={view:"lobby",id:"",game:null,games:[],t:null,busy:false};
+function mpStop(){clearTimeout(MP.t);MP.t=null}
+function mpPoll(ms){mpStop();MP.t=setTimeout(mpTick,ms||2500)}
+async function mpTick(){if(CUR!=="mp")return;try{
+  if(MP.view==="lobby"){const r=await gcall("gameRoom");if(r&&r.error==="locked"){lock();return}if(r&&r.games){MP.games=r.games;if(CUR==="mp"&&MP.view==="lobby")mpLobby()}mpPoll(3000)}
+  else{const r=await gcall("gameGet",{id:MP.id,ver:MP.game&&MP.game.ver||0});if(r&&r.error==="gone"){MP.view="lobby";MP.game=null;mp();return}if(r&&r.game){MP.game=r.game;mpGame()}mpPoll(1500)}}catch(e){mpPoll(4000)}}
+function mp(){if(!PNAME){$("game").innerHTML=`<h2>👥 ${E("العبوا سوا","Play together")}</h2><p class="sub">${E("كل واحد من تلفونو، مع الناس اللي عطاولتك","Each from their own phone, with the people at your table")}</p>
+    <label class="sub" style="display:block">${E("شو اسمك؟","Your name?")}</label><div class="row"><input id="pn" maxlength="20" style="letter-spacing:0;font-size:20px" placeholder="${E("مثلاً: إيلي","e.g. Eli")}"><button class="btn" id="pnGo">${E("يلا","Go")}</button></div>`;setTimeout(()=>$("pn")&&$("pn").focus(),50);return}
+  if(MP.view==="game"&&MP.game)mpGame();else{MP.view="lobby";mpLobby()}mpTick()}
+const NM=x=>esc(x.n||"");
+function mpLobby(){const G=MP.games||[],mine=g=>g.p.some(p=>p.id===PID);
+  const card=g=>{const names=g.p.map(NM).join(E("، ",", "));
+    if(g.type==="xo"){const st=g.st==="wait"?E(`${NM(g.p[0])} ناطر حدا يلعب معو`,`${NM(g.p[0])} is waiting for a partner`):g.st==="play"?E(`عم يلعبوا: ${names}`,`Playing: ${names}`):E(`خلصت: ${names}`,`Finished: ${names}`);
+      const btn=mine(g)?`<button class="btn sm2" data-mpo="${g.id}">${E("فوت","Open")}</button>`:g.st==="wait"?`<button class="btn sm2" data-mpj="${g.id}">${E("يلا العب معو","Play with them")}</button>`:"";
+      return `<div class="mpc"><b>❌⭕ ${E("إكس أو","Tic-Tac-Toe")}</b><span>${st}</span>${btn}</div>`}
+    const st=g.st==="wait"?E(`عم يتجمّعوا (${g.p.length}): ${names}`,`Gathering (${g.p.length}): ${names}`):g.st==="play"?E(`عم يلعبوا (${g.p.length})`,`Playing (${g.p.length})`):E("خلصت","Finished");
+    const btn=mine(g)?`<button class="btn sm2" data-mpo="${g.id}">${E("فوت","Open")}</button>`:g.st==="wait"?`<button class="btn sm2" data-mpj="${g.id}">${E("فوت معن","Join")}</button>`:"";
+    return `<div class="mpc"><b>❓ ${E("تحدّي الأسئلة","Quiz challenge")}</b><span>${st}</span>${btn}</div>`};
+  $("game").innerHTML=`<h2>👥 ${E("العبوا سوا","Play together")}</h2><p class="sub">${E("كل واحد من تلفونو، مع الناس اللي عطاولتك","Each from their own phone, with the people at your table")} · 👤 <a href="#" id="pnEd">${esc(PNAME)}</a></p>
+   <div class="mpnew"><button class="btn" data-mpn="xo">❌⭕ ${E("إكس أو مع حدا عطاولتي","Tic-Tac-Toe with someone at my table")}</button><button class="btn" data-mpn="qz">❓ ${E("تحدّي أسئلة للطاولة كلّها","Quiz challenge for the whole table")}</button></div>
+   <h2 style="font-size:17px;margin-top:14px">🎲 ${E("الألعاب عطاولتك هلّق","Games at your table now")}</h2>
+   ${G.length?G.map(card).join(""):`<p class="sub">${E("بعد ما في. بلّش لعبة وخلّي رفقاتك يفوتوا عليها من تلفونن بنفس الكود.","Nothing yet. Start one and let your friends join from their phones with the same code.")}</p>`}`}
+const XOL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function mpGame(){const g=MP.game;if(!g)return;const me=g.p.findIndex(p=>p.id===PID),back=`<button class="btn again" id="mpBack" style="background:#2a1d14;color:#fff">← ${E("رجوع للألعاب","Back")}</button>`;
+  if(g.type==="xo"){const b=(g.b||"         ").split(""),my=me===0?"X":"O",myTurn=g.st==="play"&&g.turn===me;
+    const msg=g.st==="wait"?E("⏳ ناطرين حدا من طاولتك يفوت يلعب معك…","⏳ Waiting for someone at your table to join…"):g.st==="done"?(g.win==="D"?E("🤝 تعادل","🤝 Draw"):(g.win===my?E("🎉 ربحت!","🎉 You won!"):E(`🏆 ربح ${NM(g.p[g.win==="X"?0:1])}`,`🏆 ${NM(g.p[g.win==="X"?0:1])} wins`))):myTurn?E(`دورك (${my})`,`Your turn (${my})`):E(`دور ${NM(g.p[g.turn])}…`,`${NM(g.p[g.turn])}’s turn…`);
+    $("game").innerHTML=`<h2>❌⭕ ${E("إكس أو","Tic-Tac-Toe")} · 👥</h2><div class="score"><span class="x ${g.turn===0&&g.st==="play"?"on":""}">X · ${NM(g.p[0])} · ${g.p[0].s||0}</span>${g.p[1]?`<span class="o ${g.turn===1&&g.st==="play"?"on":""}">O · ${NM(g.p[1])} · ${g.p[1].s||0}</span>`:""}</div>
+     <div class="xo">${b.map((v,i)=>`<button type="button" data-mx="${i}" class="${v.trim().toLowerCase()} ${(g.line||[]).includes(i)?"w":""}" ${myTurn&&v===" "?"":"disabled"}>${v.trim()}</button>`).join("")}</div>
+     <p class="msg">${msg}</p>${g.st==="done"&&me>=0?`<button class="btn again" id="mpAgain">${E("جولة جديدة","New round")}</button>`:""}${back}`;return}
+  const Q=g.qs||[],P=g.p[me]||{a:[]},host=g.host===PID,board=g.p.slice().sort((a,b)=>(b.s||0)-(a.s||0)).map((p,i)=>`<div class="mprow ${p.id===PID?"me":""}"><span>${i===0&&g.st==="done"?"🏆":"👤"} ${NM(p)}</span><b class="num">${p.s||0} / ${Q.length}</b><small>${(p.a||[]).length<Q.length&&g.st!=="wait"?E(`عالسؤال ${(p.a||[]).length+1}`,`on Q${(p.a||[]).length+1}`):""}</small></div>`).join("");
+  if(g.st==="wait"){$("game").innerHTML=`<h2>❓ ${E("تحدّي الأسئلة","Quiz challenge")} · 👥</h2><p class="sub">${E("خلّي رفقاتك يفوتوا من تلفونن عـ «العبوا سوا» بنفس الكود","Ask your friends to join from their phones under «Play together»")}</p><div class="mpb">${board}</div>
+     ${host?`<button class="btn again" id="mpStart">▶ ${E("يلا نبلّش","Start")} (${g.p.length})</button>`:`<p class="msg">⏳ ${E("ناطرين اللي فتح اللعبة يبلّش…","Waiting for the host to start…")}</p>`}${back}`;return}
+  const k=(P.a||[]).length;
+  if(g.st==="play"&&me>=0&&k<Q.length){const it=QZ[Q[k]];if(!MP.opts||MP.opts.k!==k||MP.opts.id!==g.id)MP.opts={k,id:g.id,o:shuf([0,1,2,3])};
+    $("game").innerHTML=`<div class="qz"><h2>❓ ${E("تحدّي الأسئلة","Quiz challenge")} · 👥</h2><div class="bar"><i style="width:${k/Q.length*100}%"></i></div><p class="sub">${k+1} / ${Q.length} · ✅ ${P.s||0}</p><p class="q">${E(it[0],it[1])}</p>
+     ${MP.opts.o.map(i=>{const o=i===0?it[2]:it[3][i-1];return `<button type="button" class="op" data-ma="${i}">${E(o[0],o[1])}</button>`}).join("")}<div class="mpb">${board}</div></div>`;return}
+  $("game").innerHTML=`<h2>❓ ${E("تحدّي الأسئلة","Quiz challenge")} · 👥</h2><p class="msg">${g.st==="done"?E("🏁 خلصت! مين ربح؟","🏁 Finished! Who won?"):E("✅ خلّصت. ناطرين الباقيين…","✅ Done. Waiting for the others…")}</p><div class="mpb">${board}</div>${back}`}
+async function mpAct(fn,x){if(MP.busy)return;MP.busy=true;try{const r=await gcall(fn,x);if(r&&r.game){MP.game=r.game;MP.id=r.game.id;MP.view="game";mpGame()}else if(r&&r.error==="full"){alertMsg(E("هاللعبة تعبّت، بلّش وحدة جديدة.","That game is full, start a new one."))}else if(r&&r.error==="gone"){MP.view="lobby";mp()}}finally{MP.busy=false;mpPoll(1200)}}
+function alertMsg(t){const p=document.createElement("p");p.className="msg";p.textContent=t;$("game").prepend(p);setTimeout(()=>p.remove(),2500)}
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.id==="pnGo"){const v=String($("pn").value||"").trim().slice(0,20);if(!v){$("pn").focus();return}PNAME=v;try{localStorage.setItem("a7w-gname",v)}catch(_){}mp();return}
+  if(t.id==="pnEd"){e.preventDefault();PNAME="";mp();return}
+  const n=t.closest("[data-mpn]");if(n){mpAct("gameNew",{type:n.dataset.mpn});return}
+  const j=t.closest("[data-mpj]");if(j){mpAct("gameJoin",{id:j.dataset.mpj});return}
+  const o=t.closest("[data-mpo]");if(o){MP.id=o.dataset.mpo;MP.view="game";MP.game=null;mpTick();return}
+  const c=t.closest("[data-mx]");if(c&&!c.disabled){c.disabled=true;c.textContent=MP.game.p.findIndex(p=>p.id===PID)===0?"X":"O";mpAct("gameMove",{id:MP.id,cell:+c.dataset.mx});return}
+  const a=t.closest("[data-ma]");if(a){document.querySelectorAll("[data-ma]").forEach(b=>b.disabled=true);a.classList.add(+a.dataset.ma===0?"ok":"no");const k=MP.opts.k;setTimeout(()=>mpAct("gameMove",{id:MP.id,q:k,a:+a.dataset.ma}),450);return}
+  if(t.id==="mpStart"){mpAct("gameMove",{id:MP.id,start:1});return}
+  if(t.id==="mpAgain"){mpAct("gameMove",{id:MP.id,again:1});return}
+  if(t.id==="mpBack"){MP.view="lobby";MP.game=null;mp();return}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pn")$("pnGo").click()});
+
+const GAMES=[{id:"mp",ic:"👥",ar:"العبوا سوا",en:"Play together"},{id:"xo",ic:"❌⭕",ar:"إكس أو",en:"Tic-Tac-Toe"},{id:"mem",ic:"🧠",ar:"ذاكرة المازة",en:"Meza Memory"},{id:"sd",ic:"🔢",ar:"سودوكو",en:"Sudoku"},{id:"qz",ic:"❓",ar:"قدّيش بتعرف أكلنا؟",en:"Food Quiz"}];
+const SOLO=GAMES.filter(g=>g.id!=="mp"),TODAY=SOLO[((DAYN%SOLO.length)+SOLO.length)%SOLO.length].id;let CUR="mp";
 function open(){$("lock").hidden=true;$("play").hidden=false;$("tbl").hidden=!UNL.table;$("tbl").textContent="🪑 "+UNL.table;renderTabs();show(CUR)}
 function renderTabs(){$("tabs").innerHTML=GAMES.map(g=>`<button type="button" data-g="${g.id}" class="${g.id===CUR?"on":""}">${g.id===TODAY?`<i class="star">${E("لعبة اليوم","Today")}</i>`:""}${g.ic} ${E(g.ar,g.en)}</button>`).join("");
   const t=GAMES.find(g=>g.id===TODAY);$("dayline").textContent="⭐ "+E("لعبة اليوم: ","Game of the day: ")+E(t.ar,t.en)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;CUR=b.dataset.g;renderTabs();show(CUR)});
-function show(id){({xo:xo,mem:mem,sd:sd,qz:qz})[id]()}
+function show(id){if(id!=="mp")mpStop();({mp:mp,xo:xo,mem:mem,sd:sd,qz:qz})[id]()}
 // ❌⭕ two players on one phone
 let XS={b:Array(9).fill(""),t:"X",s:{X:0,O:0,D:0},end:false,first:"X"};
 function xo(){const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const w=L.find(l=>XS.b[l[0]]&&l.every(i=>XS.b[i]===XS.b[l[0]]));
@@ -169,6 +231,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)
 function texts(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="en"?"ltr":"rtl";$("lang").textContent=LANG==="en"?"ع":"EN";$("ttl").textContent=E("🎮 زاوية الألعاب","🎮 Games Corner");$("ttlS").textContent=E("تسلّوا وإنتو ناطرين أكلكن","Have fun while your food is on its way")}
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){}texts();if(UNL)open();else lock()};
 texts();lock("wait");
+try{localStorage.removeItem("a7w-game")}catch(e){}
 (async()=>{const c=creds();const ok=c.length?await verify(c):false;if(ok===true)open();else lock(ok==="off"?"off":"")})();
 </script>
 </body></html>
