@@ -61,6 +61,17 @@ footer{text-align:center;color:#8f7d6b;font-size:13px;padding:18px 0 22px}
 .ringbox.f3::before{content:"";position:absolute;inset:0;clip-path:var(--sc);background:linear-gradient(135deg,#FFE08A,#FFC93C 40%,#c98a1a);z-index:-1}
 .ringbox.f3 .hc{width:15.5%!important}.ringbox.f3 .mid{width:40%}.ringbox.f3{isolation:isolate}.ringbox.f3 .ring{transform:scale(.975)}
 .ringbox.f4{border:0;box-shadow:none;background:radial-gradient(circle at 50% 50%,rgba(255,130,30,.28),rgba(255,130,30,.08) 45%,transparent 70%);padding:0}
+footer a{color:inherit;text-decoration:none}footer .addr{color:var(--ink);font-weight:700;font-size:14px}footer .www{color:var(--yel);font:700 15px Outfit,Cairo,sans-serif;letter-spacing:.3px}
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ body{position:relative;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:2vw;padding:0 4vw;min-height:100vh;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,120,30,.12),transparent 70%),var(--bg)}
+ header{position:static;background:none;padding:56px 0 6px;grid-row:1}
+ .bulbs,#bulbs{position:absolute;left:0;right:0;width:100%}
+ .ringbox{width:min(100%,calc(100vh - 190px),620px);max-width:none}
+ footer{padding:6px 0 12px}
+ main{grid-row:1;max-width:470px;padding:56px 0 6px;justify-self:start}
+ main .go{margin-inline:0}
+ footer{grid-column:1/-1;grid-row:2}
+}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg><div id="bulbs" aria-hidden="true"></div>
@@ -71,7 +82,7 @@ footer{text-align:center;color:#8f7d6b;font-size:13px;padding:18px 0 22px}
 <a class="go ta bk" href="/ta"><div class="hall tab" id="taBan"></div><span class="ic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#FF6A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17h22l-1.6 21.2a3 3 0 0 1-3 2.8H18.6a3 3 0 0 1-3-2.8z" fill="rgba(255,106,26,.12)"/><path d="M19 17v-3a6 6 0 0 1 12 0v3"/><path d="M20.5 27.5l3 3 6-6.5" stroke="#FFC93C"/><path d="M4 22h6M2 28h7M5 34h5" stroke="#FFC93C" stroke-width="2.2" opacity=".85"/></svg></span><span><b data-en="Place your order">اطلب طلبيتك</b><small data-en="Take-away or delivery">تيك أواي أو دليفري</small></span><span class="ar">←</span></a>
 <div class="cnt"><a href="tel:+9613338711" data-en="📞 Call">📞 اتصل</a><a href="https://wa.me/9613338711" target="_blank" rel="noopener" data-en="💬 WhatsApp">💬 واتساب</a><a href="https://instagram.com/a7wetna" target="_blank" rel="noopener">📷 Instagram</a></div>
 </main>
-<footer><span data-en="A7wetna · Lebanese mezza">قهوتنا · مازة لبنانية</span><br><span dir="ltr">@a7wetna · 03 33 87 11</span></footer>
+<footer><a class="addr" href="https://maps.google.com/?q=%D9%82%D9%87%D9%88%D8%AA%D9%86%D8%A7+%D8%AF%D8%B1%D8%B9%D9%88%D9%86+%D8%AD%D8%B1%D9%8A%D8%B5%D8%A7" target="_blank" rel="noopener"><span data-en="📍 Daroun – Harissa highway, Lebanon">📍 أوتوستراد درعون – حريصا، لبنان</span></a><br><a class="www" href="https://www.a7wetna.com" dir="ltr">www.a7wetna.com</a><br><span dir="ltr">@a7wetna · 03 33 87 11</span></footer>
 <script>
 document.getElementById("bulbs").innerHTML=[8,22,36,50,64,78,92].map(x=>{const y=4+46*(1-Math.pow((x-50)/50,2))*.5;return `<span style="position:absolute;left:${x}%;top:${y}px;width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 35%,#fff,#FFD27A);box-shadow:0 0 14px 4px rgba(255,190,90,.6);transform:translateX(-50%)"></span>`}).join("");
 const pts=[];for(let k=0;k<180;k++){const a=2*Math.PI*k/180,r=.5-.03+.03*Math.cos(14*a);pts.push(`${(50+100*r*Math.cos(a)).toFixed(2)}% ${(50+100*r*Math.sin(a)).toFixed(2)}%`)}
