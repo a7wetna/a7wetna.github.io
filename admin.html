@@ -221,6 +221,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .bksum .bkd{grid-area:d;font-size:12.5px;font-weight:800;color:#FFC93C}
 .delcard .dhd{display:flex;align-items:center;gap:10px}.delcard .gate{flex:none}
 .prov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:12px}.prov[hidden]{display:none}.prbox{background:#1b140e;border:1px solid #3a2a20;border-radius:16px;padding:12px;width:min(420px,100%);max-height:94vh;display:flex;flex-direction:column}.prhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#prF{flex:1;min-height:55vh;width:100%;border:0;border-radius:10px;background:#fff}.practs{display:flex;gap:8px;margin-top:10px}.practs .btn{flex:1}.acts.prt{margin-top:6px}
+.tadbox{border:1.5px solid rgba(255,201,60,.4);border-radius:16px;padding:10px;margin:0 0 12px;background:#100b08}.tadbox .tadh{display:block;margin:0 4px 8px;font-size:16px;color:#FFC93C}.tadbox .resgate{margin-bottom:8px}.tadbox .resgate:last-child{margin-bottom:0}
 </style></head>
 <body>
 
@@ -311,7 +312,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
-  <div class="resgate tagate"><div><b>🥡🛵 التيك أواي والدليفري أونلاين</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div>
+  <div class="tadbox"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div></div>
   <h3>🥡 طلبات اليوم</h3>
   <div class="row" style="margin-bottom:10px"><span class="sp"></span><div class="chips" id="oFilt"></div></div>
   <div class="list" id="oList"></div>
@@ -330,7 +331,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 <section id="v-set" hidden>
   <h3>⚡ تشغيل وتسكير سريع</h3>
   <div id="ownGates" class="owngates"></div>
-  <div class="resgate tagate"><div><b>🥡🛵 التيك أواي والدليفري أونلاين</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div>
+  <div class="tadbox"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div></div>
   <details class="statbox owneronly" id="statBox"><summary>👀 مين فات عالموقع</summary>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0"><div class="chips" id="stRng"></div><button type="button" class="btn sm" id="stRef">🔄 حدّث</button></div>
     <div id="stBody"><p class="mut">…</p></div>
@@ -354,7 +355,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   <div class="card">
     <div class="setrow"><div class="tx"><b>الحجز مفتوح</b><span>إذا سكّرتو، الزباين ما بيقدروا يحجزوا من الموقع.</span></div><button class="tg" role="switch" data-set="resOpen"><span class="sw"></span></button></div>
     <div class="setrow"><div class="tx"><b>طاولة زيادة عالطرف (+2)</b><span>إذا كانوا 8 أو 9، بياخدو طاولة الـ 7 ومنزيدلن طاولة صغيرة عالطرف بكرسيين (بتطلع زرقا عالخريطة).</span></div><button class="tg" role="switch" data-set="extraChair"><span class="sw"></span></button></div>
-    <div class="setrow"><div class="tx"><b>التيك أواي والدليفري مفتوحين</b><span>إذا سكّرتن، بيطلع للزبون «التيك أواي مسكّر هلّق» وزر الدليفري بيختفي.</span></div><button class="tg" role="switch" data-set="taOpen"><span class="sw"></span></button></div>
+    <div class="setrow"><div class="tx"><b>التيك أواي مفتوح</b><span>إذا سكّرتو، زر التيك أواي بيتسكّر عند الزبون. الدليفري إلو زرّ لحالو.</span></div><button class="tg" role="switch" data-set="taOpen"><span class="sw"></span></button></div>
   </div>
   <h3>الصالات</h3>
   <div class="card" id="secs"></div>
@@ -385,8 +386,15 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
     <input id="dbNote" placeholder="ملاحظة لإلك (مثلاً: عيد ميلاد عيلة X)" style="margin-top:8px">
     <button class="btn pri" id="dbAdd" style="margin-top:8px">🔒 احجزها بهالنهارات</button>
     <div id="dbList" style="margin-top:10px"></div></div>
-  <h3>🛵 الدليفري</h3>
-  <div class="card delcard"><p class="mut" style="margin-top:0">الزبون بينقّي فوق بصفحة التيك أواي (أو بآخر الطلب) «🥡 تيك أواي» أو «🛵 دليفري». الدليفري بيفتحلو لينك تطبيق الدليفري. بيفتح وبيسكّر مع التيك أواي، وبنفس الساعات.</p>
+  <h3>🥡🛵 التيك أواي والدليفري</h3>
+  <div class="card tacard">
+    <div class="topbox"><h4>📝 الجملة يلي فوق بصفحة التيك أواي</h4><p class="mut">بتبيّن تحت اللوغو بصفحة «اطلب طلبيتك» بس (صفحة الحجز إلها جملتها). فيك تحط <b class="num">{من}</b> و<b class="num">{لـ}</b> لساعة الفتح والتسكير. إذا تركتها فاضية بتطلع ساعات الفتح.</p>
+      <label for="sTaTopAr">بالعربي</label><textarea id="sTaTopAr" class="grow" rows="2" maxlength="300" placeholder="مثلاً: اطلب طلبيتك ومنحضّرلك ياها عالسريع 🔥"></textarea>
+      <label for="sTaTopEn">بالإنكليزي</label><textarea id="sTaTopEn" class="grow" rows="2" maxlength="300" dir="ltr" placeholder="e.g. Order now, we prepare it fast 🔥"></textarea><p class="mut trn">🌐 إذا ما كتبت الإنكليزي، بترجملك العربي لحالها.</p></div>
+    <div class="topbox"><h4>🎁 حسم عالتيك أواي</h4><p class="mut">إذا حطّيت رقم (مثلاً 10)، الحسم بينحسب لحالو بفاتورة الزبون فوق وبالطلب اللي بيوصلك. <b>0</b> = ما في حسم.</p>
+      <label for="sTaDisc">الحسم %</label><input id="sTaDisc" type="number" min="0" max="90" class="num" style="max-width:120px" placeholder="0"></div>
+  </div>
+  <div class="card delcard" style="margin-top:8px"><b style="display:block;margin-bottom:6px">🛵 لينك الدليفري</b><p class="mut" style="margin-top:0">الزبون بينقّي فوق بصفحة التيك أواي (أو بآخر الطلب) «🥡 تيك أواي» أو «🛵 دليفري». الدليفري بيفتحلو لينك تطبيق الدليفري. إلو زرّ فتح وتسكير لحالو (تاب التيك أواي)، وبيمشي بنفس الساعات.</p>
     <label for="sDelName">اسم تطبيق الدليفري (اختياري)</label><input id="sDelName" maxlength="30" placeholder="مثلاً: توترز">
     <label for="sToters">لينك قهوتنا على تطبيق الدليفري</label><input id="sToters" dir="ltr" placeholder="https://…" style="text-align:left">
     <p class="mut" id="sTotersHint" style="margin:6px 0 0"></p>
@@ -541,7 +549,7 @@ function syncGA(){clearTimeout(syncT);syncT=setTimeout(async()=>{if(!SNAP||!TOK)
       if(JSON.stringify(DB.menu)!==JSON.stringify(SNAP.menu))await call("adminSaveMenu",TOK,cp(DB.menu));
       const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status);
     }else{
-      const ch={};if(perm("gate")&&DB.settings.resOpen!==SNAP.settings.resOpen)ch.resOpen=DB.settings.resOpen;if(perm("gate")&&DB.settings.taOpen!==SNAP.settings.taOpen)ch.taOpen=DB.settings.taOpen;if(perm("secs")&&JSON.stringify(DB.settings.closedSecs||[])!==JSON.stringify(SNAP.settings.closedSecs||[]))ch.closedSecs=DB.settings.closedSecs;
+      const ch={};if(perm("gate")&&DB.settings.resOpen!==SNAP.settings.resOpen)ch.resOpen=DB.settings.resOpen;if(perm("gate")&&DB.settings.taOpen!==SNAP.settings.taOpen)ch.taOpen=DB.settings.taOpen;if(perm("gate")&&DB.settings.delOpen!==SNAP.settings.delOpen)ch.delOpen=DB.settings.delOpen;if(perm("secs")&&JSON.stringify(DB.settings.closedSecs||[])!==JSON.stringify(SNAP.settings.closedSecs||[]))ch.closedSecs=DB.settings.closedSecs;
       if(Object.keys(ch).length)await call("adminSaveSettings",TOK,ch,null);
       if(perm("menu")&&JSON.stringify(DB.menu)!==JSON.stringify(SNAP.menu))await call("adminSaveMenu",TOK,cp(DB.menu));
       if(perm("ta")){const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status)}}
@@ -558,7 +566,7 @@ setInterval(()=>{if(!GA||!TOK||syncing||$("app").hidden||(document.getElementByI
 // two kinds of user: owner = everything; staff = bookings only (confirm / cancel / left), no settings, menu or take-away
 let ROLE="owner";
 // what the staff may do: the owner decides (settings → «شو بيقدر يعمل الموظف؟»); the server checks it too
-const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
+const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي والدليفري أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
   ["غير أقسام",[["ta","🥡 تاب التيك أواي (يشوف الطلبات ويغيّر حالتها)"],["menu","📖 تاب المنيو (بس يطفّي ويشغّل «متوفّر»)"]]]];
 const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,secs:false,reports:true,ta:false,menu:false};let ME=null;
 const perm=k=>ROLE==="owner"||!!Object.assign({},SP0,(ME&&ME.perm)||{})[k];
@@ -698,7 +706,9 @@ $("cxCal").onclick=e=>{const m=e.target.closest("[data-xm]");if(m){cxMon=new Dat
 $("cxPanel").addEventListener("toggle",()=>{if($("cxPanel").open)cxRender()});
 function taGateBtn(){const s=DB.settings,on=!!s.taOpen,link=/^https:\/\//.test(String(s.totersUrl||""));
   document.querySelectorAll(".taGate").forEach(g=>{g.className="gate taGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"});
-  document.querySelectorAll(".taGateHint").forEach(h=>h.textContent=on?"الزباين بيقدروا يطلبوا بساعات الفتح."+(link?" وزر الدليفري ظاهر.":" (ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.)"):"مسكّر: الزبون بيشوف «التيك أواي مسكّر هلّق»، وزر الدليفري مخفي.")}
+  document.querySelectorAll(".taGateHint").forEach(h=>h.textContent=on?"الزباين بيطلبوا من الموقع وبيمرقوا ياخدوا (بساعات الفتح).":"مسكّر: زر التيك أواي مسكّر عند الزبون.");
+  const dOn=s.delOpen!==false;document.querySelectorAll(".delGate").forEach(g=>{g.className="gate delGate "+(dOn?"on":"off");delete g.dataset.sure;g.innerHTML=dOn?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"});
+  document.querySelectorAll(".delGateHint").forEach(h=>h.textContent=!link?"ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.":dOn?"زر الدليفري مفتوح للزباين (بساعات الفتح).":"مسكّر: زر الدليفري مسكّر عند الزبون.")}
 function gateBtn(){taGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
 $("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — كبوس احفظ")};
 // archive: everything that already happened (past days), with all the details
@@ -777,12 +787,13 @@ function periodTable(){const v=$("dayRange").value,t=new Date();let from,to;
   if(!L.length)return head+`<p class="empty">ما في حجوزات بهالفترة.</p>`;
   return head+`<table class="ptab"><thead><tr><th>الساعة</th><th>الاسم</th><th>أشخاص</th><th>الطاولة</th><th>الحالة</th></tr></thead>${Object.keys(byDay).map(d=>{const B=byDay[d];
     return `<tbody><tr class="pday" data-day="${d}"><td colspan="5">📅 ${dl(d)} — حجوزات: <b class="num">${B.length}</b> · طاولات محجوزة: <b class="num">${B.reduce((s,b)=>s+b.tables.length,0)}</b> · أشخاص: <b class="num">${B.reduce((s,b)=>s+b.people,0)}</b></td></tr>${B.map(b=>`<tr><td class="num">${b.time}–${toOf(b)}</td><td>${esc(b.name)}</td><td class="num">${b.people}</td><td class="num">${b.tables.join("، ")||"—"}</td><td><span class="st ${b.status}">${RSTL[b.status]}</span></td></tr>`).join("")}</tbody>`}).join("")}</table>`}
-document.querySelectorAll(".taGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.taOpen&&!confirmInline(g))return;s.taOpen=!s.taOpen;persist();pills();if(view==="set")renderSet();toast(s.taOpen?"التيك أواي والدليفري انفتحوا ✓":"التيك أواي والدليفري تسكّروا")});
+document.querySelectorAll(".taGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.taOpen&&!confirmInline(g))return;s.taOpen=!s.taOpen;persist();pills();if(view==="set")renderSet();toast(s.taOpen?"التيك أواي انفتح ✓":"التيك أواي تسكّر")});
+document.querySelectorAll(".delGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.delOpen!==false;if(on&&!confirmInline(g))return;s.delOpen=!on;persist();pills();if(view==="set")renderSet();toast(s.delOpen?"الدليفري انفتح ✓":"الدليفري تسكّر")});
 $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!confirmInline(g))return;s.resOpen=!s.resOpen;persist();pills();toast(s.resOpen?"الحجز أونلاين انفتح ✓":"الحجز أونلاين تسكّر — الزباين ما بيقدروا يحجزوا من الموقع")};
 function pills(){const s=DB.settings;gateBtn();
   $("pRes").className="pill "+(s.resOpen?"on":"off");$("pRes").textContent="الحجز "+(s.resOpen?"مفتوح":"مسكّر");
   if(DB.settings.todayHoliday===ymd(new Date()))$("pRes").textContent+=" · 🎉 عيد";
-  $("pTa").className="pill "+(s.taOpen?"on":"off");$("pTa").textContent="التيك أواي "+(s.taOpen?"مفتوح":"مسكّر");
+  $("pTa").className="pill "+(s.taOpen||s.delOpen!==false?"on":"off");$("pTa").textContent="🥡 "+(s.taOpen?"مفتوح":"مسكّر")+" · 🛵 "+(s.delOpen!==false?"مفتوح":"مسكّر");
   const today=ymd(new Date());
   const nr=DB.bookings.filter(b=>b.status==="new"&&b.date>=today).length,no=DB.orders.filter(o=>o.status==="new").length;
   $("bRes").textContent=nr||"";$("bRes").hidden=!nr;$("bTa").textContent=no||"";$("bTa").hidden=!no;}
@@ -1219,29 +1230,32 @@ function openPrint(o,kind){PRO={o,kind};let ov=$("prOv");if(!ov){ov=document.cre
     $("prP").onclick=()=>{const w=window.open("","_blank");if(!w){try{$("prF").contentWindow.focus();$("prF").contentWindow.print()}catch(e){toast("ما زبط، جرّب من الكمبيوتر")}return}w.document.open();w.document.write(ticketDoc(PRO.o,PRO.kind).replace("</body>","<script>onload=()=>{setTimeout(()=>print(),250)}<\/script></body>"));w.document.close()};
     $("prS").onclick=()=>{const t=ticketTxt(PRO.o,PRO.kind);if(navigator.share)navigator.share({text:t}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}}
   $("prT").textContent=(kind==="k"?"🍳 ورقة المطبخ":"🧾 سند")+" · #"+o.id;$("prF").srcdoc=ticketDoc(o,kind);ov.hidden=false}
-let oFilter="open";
+let oFilter="open";const OSL={new:"جديد",conf:"مأكّد ✅",ready:"جاهز",done:"استلم",cancel:"ملغى"};
 function renderTa(){
   const F=[["open","شغّالين"],["all","الكل"]];
   $("oFilt").innerHTML=F.map(([k,l])=>`<button class="chip" data-of="${k}" aria-pressed="${oFilter===k}">${l}</button>`).join("");
   const L=DB.orders.filter(o=>oFilter==="all"||!["done","cancel"].includes(o.status)).sort((a,b)=>b.at-a.at);
-  const next={new:["ready","جاهز ✓"],ready:["done","استلم ✓"]};
+  const next={new:["conf","✅ أكّد الطلب"],conf:["ready","جاهز ✓"],ready:["done","استلم ✓"]};
   $("oList").innerHTML=L.length?L.map(o=>{const tot=parseOrd(o).total,ago=Math.round((Date.now()-o.at)/60000);
     const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,"");
-    return `<article class="bk ${o.status==="new"?"":o.status==="ready"?"conf":"cancel"}">
-      <div class="row"><span class="nm">${esc(o.name)}</span><span class="mut">من ${ago} دقيقة</span><span class="sp"></span><span class="st ${o.status}">${STL[o.status]}</span></div>
+    return `<article class="bk ${o.status==="new"?"":["conf","ready"].includes(o.status)?"conf":"cancel"}">
+      <div class="row"><span class="nm">${esc(o.name)}</span><span class="mut">من ${ago} دقيقة</span><span class="sp"></span><span class="st ${o.status}">${OSL[o.status]||STL[o.status]}</span></div>
       <div class="meta"><span>استلام: <b>${esc(o.pick)}</b></span><span class="num">${esc(o.phone)}</span><span>المجموع: <b class="num">$${tot.toFixed(2)}</b></span></div>
       <pre class="ord">${parseOrd(o).items.map(i=>`<b>${i.q} ×</b> ${esc(i.ar)}  —  $${(+i.p).toFixed(2)}`+(i.note?`\n   📝 ${esc(i.note)}`:"")).join("\n")}${o.note?`\n📝 ${esc(o.note)}`:""}</pre>
       <div class="acts prt"><button class="btn sm" data-pr="${o.id}:k">🍳 للمطبخ</button><button class="btn sm" data-pr="${o.id}:r">🧾 سند</button></div>
       <div class="acts">${next[o.status]?`<button class="btn sm ok" data-os="${o.id}:${next[o.status][0]}">${next[o.status][1]}</button>`:""}
         ${!["done","cancel"].includes(o.status)?`<button class="btn sm no" data-os="${o.id}:cancel">إلغي</button>`:""}
-        <a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}?text=${encodeURIComponent(`مرحبا ${o.name}، طلبك من قهوتنا جاهز، فيك تمرق تاخدو 👍`)}" target="_blank" rel="noopener">قلّو جاهز</a></div>
+        <a href="tel:+${intl}">اتصل</a><a href="https://wa.me/${intl}" target="_blank" rel="noopener">واتساب</a></div>
     </article>`}).join(""):`<p class="empty">ما في طلبات.</p>`;
 }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-of]");if(f){oFilter=f.dataset.of;renderTa();return}
   const pr=e.target.closest("[data-pr]");if(pr){const[id,k]=pr.dataset.pr.split(":");const o=DB.orders.find(x=>String(x.id)===id);if(o)openPrint(o,k);return}
-  const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");if(st==="cancel"&&!confirmInline(s))return;
-    DB.orders.find(o=>o.id==id).status=st;persist();pills();renderTa();toast(STL[st]+" ✓")}});
+  const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");if(!confirmInline(s))return;
+    const o=DB.orders.find(o=>o.id==id);o.status=st;persist();pills();renderTa();toast((st==="conf"?"الطلب تأكّد":OSL[st])+" ✓");
+    if(st==="conf"||st==="ready"){const ph=o.phone.replace(/\D/g,""),intl=ph.startsWith("961")?ph:"961"+ph.replace(/^0/,""),P=parseOrd(o);
+      const msg=st==="conf"?`مرحبا ${o.name} 👋\nوصلتنا طلبيتك من قهوتنا ✅ وطلبيتك مشيت، عم نحضّرلك ياها.\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\nالمجموع: $${(+P.total).toFixed(2)}\n\nمنخبّرك أوّل ما تجهز 🙏`:`مرحبا ${o.name}، طلبيتك من قهوتنا جاهزة ✅ فيك تمرق تاخدها 👍`;
+      window.open(`https://wa.me/${intl}?text=${encodeURIComponent(msg)}`,"_blank")}}});
 
 /* ---------- menu editor ---------- */
 let draft=null;
@@ -1323,7 +1337,7 @@ function renderSet(){const s=DB.settings;setTimeout(renderDB);renderSecGate();if
    const N0={new:{owner:true,staff:true},phone:{owner:true,staff:false},custCancel:{owner:true,staff:true},staffCancel:{owner:true,staff:false},over:{owner:false,staff:true},ta:{owner:true,staff:true}};
    s.notify=Object.assign({},N0,s.notify||{});
    $("sNotify").innerHTML=NE.map(([k,l])=>`<tr><td>${l}</td>${["owner","staff"].map(w=>`<td><button type="button" class="tg" role="switch" aria-checked="${!!s.notify[k][w]}" data-nt="${k}:${w}" style="margin:auto"><span class="sw"></span></button></td>`).join("")}</tr>`).join("");
-   $("sNotify").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;const[k,w]=b.dataset.nt.split(":");s.notify[k]={...s.notify[k],[w]:!s.notify[k][w]};b.setAttribute("aria-checked",String(s.notify[k][w]));persist();toast("انحفظ ✓")}}$("sTopAr").value=s.topAr||"";$("sTopEn").value=s.topEn||"";const tp=()=>{$("sTopPrev").textContent="بيطلع هيك: "+(($("sTopAr").value.trim()||"نفتح اليوم من الساعة {من} إلى الساعة {لـ}").replace(/\{من\}/g,"12:00 PM").replace(/\{لـ\}/g,"11:30 PM"))};$("sTopAr").oninput=tp;tp();const DN=["الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت","الأحد"];s.discount=s.discount||[0,0,0,0,0,0,0];$("sDiscAr").value=s.discAr||"";$("sDiscEn").value=s.discEn||"";$("sDiscToday").value=s.discToday&&s.discToday.date===ymd(new Date())?s.discToday.pct:"";const dp=()=>{$("sDiscPrev").textContent="بيطلع هيك: "+($("sDiscAr").value.trim()||"🎁 احجز أونلاين اليوم واحصل على حسم {%}").replace(/\{%\}/g,(($("sDiscToday").value||s.discount[(new Date().getDay()+6)%7])||0)+"%")};$("sDiscAr").oninput=dp;autoTr("sTopAr","sTopEn");autoTr("sDiscAr","sDiscEn");document.querySelectorAll("textarea.grow").forEach(grow);$("sDiscToday").oninput=dp;$("sDiscTodayClr").onclick=()=>{$("sDiscToday").value="";dp()};setTimeout(dp);$("sDelName").value=s.delName||"";$("sToters").value=s.totersUrl||"";const th=()=>{const u=$("sToters").value.trim(),ok=/^https:\/\/\S+$/.test(u);$("sTotersHint").textContent=!u?"⚪ ما في لينك: زر الدليفري ما بيبيّن للزباين.":ok?"✅ اللينك منيح. بس تكبس 💾 حفظ بيبيّن الزر للزباين.":"⚠️ اللينك لازم يبلّش بـ https://";$("sTotersTry").hidden=!ok;$("sTotersTry").href=ok?u:"#"};$("sToters").oninput=th;th();
+   $("sNotify").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;const[k,w]=b.dataset.nt.split(":");s.notify[k]={...s.notify[k],[w]:!s.notify[k][w]};b.setAttribute("aria-checked",String(s.notify[k][w]));persist();toast("انحفظ ✓")}}$("sTopAr").value=s.topAr||"";$("sTopEn").value=s.topEn||"";const tp=()=>{$("sTopPrev").textContent="بيطلع هيك: "+(($("sTopAr").value.trim()||"نفتح اليوم من الساعة {من} إلى الساعة {لـ}").replace(/\{من\}/g,"12:00 PM").replace(/\{لـ\}/g,"11:30 PM"))};$("sTopAr").oninput=tp;tp();const DN=["الاتنين","التلاتا","الأربعا","الخميس","الجمعة","السبت","الأحد"];s.discount=s.discount||[0,0,0,0,0,0,0];$("sDiscAr").value=s.discAr||"";$("sDiscEn").value=s.discEn||"";$("sDiscToday").value=s.discToday&&s.discToday.date===ymd(new Date())?s.discToday.pct:"";const dp=()=>{$("sDiscPrev").textContent="بيطلع هيك: "+($("sDiscAr").value.trim()||"🎁 احجز أونلاين اليوم واحصل على حسم {%}").replace(/\{%\}/g,(($("sDiscToday").value||s.discount[(new Date().getDay()+6)%7])||0)+"%")};$("sDiscAr").oninput=dp;autoTr("sTopAr","sTopEn");autoTr("sTaTopAr","sTaTopEn");autoTr("sDiscAr","sDiscEn");document.querySelectorAll("textarea.grow").forEach(grow);$("sDiscToday").oninput=dp;$("sDiscTodayClr").onclick=()=>{$("sDiscToday").value="";dp()};setTimeout(dp);$("sDelName").value=s.delName||"";$("sToters").value=s.totersUrl||"";$("sTaTopAr").value=s.taTopAr||"";$("sTaTopEn").value=s.taTopEn||"";$("sTaDisc").value=s.taDisc?String(s.taDisc):"";const th=()=>{const u=$("sToters").value.trim(),ok=/^https:\/\/\S+$/.test(u);$("sTotersHint").textContent=!u?"⚪ ما في لينك: زر الدليفري ما بيبيّن للزباين.":ok?"✅ اللينك منيح. بس تكبس 💾 حفظ بيبيّن الزر للزباين.":"⚠️ اللينك لازم يبلّش بـ https://";$("sTotersTry").hidden=!ok;$("sTotersTry").href=ok?u:"#"};$("sToters").oninput=th;th();
   const dOn=()=>{const g=$("sDiscOn"),on=s.discOn!==false;g.className="gate "+(on?"on":"off");g.innerHTML=on?"🟢 مفعّل<small>كبوس لتشيلو</small>":"🔴 مطفي<small>كبوس لتحطّو</small>";$("sDisc").classList.toggle("off",!on)};$("sDiscOn").onclick=()=>{s.discOn=s.discOn===false;persist();dOn();toast(s.discOn?"الحسم أونلاين انحطّ ✓":"الحسم أونلاين انشال")};setTimeout(dOn);$("sDisc").innerHTML=DN.map((d,i)=>`<label><span>${d}</span><input type="number" min="0" max="90" class="num" data-disc="${i}" value="${s.discount[i]||0}"><i>%</i></label>`).join("");$("sTg").value=s.tgToken||"";$("tgState").textContent=s.tgToken?"✅ الـ token محفوظ. الإشعارات بتشتغل بعد ما نطلّع على جوجل.":"⚪ لسّا ما في token: الإشعارات مطفية.";$("sWa").value=s.wa;$("sBlock").value=String(s.block);$("sPw").value="";$("sOwU").value=users().owner.u;
 }
 document.addEventListener("click",e=>{
@@ -1361,7 +1375,7 @@ $("dbList").onclick=e=>{const b=e.target.closest("[data-dbdel]");if(!b)return;co
 const dayHeld=(d,n)=>(DB.settings.dayBlocks||[]).some(x=>x.date===d&&x.tables.includes(n));
 $("cdAdd").onclick=()=>{const d=$("cdIn").value;if(d&&!DB.settings.closedDays.includes(d)){DB.settings.closedDays.push(d);persist();renderSet();toast("تسكّر النهار")}};
 $("sSave").onclick=()=>{const s=DB.settings,w=$("sWa").value.replace(/\D/g,"");if(w.length<8){toast("رقم الواتساب ناقص");return}
-  s.wa=w;s.block=+$("sBlock").value;s.scrollDelay=+$("sDelay").value;s.idleMin=+$("sIdle").value;const one=id=>$(id).value.replace(/\s+/g," ").trim().slice(0,300);s.topAr=one("sTopAr");s.topEn=one("sTopEn");s.discAr=one("sDiscAr");{const u=$("sToters").value.trim();if(u&&!/^https:\/\/\S+$/.test(u)){toast("لينك الدليفري لازم يبلّش بـ https://");return}s.totersUrl=u.slice(0,300);s.delName=$("sDelName").value.trim().slice(0,30)}s.discEn=one("sDiscEn");{const v=$("sDiscToday").value;s.discToday=v===""?null:{date:ymd(new Date()),pct:Math.max(0,Math.min(90,Math.floor(+v)))}}s.discount=[...document.querySelectorAll("[data-disc]")].map(x=>Math.max(0,Math.min(90,Math.floor(+x.value||0))));s.maxOnline=Math.max(5,Math.min(200,Math.floor(+$("sMax").value||70)));s.tgToken=$("sTg").value.trim();const U=users(),p=$("sPw").value,ou=$("sOwU").value.trim();
+  s.wa=w;s.block=+$("sBlock").value;s.scrollDelay=+$("sDelay").value;s.idleMin=+$("sIdle").value;const one=id=>$(id).value.replace(/\s+/g," ").trim().slice(0,300);s.topAr=one("sTopAr");s.topEn=one("sTopEn");s.discAr=one("sDiscAr");{const u=$("sToters").value.trim();if(u&&!/^https:\/\/\S+$/.test(u)){toast("لينك الدليفري لازم يبلّش بـ https://");return}s.totersUrl=u.slice(0,300);s.delName=$("sDelName").value.trim().slice(0,30);s.taTopAr=one("sTaTopAr");s.taTopEn=one("sTaTopEn");s.taDisc=Math.max(0,Math.min(90,Math.floor(+$("sTaDisc").value||0)))}s.discEn=one("sDiscEn");{const v=$("sDiscToday").value;s.discToday=v===""?null:{date:ymd(new Date()),pct:Math.max(0,Math.min(90,Math.floor(+v)))}}s.discount=[...document.querySelectorAll("[data-disc]")].map(x=>Math.max(0,Math.min(90,Math.floor(+x.value||0))));s.maxOnline=Math.max(5,Math.min(200,Math.floor(+$("sMax").value||70)));s.tgToken=$("sTg").value.trim();const U=users(),p=$("sPw").value,ou=$("sOwU").value.trim();
   if(!ou||U.staff.some(m=>(m.u||"").toLowerCase()===ou.toLowerCase())){toast(ou?"هالاسم مستعمل لموظف":"لازم اسم مستخدم");return}
   if(p&&p.length<4){toast("كلمة السر لازم 4 أحرف أقل شي");return}
   U.owner.u=ou;if(p){U.owner.pw=p;DB.pw=p}
