@@ -89,6 +89,9 @@ footer a{color:inherit;text-decoration:none}footer .addr{color:var(--ink);font-w
 .vbtn{display:flex;align-items:center;gap:12px;margin-top:6px;padding:8px 14px 8px 8px;border-radius:16px;border:1.5px solid rgba(255,201,60,.55);background:#140d09;color:var(--ink);cursor:pointer;font:inherit;text-align:start;box-shadow:0 0 14px rgba(255,170,40,.15)}.vbtn img{width:54px;height:72px;object-fit:cover;border-radius:10px}.vbtn b{display:block;color:var(--yel);font-size:17px}.vbtn small{display:block;color:var(--mut);font-size:13px}
 .vov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:14px}.vov[hidden]{display:none}.vbox{position:relative;height:min(88vh,850px);aspect-ratio:478/850;max-width:94vw}.vbox video{width:100%;height:100%;border-radius:16px;background:#000;border:2px solid var(--yel)}.vx{position:absolute;top:-12px;inset-inline-end:-12px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid var(--yel);background:#0a0807;color:var(--yel);font:800 18px Outfit,sans-serif;cursor:pointer}
 html[lang=en] .ring .hc span{white-space:normal;line-height:1.15;padding:2px 6px;max-width:118%;font-size:clamp(8.5px,2.35vw,11.5px)}
+.langbtn{position:fixed!important;z-index:71!important}.bulbs,#bulbs{position:fixed!important;top:0;left:0;right:0;width:100%!important;z-index:70}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:54px;z-index:69;background:linear-gradient(#0A0807 72%,rgba(10,8,7,.88));box-shadow:0 6px 12px rgba(10,8,7,.7);pointer-events:none}
+.bulbs{top:-14px!important}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg><div id="bulbs" aria-hidden="true"></div>
