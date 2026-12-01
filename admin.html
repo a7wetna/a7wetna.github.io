@@ -229,6 +229,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 .oebox{width:min(460px,100%)}.oescroll{overflow-y:auto;max-height:68vh;padding:2px}.oebox label{display:block;margin:8px 0 2px;font-weight:700;font-size:13px}.oebox input,.oebox select,.oebox textarea{width:100%;margin-top:3px}.oebox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.oeit{border:1px solid #3a2a20;border-radius:12px;padding:8px;margin:8px 0;background:#140d09}.oe1{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.oe2{display:flex;gap:6px;align-items:center}.oe2 input{flex:1;margin:0;height:34px}.oebox .bqty{display:inline-flex;align-items:center;border:1px solid rgba(255,201,60,.55);border-radius:10px}.oebox .bqty button{width:32px;height:32px;border:0;background:none;color:#FFC93C;font:800 18px Outfit,sans-serif}.oebox .bqty b{min-width:24px;text-align:center}.oebox .bx{width:34px;height:34px;border-radius:9px;border:1px solid #a33;background:none;color:#ff8a7a}.oetot{font-size:17px;margin:10px 0 0}
 .picw{display:inline-flex;align-items:center;gap:6px}.pth{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #3a2a20;cursor:pointer}.picup{cursor:pointer}
 .st.tcode{background:#2a2108;color:#FFC93C;border:1px solid #D4A84A;font-weight:800;letter-spacing:2px}
+.gmcode{display:block;margin-top:8px;padding:8px 10px;border:1.5px dashed #D4A84A;border-radius:12px;background:#2a2108;color:#FFC93C;font-weight:700}.gmcode b{font-size:22px;letter-spacing:4px;color:#fff}.gmcode small{display:block;color:#d9c9a0;font-weight:400;margin-top:2px}
 </style></head>
 <body>
 
@@ -332,6 +333,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 <section id="v-self" hidden>
   <h3>⚡ تشغيل وتسكير «اطلب بنفسك»</h3>
   <div class="tadbox"><div class="resgate tagate"><div><b>🪑 اطلب بنفسك</b><span class="mut selfGateHint"></span></div><button type="button" class="gate selfGate"></button></div></div>
+  <div class="tadbox"><div class="resgate tagate"><div><b>🎮 زاوية الألعاب</b><span class="mut">بتشتغل بس جوّا المحل: لحالها للطاولة اللي عليها حساب مفتوح، أو بكود اليوم.</span><span class="gmcode">🔑 كود الألعاب اليوم: <b class="num" id="gmCode">…</b><small>إعطيه للزبون اللي طالب من الماتر وبدّو يلعب. بيتغيّر لحالو كل يوم.</small></span></div><button type="button" class="gate gmGate"></button></div></div>
   <h3 id="srH">🪑 طاولات بدّا تطلب <span class="badge num" id="srN"></span></h3>
   <div class="srbox" id="srBox"></div>
   <h3 id="stH">🧾 الطاولات المفتوحة (الحسابات) <span class="badge num" id="stN"></span></h3>
@@ -744,7 +746,8 @@ function taGateBtn(){const s=DB.settings,on=!!s.taOpen,link=/^https:\/\//.test(S
   document.querySelectorAll(".delGateHint").forEach(h=>h.textContent=!link?"ما في لينك دليفري بعد: الإعدادات ← 🛵 الدليفري.":dOn?"زر الدليفري مفتوح للزباين (بساعات الفتح).":"مسكّر: زر الدليفري مسكّر عند الزبون.")}
 function selfGateBtn(){const on=DB.settings.selfOpen===true;document.querySelectorAll(".selfGate").forEach(g=>{g.className="gate selfGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"});
   document.querySelectorAll(".selfGateHint").forEach(h=>h.textContent=on?"مفتوح: الزباين القاعدين بالمطعم بيطلبوا من تلفونن (بساعات الفتح)، وكبستها بتبيّن بالصفحة الرئيسية.":"مسكّر: الكبسة مخفية بالصفحة الرئيسية، وما حدا فيه يطلب.")}
-function gateBtn(){taGateBtn();selfGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
+function gmGateBtn(){const on=DB.settings.gamesOn!==false;document.querySelectorAll(".gmGate").forEach(g=>{g.className="gate gmGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوحة<small>اضغط لتسكّرها</small>":"🔴 مسكّرة<small>اضغط لتفتحها</small>"})}
+function gateBtn(){taGateBtn();selfGateBtn();gmGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>كبوس لتسكّرو</small>":"🔴 مسكّر<small>كبوس لتفتحو</small>"}
 $("sDiscAllBtn").onclick=()=>{const v=Math.max(0,Math.min(90,Math.floor(+$("sDiscAll").value||0)));document.querySelectorAll("[data-disc]").forEach(x=>x.value=v);toast("حطّيت "+v+"% لكل الأيام — كبوس احفظ")};
 // archive: everything that already happened (past days), with all the details
 /* upcoming bookings, one after the other with their dates (today on) */
@@ -823,6 +826,7 @@ function periodTable(){const v=$("dayRange").value,t=new Date();let from,to;
   return head+`<table class="ptab"><thead><tr><th>الساعة</th><th>الاسم</th><th>أشخاص</th><th>الطاولة</th><th>الحالة</th></tr></thead>${Object.keys(byDay).map(d=>{const B=byDay[d];
     return `<tbody><tr class="pday" data-day="${d}"><td colspan="5">📅 ${dl(d)} — حجوزات: <b class="num">${B.length}</b> · طاولات محجوزة: <b class="num">${B.reduce((s,b)=>s+b.tables.length,0)}</b> · أشخاص: <b class="num">${B.reduce((s,b)=>s+b.people,0)}</b></td></tr>${B.map(b=>`<tr><td class="num">${b.time}–${toOf(b)}</td><td>${esc(b.name)}</td><td class="num">${b.people}</td><td class="num">${b.tables.join("، ")||"—"}</td><td><span class="st ${b.status}">${RSTL[b.status]}</span></td></tr>`).join("")}</tbody>`}).join("")}</table>`}
 document.querySelectorAll(".taGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.taOpen&&!confirmInline(g))return;s.taOpen=!s.taOpen;persist();pills();if(view==="set")renderSet();toast(s.taOpen?"التيك أواي انفتح ✓":"التيك أواي تسكّر")});
+document.querySelectorAll(".gmGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.gamesOn!==false;if(on&&!confirmInline(g))return;s.gamesOn=!on;persist();pills();gateBtn();toast(s.gamesOn?"الألعاب انفتحت ✓":"الألعاب تسكّرت")});
 document.querySelectorAll(".selfGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.selfOpen===true;if(on&&!confirmInline(g))return;s.selfOpen=!on;persist();pills();if(view==="set")renderSet();gateBtn();toast(s.selfOpen?"اطلب بنفسك انفتح ✓":"اطلب بنفسك تسكّر")});
 document.querySelectorAll(".delGate").forEach(b=>b.onclick=e=>{const g=e.currentTarget,s=DB.settings,on=s.delOpen!==false;if(on&&!confirmInline(g))return;s.delOpen=!on;persist();pills();if(view==="set")renderSet();toast(s.delOpen?"الدليفري انفتح ✓":"الدليفري تسكّر")});
 $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!confirmInline(g))return;s.resOpen=!s.resOpen;persist();pills();toast(s.resOpen?"الحجز أونلاين انفتح ✓":"الحجز أونلاين تسكّر — الزباين ما بيقدروا يحجزوا من الموقع")};
@@ -1417,7 +1421,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#selfDiscSave")){DB.s
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sr]");if(!b)return;const[id,ok]=b.dataset.sr.split(":");b.disabled=true;
   if(!GA){const r=SRQ.find(x=>x.id===id);if(r){r.status=ok==="1"?"ok":"no";if(ok==="1")r.exp=Date.now()+3600e3}renderSR();return}
   call("adminSelfDecide",TOK,id,ok==="1").then(r=>{if(r&&r.reqs)SRQ=r.reqs;renderSR();toast(ok==="1"?"✅ وافقت، فيهن يطلبوا ساعة":"✕ ما وافقت")}).catch(()=>{b.disabled=false;toast("ما زبط، جرّب كمان مرّة")})});
-setInterval(()=>{if(!GA||!TOK||$("app").hidden||!perm("ta"))return;call("adminSelfList",TOK).then(r=>{if(r&&r.reqs){SRQ=r.reqs;if(r.tabs)STABS=r.tabs;renderSR();renderTabs()}}).catch(()=>{})},8000);
+setInterval(()=>{if(!GA||!TOK||$("app").hidden||!perm("ta"))return;call("adminSelfList",TOK).then(r=>{if(r&&r.reqs){SRQ=r.reqs;if(r.gameCode&&$("gmCode"))$("gmCode").textContent=r.gameCode;if(r.tabs)STABS=r.tabs;renderSR();renderTabs()}}).catch(()=>{})},8000);
 function openEta(o){ETAO=o;let ov=$("etaOv");const del=oKind(o)==="del";if(!ov){ov=document.createElement("div");ov.id="etaOv";ov.className="prov";document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov)ov.hidden=true}}
   ov.innerHTML=`<div class="prbox etabox"><div class="prhd"><b>⏱️ قدّيش بدّا وقت؟</b><button type="button" class="btn sm" data-etax>✕</button></div>
     <p class="mut" style="margin:4px 0 10px">${esc(o.name)} · ${del?"🛵 دليفري: بقدّيش بتوصل؟":"🥡 تيك أواي: بقدّيش بتجهز؟"}</p>
