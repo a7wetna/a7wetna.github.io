@@ -184,6 +184,7 @@ body.formmode #catsBar,body.formmode #catsAnchor,body.formmode #q,body.formmode 
 .cats,.catsbar{transition:none!important}
 .catsbar,.catsbar.stuck{border-bottom:1px solid rgba(255,201,60,.25)}
 #wa.big{flex:2;font-size:17px;font-weight:800;background:#25D366;color:#06210f}
+.howseg .sg.ask{background:#E5391B;color:#fff;opacity:1;font-size:13.5px}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -313,8 +314,8 @@ document.documentElement.style.setProperty("--sc",`polygon(${pts.join(",")})`);
 $("logo").src=IMG.logo;
 $("bulbs").innerHTML=[8,22,36,50,64,78,92].map(x=>{const y=4+46*(1-Math.pow((x-50)/50,2))*.5;return `<span style="position:absolute;left:${x}%;top:${y}px;width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 40% 35%,#fff,#FFD27A);box-shadow:0 0 14px 4px rgba(255,190,90,.6);transform:translateX(-50%)"></span>`}).join("");
 let mode="del",cart={},people=0;
-var NOTE={};try{const s=JSON.parse(localStorage.getItem("a7w")||"{}");if(s.cart)cart=s.cart;if(s.note)NOTE=s.note}catch(e){}
-const save=()=>{try{Object.keys(NOTE).forEach(k=>{if(!cart[k]||!String(NOTE[k]).trim())delete NOTE[k]});const s={cart,note:NOTE};localStorage.setItem("a7w",JSON.stringify(s))}catch(e){}};
+var NOTE={};try{localStorage.removeItem("a7w");const s=JSON.parse(sessionStorage.getItem("a7w")||"{}");if(s.cart)cart=s.cart;if(s.note)NOTE=s.note}catch(e){}
+const save=()=>{try{Object.keys(NOTE).forEach(k=>{if(!cart[k]||!String(NOTE[k]).trim())delete NOTE[k]});const s={cart,note:NOTE};sessionStorage.setItem("a7w",JSON.stringify(s))}catch(e){}};
 const key=(c,i)=>c+"|"+i;
 function renderCats(){$("cats").innerHTML=MENU.map((c,ci)=>!c.items.some(onTA)?"":`<button class="cat" data-c="${ci}"><div class="badge" style="--c:${COL[ci]}"><img src="${IMG[String(ci).padStart(2,"0")]}" alt=""></div>${esc(E(AR[c.en]||c.en,c.en))}</button>`).join("")}
 renderCats();
@@ -350,7 +351,7 @@ const discAmt=()=>Math.round(sub()*taDisc())/100;
 const total=()=>Math.max(0,sub()-discAmt());
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
-function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden&&(HOW==="del"?delOpenNow():taOpenNow());B.hidden=!show;
+function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&!!HOW&&cnt>0&&$("form").hidden&&(HOW==="del"?delOpenNow():taOpenNow());B.hidden=!show;
   if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button><button type="button" class="bclr" data-clr>🗑️ ${E("امسح الكل","Clear all")}</button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
       <div class="b2"><span class="bqty"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><b class="num" aria-label="${E("الكمية","Quantity")}">${l.n}</b><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button></span>
@@ -843,7 +844,11 @@ function showDel(){const ta=mode==="del",tOk=taOpenNow(),dOk=delOpenNow();
 function setHow(v){HOW=v;try{sessionStorage.setItem("a7w-how",v)}catch(e){}showDel();renderMenu();renderBar();window.__spy&&window.__spy()}
 $("hbPick").onclick=()=>{setHow("pick");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
 $("hbDel").onclick=()=>{setHow("del");$("howOn").scrollIntoView({behavior:"smooth",block:"start"})};
-document.querySelectorAll("#howOn .sg").forEach(b=>b.onclick=()=>{if(!b.disabled)setHow(b.dataset.how)});
+document.querySelectorAll("#howOn .sg").forEach(b=>b.onclick=()=>{if(b.disabled||b.dataset.how===HOW)return;
+  if(!b.dataset.sure){document.querySelectorAll("#howOn .sg").forEach(x=>{if(x.dataset.sure){delete x.dataset.sure;x.innerHTML=x.dataset.html}});b.dataset.sure="1";b.dataset.html=b.innerHTML;
+    b.innerHTML=b.dataset.how==="del"?E("أكيد بدك دليفري؟ كبوس ✓","Switch to delivery? Tap ✓"):E("أكيد بدك تيك أواي؟ كبوس ✓","Switch to take-away? Tap ✓");b.classList.add("ask");
+    setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.innerHTML=b.dataset.html;b.classList.remove("ask")}},4000);return}
+  delete b.dataset.sure;b.innerHTML=b.dataset.html;b.classList.remove("ask");setHow(b.dataset.how)});
 function track(ev,extra){if(!GAS||!GAS.trackVisit)return;const pg=mode==="del"?"ta":"res";if(ev!=="lead"&&TR[ev+pg])return;TR[ev+pg]=1;
   try{GAS.withSuccessHandler(()=>{}).withFailureHandler(()=>{}).trackVisit(Object.assign({vid:VID,page:pg,ev,src:SRC},extra||{}))}catch(e){}}
 setTimeout(()=>track("visit"),400);
