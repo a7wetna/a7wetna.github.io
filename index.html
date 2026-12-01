@@ -157,6 +157,18 @@ select:disabled{opacity:.45}
 .catsbar.stuck{padding:6px 0}.catsbar.stuck .cats{padding:6px 8px 4px}
 .cats .cat.on .badge{box-shadow:0 0 0 3px var(--yel)}.cats .cat.on{color:var(--yel);font-weight:800}
 .catnav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 6px}.catnav button{flex:1;min-height:48px;border-radius:14px;border:1.5px solid rgba(255,201,60,.5);background:#16100b;color:var(--ink);font:800 15px Cairo,sans-serif;cursor:pointer}.catnav .nx{border-color:var(--yel);color:var(--yel)}.catnav span{flex:1}
+/* smaller menu rows: more items fit on the screen */
+#menu .item{gap:8px;padding:6px 0}#menu .item .a{font-size:14.5px;line-height:1.35}#menu .item .e{font-size:11.5px;line-height:1.3}
+#menu .price{font-size:13px;padding:1px 8px}#menu .qty{gap:4px}#menu .qty button{width:34px;height:34px;font-size:18px;border-width:1.5px}#menu .qty .q{width:18px;font-size:15px}
+#menu h2.sec{font-size:18px;padding:7px 0 6px}#menu h2.sec .en{font-size:12px}
+.catsbar .cat{width:68px;font-size:12px}.catsbar .badge{width:50px;height:50px;padding:3px}.catsbar.stuck .cat{width:60px;font-size:11.5px}.catsbar.stuck .badge{width:38px;height:38px}
+.bill .bhd{min-height:38px;font-size:14px}.bl{font-size:13px;padding:4px 2px}.bqty button{width:28px;height:28px;font-size:16px}.bqty b{font-size:14px;min-width:22px}.bnote{height:28px;font-size:12px}.bl .bx{width:28px;height:28px}
+.bill input.bnote{height:30px!important;min-height:0!important;padding:0 8px!important;margin:0!important;font-size:12px!important}
+/* bill: smaller text */
+.bill .bhd{min-height:32px;padding:4px 12px;font-size:13px}.bill .bhd b{font-size:15px}
+.bls{padding:0 8px 4px}.bl{font-size:12px;padding:3px 0;gap:2px}.bl .bp{font-size:11.5px}.bl .b2{gap:5px}
+.bqty button{width:24px;height:24px;font-size:14px}.bqty b{font-size:12.5px;min-width:18px}
+.bill input.bnote{height:24px!important;font-size:11px!important;padding:0 6px!important}.bl .bx{width:24px;height:24px;font-size:11px}
 </style></head><body>
 <header><button type="button" id="lang" class="langbtn" aria-label="English">EN</button>
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
@@ -309,8 +321,6 @@ function renderMenu(){
     html+=`<h2 class="sec" id="c${ci}" style="--c:${COL[ci]}">${esc(E(AR[c.en]||c.en,c.en))} <span class="en">${esc(E(c.en,AR[c.en]||""))}</span></h2>`;
     html+=rows.map(([it,ii])=>{const n=cart[key(ci,ii)]||0;if(!avail(it))return `<div class="item soldout"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><span class="out-tag">${E("خلص","Sold out")}</span></div>`;return `<div class="item"><div class="n"><div class="a">${esc(E(it[1],it[0]))}</div><div class="e">${esc(E(it[0],it[1]))}</div></div><span class="price num">$${(+it[2]).toFixed(2)}</span><div class="qty${n?"":" zero"}"><button class="minus" data-k="${ci}|${ii}" data-d="-1" aria-label="شيل واحد">−</button><span class="q num">${n}</span><button data-k="${ci}|${ii}" data-d="1" aria-label="زيد واحد">+</button></div></div>`}).join("");
   });
-  if(html&&!q){const ok=MENU.map((c,i)=>i).filter(catOk),at=ok.indexOf(OPENC),pv=ok[at-1],nx=ok[at+1],nm=i=>esc(E(AR[MENU[i].en]||MENU[i].en,MENU[i].en));
-    html+=`<div class="catnav">${pv!==undefined?`<button type="button" data-go="${pv}">→ ${nm(pv)}</button>`:"<span></span>"}${nx!==undefined?`<button type="button" class="nx" data-go="${nx}">${nm(nx)} ←</button>`:"<span></span>"}</div>`}
   $("menu").innerHTML=html||`<p class="empty">${E("ما لقينا شي بهالاسم.","Nothing found.")}</p>`;
   window.__spy&&window.__spy();
 }
@@ -320,7 +330,7 @@ const total=()=>lines().reduce((s,l)=>s+l.n*l.p,0);
 // 🧾 the running bill on top: every item picked shows up here, with − + and ✕
 var BILLOPEN=true,LASTK=null;
 function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del"&&cnt>0&&$("form").hidden;B.hidden=!show;
-  if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b><i>${BILLOPEN?"▴":"▾"}</i></button>`+
+  if(show){B.innerHTML=`<button type="button" class="bhd" id="billTog" aria-expanded="${BILLOPEN}"><span>🧾 ${E("طلبك","Your order")} <small class="num">(${cnt})</small></span><b class="num">$${total().toFixed(2)}</b></button>`+
     (BILLOPEN?`<div class="bls" id="bls">${L.map(l=>`<div class="bl${l.k===LASTK?" new":""}" data-row="${l.k}"><div class="b1"><span class="bn">${esc(E(l.ar,l.en))}</span><span class="bp num">$${(l.n*l.p).toFixed(2)}</span></div>
       <div class="b2"><span class="bqty"><button type="button" data-k="${l.k}" data-d="-1" aria-label="${E("شيل واحد","One less")}">−</button><b class="num" aria-label="${E("الكمية","Quantity")}">${l.n}</b><button type="button" data-k="${l.k}" data-d="1" aria-label="${E("زيد واحد","One more")}">+</button></span>
       <input class="bnote" data-note="${l.k}" value="${esc(l.note)}" maxlength="80" placeholder="${E("📝 ملاحظة (مثلاً: بلا بصل)","📝 Note (e.g. no onions)")}"><button type="button" class="bx" data-rm="${l.k}" aria-label="${E("شيلو من الطلب","Remove")}">✕</button></div></div>`).join("")}</div>`:"");
@@ -328,7 +338,7 @@ function renderBill(L,cnt){const B=$("bill");if(!B)return;const show=mode==="del
   window.__spy&&window.__spy()}
 document.addEventListener("input",e=>{const n=e.target.closest("[data-note]");if(n){NOTE[n.dataset.note]=n.value.slice(0,80);save()}});
 document.addEventListener("change",e=>{const n=e.target.closest("[data-note]");if(n)renderBar()});
-document.addEventListener("click",e=>{const t=e.target.closest("#billTog");if(t){BILLOPEN=!BILLOPEN;renderBar();return}
+document.addEventListener("click",e=>{
   const r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];delete NOTE[r.dataset.rm];save();renderMenu();renderBar()}},true);
 function renderBar(){
   const L=lines(),cnt=L.reduce((s,l)=>s+l.n,0);
