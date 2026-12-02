@@ -772,7 +772,7 @@ $("send").onclick=()=>{
     m=["🪑 "+spotName(+TBL)+" · اطلب بنفسك — قهوتنا"+(LANG==="en"?" (زبون بالإنكليزي)":""),"",order,""].concat(($("dName").value.trim()||(SP&&SP.name))?[`الاسم: ${$("dName").value.trim()||SP.name}`]:[],SP&&SP.phone?[`التلفون: ${SP.phone}`]:[],SP&&SP.code?[`*🔑 رقم الحجز: ${SP.code}*`]:[],SP&&SP.gcode?[`*🎮 كود الألعاب: ${SP.gcode}*`]:[]);
   }else if(mode==="del"){
     if(!$("dName").value.trim()||!$("dPhone").value.trim())err=E("اكتب اسمك الكامل ورقم التلفون.","Enter your full name and phone number.");
-    else if($("dPhone").value.replace(/\D/g,"").length<7)err=E("رقم التلفون ناقص.","The phone number looks incomplete.");
+    else if($("dPhone").value.replace(/\D/g,"").replace(/^(00)?961/,"").length<8)err=E("رقم التلفون ناقص. لازم يكون 8 أرقام (متل 03 123 456) لنقدر نحكيك.","The phone number looks incomplete (8 digits, e.g. 03 123 456) so we can call you.");
     else if(!L.length)err=E("اختار شي من المنيو.","Pick something from the menu.");
     else if(!PAY)err=E("اختار كيف بدك تدفع.","Choose how you will pay.");
     else if($("dAddr").value.trim().length<6)err=E("اكتب العنوان بالتفصيل (المنطقة، الشارع، البناية، الطابق).","Write your full address (area, street, building, floor).");
