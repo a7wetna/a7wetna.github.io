@@ -650,6 +650,9 @@ const BOOKED={};
 const saveBooked=()=>{if(GAS)return;const v=JSON.stringify(BOOKED);try{localStorage.setItem("a7w-booked",v)}catch(e){}try{sessionStorage.setItem("a7w-booked",v)}catch(e){}try{const w=JSON.parse(window.name||"{}");w["a7w-booked"]=v;window.name=JSON.stringify(w)}catch(e){try{window.name=JSON.stringify({"a7w-booked":v})}catch(_){}}};
 // on Google (Apps Script) the page reads/writes the bookings sheet; opened anywhere else it still works, WhatsApp only
 const GAS=(typeof google!=="undefined"&&google.script&&google.script.run)?google.script.run:(typeof apiRun==="function"&&/^https:/.test(API_URL)?apiRun():null);
+const BLKMSG=()=>E("🚫 ما فينا نكمّل بهالرقم. إذا في شي، اتصل فينا.","🚫 We can't continue with this number. Please call us.");
+// 🚫 ask the server if a phone is blocked; cb(true) only when it says so (any error → let them through, the server checks again on save)
+function phBlocked(ph,cb){if(!GAS){cb(false);return}try{GAS.withSuccessHandler(r=>cb(!!(r&&r.blocked))).withFailureHandler(()=>cb(false)).phoneCheck(ph)}catch(_){cb(false)}}
 // preview only (not on Google): keep the bookings on this phone so they survive a reload
 const _rd=k=>{for(const f of[()=>localStorage.getItem(k),()=>sessionStorage.getItem(k),()=>{const w=JSON.parse(window.name||"{}");return w[k]}])try{const v=f();if(v)return v}catch(e){}return null};
 if(!GAS)try{Object.assign(BOOKED,JSON.parse(_rd("a7w-booked")||"{}"))}catch(e){}
@@ -812,6 +815,7 @@ $("send").onclick=()=>{
   const markBooked=code=>{if(mode!=="res"||!sel.size)return;const d=$("rDate").value;BOOKED[d]=dayList(d).concat([{from:$("rTime").value,to:$("rTo").value,tables:[...sel],code,ph:$("rPhone").value.replace(/\D/g,"").slice(-8),people,name:$("rName").value.trim()}]);saveBooked();sel.clear();renderPlan()};
   if(mode==="del"&&HOW==="self"){window.__PEND={kind:"self",table:TBL,tname:spotName(+TBL),key:TKEY,name:$("dName").value.trim()||(SP&&SP.name)||("طاولة "+TBL),phone:(SP&&SP.phone)||"",time:"🪑 "+spotName(+TBL),order,total:total().toFixed(2),addr:"",loc:"",notes:$("notes").value.trim()};
     show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
+  if(mode==="del"&&GAS&&window.__PHOK!==$("dPhone").value.trim()){const ph=$("dPhone").value.trim(),b0=$("send");b0.disabled=true;phBlocked(ph,bl=>{b0.disabled=false;if(bl){$("err").textContent=BLKMSG();$("out").classList.remove("on");return}window.__PHOK=ph;b0.click()});return}
   if(mode==="del"){window.__PEND={kind:HOW==="del"?"del":"pick",name:$("dName").value.trim(),phone:$("dPhone").value.trim(),time:(HOW==="del"?"🛵 دليفري · ":"🥡 ")+$("dTime").value,order,total:total().toFixed(2),addr:$("dAddr").value.trim(),loc:LOC||"",notes:[`💳 الدفع: ${PAY}${$("dChange").value.trim()&&/كاش/.test(PAY)?" ("+$("dChange").value.trim()+")":""}`,$("dAddr").value.trim()?`العنوان: ${$("dAddr").value.trim()}`:"",LOC?`📍 الموقع: ${LOC}`:"",$("notes").value.trim()].filter(Boolean).join("\n")};
     show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
   if(!GAS){const code=mode==="res"?String(100000+Math.floor(Math.random()*900000)):"";markBooked(code);show(plain,code);return}
@@ -823,6 +827,7 @@ $("send").onclick=()=>{
       if(r&&r.ok){track("done");markBooked(r.code);show(E("انسجل حجزك ✓ الطاولة صارت محجوزة إلك. اضغط «افتح واتساب» وبعت الرسالة لنأكّدلك.","Booking saved ✓ The table is held for you. Tap “Open WhatsApp” and send the message so we can confirm."),r.code);loadBooked();return}
       if(r&&r.taken){r.taken.forEach(n=>sel.delete(n));BOOKED[$("rDate").value]=r.booked||{};renderPlan();
         $("err").textContent=E(`سبقك حدا! ${r.taken.map(n=>sName(n)).join("، ")} انحجزت هلّق. اختار غيرها.`,`Someone just booked ${r.taken.map(n=>sName(n)).join(", ")}. Please pick another.`);$("plan-anchor")?.scrollIntoView({behavior:"smooth"});return}
+      if(r&&r.blocked){$("err").textContent=BLKMSG();return}
       $("err").textContent=(r&&r.error)||E("صار في غلط، جرّب كمان مرّة.","Something went wrong, please try again.");
     }).withFailureHandler(fail).saveBooking({date:$("rDate").value,time:$("rTime").value,to:$("rTo").value,people,tables:[...sel],
       name:$("rName").value.trim(),phone:$("rPhone").value.trim(),occ:[pick("meal"),pick("occ")].filter(Boolean).join(" · "),notes:[$("rPay").value.trim()?`الدفع: ${$("rPay").value.trim()}`:"",$("notes").value.trim()].filter(Boolean).join(" · "),order:"",meal:pick("meal"),pay:$("rPay").value.trim()});
@@ -856,7 +861,7 @@ let OPENT=[],SSEC="",SREQ=null,STIMER=0,SBILL="",NAMESOK=false,NSEL=[];
 let SPH="";try{SPH=sessionStorage.getItem("a7w-sph")||""}catch(_){}
 const phOK=v=>String(v||"").replace(/\D/g,"").replace(/^(00)?961/,"").length>=8;
 function devId(){let d="";try{d=localStorage.getItem("a7w-dev")||"";if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("a7w-dev",d)}}catch(_){}return d}
-document.addEventListener("click",e=>{if(e.target.closest("#sgPh")){const v=String($("sgP0").value||"").trim();if(!phOK(v)){$("sgPErr").textContent=E("اكتب رقم تلفونك كامل (8 أرقام، متل 03 123 456).","Enter your full phone number (8 digits, e.g. 03 123 456).");$("sgP0").focus();return}SPH=v;try{sessionStorage.setItem("a7w-sph",v)}catch(_){}showSelf();return}
+document.addEventListener("click",e=>{if(e.target.closest("#sgPh")){const v=String($("sgP0").value||"").trim();if(!phOK(v)){$("sgPErr").textContent=E("اكتب رقم تلفونك كامل (8 أرقام، متل 03 123 456).","Enter your full phone number (8 digits, e.g. 03 123 456).");$("sgP0").focus();return}const pb=e.target.closest("#sgPh");if(pb.dataset.chk!==v){pb.disabled=true;phBlocked(v,bl=>{pb.disabled=false;if(bl){$("sgPErr").textContent=BLKMSG();return}pb.dataset.chk=v;pb.click()});return}SPH=v;try{sessionStorage.setItem("a7w-sph",v)}catch(_){}showSelf();return}
   if(e.target.closest("#sgPhEdit")){SPH="";try{sessionStorage.removeItem("a7w-sph")}catch(_){}showSelf()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="sgP0"){e.preventDefault();const b=$("sgPh");if(b)b.click()}});
 // 👥 «كل شخص فاتورة»: first the names, then order for each one; next rounds: pick who is adding
@@ -894,6 +899,7 @@ var RGSKIP=false;
 document.addEventListener("click",e=>{if(e.target.closest("#rgGo")){const n=$("rgN").value.trim(),p=$("rgP").value.trim();
     if(n.length<2){$("rgErr").textContent=E("اكتب اسمك.","Enter your name.");$("rgN").focus();return}
     if(p.replace(/\D/g,"").replace(/^(00)?961/,"").length<8){$("rgErr").textContent=E("اكتب رقم تلفونك كامل (8 أرقام، متل 03 123 456).","Enter your full phone number (8 digits, e.g. 03 123 456).");$("rgP").focus();return}
+    const gb=$("rgGo");if(gb.dataset.chk!==p){gb.disabled=true;phBlocked(p,bl=>{gb.disabled=false;if(bl){$("rgErr").textContent=BLKMSG();return}gb.dataset.chk=p;gb.click()});return}
     RCON={n:n,p:p};try{sessionStorage.setItem("a7w-rcon",JSON.stringify(RCON))}catch(_){}applyRGate();setTimeout(()=>{try{idleKick()}catch(_){}},50);try{leadNow()}catch(_){}window.scrollTo({top:0,behavior:"smooth"});return}
   if(e.target.closest("#rgCx")){RGSKIP=true;applyRGate();const c=$("cxOpen");if(c)c.click()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&(e.target.id==="rgN"||e.target.id==="rgP")){e.preventDefault();$("rgGo").click()}});
@@ -1105,7 +1111,7 @@ document.addEventListener("click",e=>{
   const b=$("sgGo");b.disabled=true;b.textContent=E("لحظة…","One moment…");
   GAS.withSuccessHandler(r=>{b.disabled=false;if(r&&r.ok){SREQ={id:r.id,secret:r.secret,table:t,tname:spotName(+t),phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL,state:"wait"};try{sessionStorage.setItem("a7w-sreq",JSON.stringify(SREQ))}catch(_){}showSelf();sgPoll();return}
     if(r&&r.error==="taken"){if(!OPENT.some(o=>o.t==t))OPENT.push({t:t,bill:"one",open:!!r.open});sgChips();b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");return}
-    $("sgErr").textContent=r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):r&&r.error==="phone"?E("رقم التلفون ناقص (8 أرقام).","The phone number is incomplete (8 digits)."):r&&r.error==="busy"?E("في كتير طلبات ناطرة هلّق، اطلب من الماتر.","Too many requests are waiting, please ask the waiter."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,tname:spotName(+t),phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL,dev:devId()})});
+    $("sgErr").textContent=r&&r.error==="blocked"?BLKMSG():r&&r.error==="closed"?E("«اطلب بنفسك» مسكّرة هلّق.","Self Order is closed right now."):r&&r.error==="phone"?E("رقم التلفون ناقص (8 أرقام).","The phone number is incomplete (8 digits)."):r&&r.error==="busy"?E("في كتير طلبات ناطرة هلّق، اطلب من الماتر.","Too many requests are waiting, please ask the waiter."):E("صار في غلط، جرّب كمان مرّة.","Something went wrong, try again.");b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request")}).withFailureHandler(()=>{b.disabled=false;b.textContent="📩 "+E("أرسل طلب الموافقة","Send approval request");$("sgErr").textContent=E("ما في اتصال، جرّب كمان مرّة.","No connection, try again.")}).selfRequest({table:t,tname:spotName(+t),phone:ph,name:SBILL==="split"?"":$("sgN").value.trim(),bill:SBILL,dev:devId()})});
 // the hour ran out while ordering → back to the request screen
 setInterval(()=>{if(HOW==="self"&&SP&&SP.exp<=sNow()){SP=null;TBL="";TKEY="";try{localStorage.removeItem("a7w-self")}catch(e){}SREQ={state:"expired"};showSelf();renderBar()}},20000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(!b)return;e.preventDefault();
