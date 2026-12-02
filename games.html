@@ -511,5 +511,8 @@ $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-
 texts();lock("wait");
 try{localStorage.removeItem("a7w-game")}catch(e){}
 (async()=>{const c=creds();const ok=c.length?await verify(c):false;if(ok===true)open();else lock(ok==="off"?"off":"")})();
+(function(){const U=API;let v="";try{v=localStorage.getItem("a7w-vid")||""}catch(e){}if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("a7w-vid",v)}catch(e){}}
+const t0=Date.now(),send=ev=>{const b=JSON.stringify({fn:"hist",args:[{ev:ev,page:"games",vid:v,secs:Math.round((Date.now()-t0)/1000)}]});if(ev==="leave"&&navigator.sendBeacon){try{if(navigator.sendBeacon(U,new Blob([b],{type:"text/plain;charset=utf-8"})))return}catch(e){}}fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:b,credentials:"omit"}).catch(()=>{})};
+setTimeout(()=>send("enter"),800);let L=false;addEventListener("pagehide",()=>{if(!L){L=true;send("leave")}})})();
 </script>
 </body></html>
