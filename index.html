@@ -144,5 +144,8 @@ let LANG;try{LANG=localStorage.getItem("a7w-lang")||"ar"}catch(e){LANG="ar"}
 const els=[...document.querySelectorAll("[data-en]")];els.forEach(e=>e.dataset.ar=e.innerHTML);
 function apply(){const en=LANG==="en";document.documentElement.lang=en?"en":"ar";document.documentElement.dir=en?"ltr":"rtl";els.forEach(e=>e.innerHTML=en?e.dataset.en:e.dataset.ar);document.getElementById("lang").textContent=en?"عربي":"EN";pickImgs();document.querySelectorAll(".ar").forEach(a=>a.textContent=en?"→":"←")}
 document.getElementById("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){}apply()};apply();
+(function(){const U="https://script.google.com/macros/s/AKfycbyrza7C4zOW5-sKMKMKwG52Qt1he3nZwbB9WIhKtR_1zHNs6Pu3zG23YjxWTTCwJXTX/exec";let v="";try{v=localStorage.getItem("a7w-vid")||""}catch(e){}if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem("a7w-vid",v)}catch(e){}}
+const t0=Date.now(),send=ev=>{const b=JSON.stringify({fn:"hist",args:[{ev:ev,page:"home",vid:v,secs:Math.round((Date.now()-t0)/1000)}]});if(ev==="leave"&&navigator.sendBeacon){try{if(navigator.sendBeacon(U,new Blob([b],{type:"text/plain;charset=utf-8"})))return}catch(e){}}fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:b,credentials:"omit"}).catch(()=>{})};
+setTimeout(()=>send("enter"),800);let L=false;addEventListener("pagehide",()=>{if(!L){L=true;send("leave")}})})();
 </script>
 </body></html>
