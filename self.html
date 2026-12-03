@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--mut);padding:30px 16px 40px;font-size:14px;
 .plan.vipplan{max-width:270px}
 .item.soldout{opacity:.5}.item.soldout .a{text-decoration:line-through}
 .out-tag{font-size:13px;font-weight:800;color:#f5b0b0;border:1px solid #6b2d2d;border-radius:12px;padding:4px 12px;white-space:nowrap}
-.closed{background:#2a1212;border:1px solid #6b2d2d;color:#f5b0b0;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0;text-align:center}
+.logolink{display:inline-block;line-height:0;cursor:pointer}.closed{background:#2a1212;border:1px solid #6b2d2d;color:#f5b0b0;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0;text-align:center}
 .spot[aria-pressed=true] .numt{fill:#1C0F0A}.spot.booked .numt{opacity:0}
 @media(max-width:600px){.room{margin-inline:-18px;padding:4px;border-radius:12px}}
 .langbtn{position:absolute;top:10px;inset-inline-end:12px;z-index:5;min-width:52px;min-height:36px;border-radius:18px;border:1.5px solid var(--yel);background:rgba(10,8,7,.7);color:var(--yel);font:800 14px Outfit,Cairo,sans-serif;cursor:pointer}
@@ -233,7 +233,7 @@ html{scroll-padding-top:var(--topH)}
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
 <div id="bulbs" aria-hidden="true"></div></div>
 <header>
-<div class="brand"><img id="logo" alt="لوغو قهوتنا"><div><h1 data-en="A7wetna">قهوتنا</h1></div></div><div class="tagpills"><span style="background:var(--yel)" data-en="Saj">صاج</span><span style="background:var(--org)" data-en="Oven">فرن</span><span style="background:var(--pink)" data-en="Fakhara">فخارة</span><span style="background:#FFF3E0" data-en="Sandwich">سندويش</span><span style="background:var(--yel)" data-en="Pizza">بيتزا</span><span style="background:var(--teal)" data-en="Argileh">أرغيلة</span></div><p id="hrsLine"></p><h2 id="pageTitle" hidden></h2><p id="discLine" class="discline" hidden></p>
+<div class="brand"><a href="/" class="logolink" aria-label="الصفحة الرئيسية"><img id="logo" alt="لوغو قهوتنا"></a><div><h1 data-en="A7wetna">قهوتنا</h1></div></div><div class="tagpills"><span style="background:var(--yel)" data-en="Saj">صاج</span><span style="background:var(--org)" data-en="Oven">فرن</span><span style="background:var(--pink)" data-en="Fakhara">فخارة</span><span style="background:#FFF3E0" data-en="Sandwich">سندويش</span><span style="background:var(--yel)" data-en="Pizza">بيتزا</span><span style="background:var(--teal)" data-en="Argileh">أرغيلة</span></div><p id="hrsLine"></p><h2 id="pageTitle" hidden></h2><p id="discLine" class="discline" hidden></p>
 </header>
 <nav class="tabs"><div class="wrap" role="tablist">
 <button class="tab" role="tab" id="t-del" aria-selected="true" data-en="Take-away">تيك أواي</button>
