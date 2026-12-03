@@ -97,7 +97,7 @@ footer{text-align:center;color:var(--mut);padding:30px 16px 40px;font-size:14px;
 .plan.vipplan{max-width:270px}
 .item.soldout{opacity:.5}.item.soldout .a{text-decoration:line-through}
 .out-tag{font-size:13px;font-weight:800;color:#f5b0b0;border:1px solid #6b2d2d;border-radius:12px;padding:4px 12px;white-space:nowrap}
-.closed{background:#2a1212;border:1px solid #6b2d2d;color:#f5b0b0;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0}
+.closed{background:#2a1212;border:1px solid #6b2d2d;color:#f5b0b0;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0;text-align:center}
 .spot[aria-pressed=true] .numt{fill:#1C0F0A}.spot.booked .numt{opacity:0}
 @media(max-width:600px){.room{margin-inline:-18px;padding:4px;border-radius:12px}}
 .langbtn{position:absolute;top:10px;inset-inline-end:12px;z-index:5;min-width:52px;min-height:36px;border-radius:18px;border:1.5px solid var(--yel);background:rgba(10,8,7,.7);color:var(--yel);font:800 14px Outfit,Cairo,sans-serif;cursor:pointer}
@@ -233,7 +233,7 @@ html{scroll-padding-top:var(--topH)}
 <svg class="bulbs" viewBox="0 0 760 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q190 50 380 4 Q570 50 760 4" fill="none" stroke="#3a2a20" stroke-width="2"/></svg>
 <div id="bulbs" aria-hidden="true"></div></div>
 <header>
-<div class="brand"><img id="logo" alt="لوغو قهوتنا"><div><h1 data-en="A7wetna">قهوتنا</h1><p data-en="Lebanese mezza">مازة لبنانية</p></div></div><div class="tagpills"><span style="background:var(--yel)" data-en="Saj">صاج</span><span style="background:var(--org)" data-en="Oven">فرن</span><span style="background:var(--pink)" data-en="Fakhara">فخارة</span><span style="background:#FFF3E0" data-en="Sandwich">سندويش</span><span style="background:var(--yel)" data-en="Pizza">بيتزا</span><span style="background:var(--teal)" data-en="Argileh">أرغيلة</span></div><p id="hrsLine"></p><h2 id="pageTitle" hidden></h2><p id="discLine" class="discline" hidden></p>
+<div class="brand"><img id="logo" alt="لوغو قهوتنا"><div><h1 data-en="A7wetna">قهوتنا</h1></div></div><div class="tagpills"><span style="background:var(--yel)" data-en="Saj">صاج</span><span style="background:var(--org)" data-en="Oven">فرن</span><span style="background:var(--pink)" data-en="Fakhara">فخارة</span><span style="background:#FFF3E0" data-en="Sandwich">سندويش</span><span style="background:var(--yel)" data-en="Pizza">بيتزا</span><span style="background:var(--teal)" data-en="Argileh">أرغيلة</span></div><p id="hrsLine"></p><h2 id="pageTitle" hidden></h2><p id="discLine" class="discline" hidden></p>
 </header>
 <nav class="tabs"><div class="wrap" role="tablist">
 <button class="tab" role="tab" id="t-del" aria-selected="true" data-en="Take-away">تيك أواي</button>
@@ -312,12 +312,12 @@ html{scroll-padding-top:var(--topH)}
 <div class="out" id="out">
 <p class="note" id="okMsg"></p><div id="codeBox" class="codebox" hidden></div>
 <pre id="msg"></pre>
-<div class="btns"><a id="wa" href="#" target="_blank" rel="noopener" data-en="Open WhatsApp">افتح واتساب</a><button type="button" id="copy" data-en="Copy message">انسخ الرسالة</button></div><button type="button" class="cxop" data-cxop data-en="❌ Cancel the booking request (clear everything)">❌ إلغاء العملية (بيمسح كل شي)</button>
+<div class="btns"><a id="wa" href="#" target="_blank" rel="noopener" data-en="📲 Send via WhatsApp">📲 إرسال عبر الواتساب</a><button type="button" id="copy" data-en="Copy message">انسخ الرسالة</button></div><button type="button" class="cxop" data-cxop data-en="❌ Cancel the booking request (clear everything)">❌ إلغاء العملية (بيمسح كل شي)</button>
 </div>
 </section>
 </main>
 <div class="bar wrap" id="bar"><button id="next" disabled><span id="nextL">اختار من المنيو</span><span class="num" id="nextT"></span></button></div>
-<footer><span data-en="A7wetna · Lebanese mezza · your order is confirmed on WhatsApp">قهوتنا · مازة لبنانية · الطلب بيتأكّد معك عالواتساب</span><br><span class="num">03 33 87 11</span> · <span class="num">@a7wetna</span></footer>
+<footer><span data-en="A7wetna · your order is confirmed on WhatsApp">قهوتنا · الطلب بيتأكّد معك عالواتساب</span><br><span class="num">03 33 87 11</span> · <span class="num">@a7wetna</span></footer>
 <script>// talk to Google without opening Google's page: plain fetch, no cookies, so phones with several
 // Google accounts work. Same shape as google.script.run (withSuccessHandler / withFailureHandler / fn(...)).
 const API_URL="https://script.google.com/macros/s/AKfycbyrza7C4zOW5-sKMKMKwG52Qt1he3nZwbB9WIhKtR_1zHNs6Pu3zG23YjxWTTCwJXTX/exec";
@@ -814,8 +814,8 @@ $("send").onclick=()=>{
   const txt0=m.map((l,i)=>i===0&&l.trim()?`*${l}*`:/^(المجموع|النهار|الوقت|عدد الأشخاص):/.test(l)?`*${l}*`:l).join("\n").replace(/\nالمجموع: (\$[\d.]+)$/m,"\n*المجموع: $1*");
   const show=(ok,code)=>{const txt=code?txt0+"\n\n"+`رقم الحجز: ${code}`:txt0;$("okMsg").textContent=ok;$("msg").textContent=txt;$("wa").href=`https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(txt)}`;
     $("codeBox").hidden=!code;if(code)$("codeBox").innerHTML=E(`رقم حجزك: <b class="num">${code}</b><small>احفظو. إذا بدك تلغي، فوت عالصفحة واضغط «إلغاء حجز» وحطّ تلفونك وهالرقم.</small>`,`Your booking code: <b class="num">${code}</b><small>Keep it. To cancel, open this page, tap “Cancel a booking” and enter your phone and this code.</small>`);
-    $("wa").textContent=mode==="del"?E("✅ تأكيد وإرسال الطلبية","✅ Confirm & send the order"):E("افتح واتساب","Open WhatsApp");$("wa").classList.toggle("big",mode==="del");$("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
-  const plain=mode==="del"?E("آخر خطوة 👇 اضغط «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! اضغط «افتح واتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Open WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
+    $("wa").textContent=mode==="del"?E("✅ تأكيد وإرسال الطلبية","✅ Confirm & send the order"):E("📲 إرسال عبر الواتساب","📲 Send via WhatsApp");$("wa").classList.toggle("big",mode==="del");$("out").classList.add("on");$("out").scrollIntoView({behavior:"smooth",block:"center"})};
+  const plain=mode==="del"?E("آخر خطوة 👇 اضغط «✅ تأكيد وإرسال الطلبية» وبيوصلنا طلبك عالواتساب. إذا ما فتح، انسخ الرسالة وبعتها عالرقم 03 33 87 11.","Last step 👇 Tap “✅ Confirm & send the order”. If it does not open, copy the message and send it to 03 33 87 11."):E("جاهز! اضغط «إرسال عبر الواتساب» وبعت الرسالة. إذا ما فتح، انسخها وبعتها عالرقم 03 33 87 11.","Ready! Tap “Send via WhatsApp” and send the message. If it doesn't open, copy it and send it to 03 33 87 11.");
   const markBooked=code=>{if(mode!=="res"||!sel.size)return;const d=$("rDate").value;BOOKED[d]=dayList(d).concat([{from:$("rTime").value,to:$("rTo").value,tables:[...sel],code,ph:$("rPhone").value.replace(/\D/g,"").slice(-8),people,name:$("rName").value.trim()}]);saveBooked();sel.clear();renderPlan()};
   if(mode==="del"&&HOW==="self"){window.__PEND={kind:"self",table:TBL,tname:spotName(+TBL),key:TKEY,name:$("dName").value.trim()||(SP&&SP.name)||("طاولة "+TBL),phone:(SP&&SP.phone)||"",time:"🪑 "+spotName(+TBL),order,total:total().toFixed(2),addr:"",loc:"",notes:$("notes").value.trim()};
     show(E("📋 راجع طلبك تحت. إذا كلّو صح، اضغط «✅ تأكيد وإرسال الطلبية».","📋 Check your order below. If all is right, tap “✅ Confirm & send the order”."));return}
@@ -828,7 +828,7 @@ $("send").onclick=()=>{
   const fail=()=>{done();show(plain)};
   if(mode==="res"){
     GAS.withSuccessHandler(r=>{done();
-      if(r&&r.ok){track("done");markBooked(r.code);show(E("انسجل حجزك ✓ الطاولة صارت محجوزة إلك. اضغط «افتح واتساب» وبعت الرسالة لنأكّدلك.","Booking saved ✓ The table is held for you. Tap “Open WhatsApp” and send the message so we can confirm."),r.code);loadBooked();return}
+      if(r&&r.ok){track("done");markBooked(r.code);show(E("انسجل حجزك ✓ الطاولة صارت محجوزة إلك. اضغط «إرسال عبر الواتساب» وبعت الرسالة لنأكّدلك.","Booking saved ✓ The table is held for you. Tap “Send via WhatsApp” and send the message so we can confirm."),r.code);loadBooked();return}
       if(r&&r.taken){r.taken.forEach(n=>sel.delete(n));BOOKED[$("rDate").value]=r.booked||{};renderPlan();
         $("err").textContent=E(`سبقك حدا! ${r.taken.map(n=>sName(n)).join("، ")} انحجزت هلّق. اختار غيرها.`,`Someone just booked ${r.taken.map(n=>sName(n)).join(", ")}. Please pick another.`);$("plan-anchor")?.scrollIntoView({behavior:"smooth"});return}
       if(r&&r.blocked){$("err").textContent=BLKMSG();return}
@@ -857,7 +857,7 @@ const SELF=("self"==="self")||/[?&]p=self\b/.test(location.search);
 // every visit to «اطلب بنفسك» starts fresh: pick the table again and ask again (nothing kept from before)
 let SP=null;try{localStorage.removeItem("a7w-self");sessionStorage.removeItem("a7w-sreq");sessionStorage.removeItem("a7w-ppl")}catch(e){}
 let TBL=SP?SP.table:"";
-function selfOpenNow(){return !!(SHOP.selfOpen===true&&openNow())}
+function selfOpenNow(){return SHOP.selfOpen===true}   // «اطلب بنفسك» follows the admin switch only (people are sitting inside), not the opening hours
 function howOpen(){return HOW==="self"?selfOpenNow():HOW==="del"?delOpenNow():taOpenNow()}
 let TKEY=SP?SP.token:"";
 const selfPass=()=>!!(SP&&SP.exp>sNow());
