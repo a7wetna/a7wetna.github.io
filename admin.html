@@ -308,6 +308,19 @@ nav[role=tablist] .navrow::-webkit-scrollbar{display:none}
 nav[role=tablist] .navrow [role=tab]{flex:0 1 auto!important;width:auto!important;min-width:0;white-space:nowrap;font-size:11.5px!important;padding:6px 5px!important;margin:0!important;min-height:0!important;line-height:1.3}
 nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
 @media(min-width:700px){nav[role=tablist] .navrow [role=tab]{font-size:14px!important;padding:7px 14px!important}}
+nav[role=tablist] .ni{font-style:normal;margin-inline-end:5px}nav[role=tablist] .nt{font-weight:inherit}
+@media(max-width:699px){
+ nav[role=tablist]{padding:4px 0}
+ nav[role=tablist] .navrow{justify-content:stretch;gap:3px;overflow:visible}
+ nav[role=tablist] .navrow+.navrow{margin-top:3px}
+ nav[role=tablist] .navrow [role=tab]{flex:1 1 0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px 3px!important;border-radius:12px!important;position:relative;overflow:hidden}
+ nav[role=tablist] .navrow [role=tab] .ni{font-size:17px;line-height:1.1;margin:0}
+ nav[role=tablist] .navrow [role=tab] .nt{display:block;max-width:100%;font-size:10.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:clip}
+ nav[role=tablist] .navrow [role=tab] .badge{position:absolute;top:1px;inset-inline-end:2px;transform:scale(.75);margin:0}
+ nav[role=tablist] .nl{display:none!important}
+ nav[role=tablist] .n2{display:block;line-height:1.1}
+ body:not(.staff) nav[role=tablist] button[data-v=sset],body.staff nav[role=tablist] button[data-v=set],body.staff:not(.p-ta) nav[role=tablist] button[data-v=ta],body.staff:not(.p-ta) nav[role=tablist] button[data-v=self],body.staff:not(.p-menu) nav[role=tablist] button[data-v=menu],body.staff nav[role=tablist] .owneronly{display:none!important}
+}
 nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl{display:inline}}
 </style></head>
 <body>
@@ -338,20 +351,20 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
 <div class="navbar"><div class="wrap">
   <nav role="tablist">
    <div class="navrow">
-    <button role="tab" data-v="res" aria-selected="true">🗓️ حجز<span class="nl"> طاولات</span><span class="badge num" id="bRes"></span></button>
-    <button role="tab" data-v="ta" aria-selected="false">🥡 تيك أواي<span class="badge num" id="bTa"></span></button>
-    <button role="tab" data-v="self" aria-selected="false">🪑 <span class="nl">اطلب </span>بنفسك<span class="badge num" id="bSelf"></span></button>
-    <button role="tab" data-v="day" aria-selected="false">🧾 الفواتير</button>
-    <button role="tab" data-v="menu" aria-selected="false">المنيو</button>
+    <button role="tab" data-v="res" aria-selected="true"><i class="ni">🗓️</i><b class="nt">حجز <span class="n2">طاولة</span></b><span class="badge num" id="bRes"></span></button>
+    <button role="tab" data-v="ta" aria-selected="false"><i class="ni">🥡</i><b class="nt">تيك أواي</b><span class="badge num" id="bTa"></span></button>
+    <button role="tab" data-v="self" aria-selected="false"><i class="ni">🪑</i><b class="nt"><span class="nl">اطلب </span>بنفسك</b><span class="badge num" id="bSelf"></span></button>
+    <button role="tab" data-v="day" aria-selected="false"><i class="ni">🧾</i><b class="nt">الفواتير</b></button>
+    <button role="tab" data-v="menu" aria-selected="false"><i class="ni">📖</i><b class="nt">المنيو</b></button>
    </div>
    <div class="navrow">
-    <button role="tab" data-v="promo" aria-selected="false">🔥 العروضات</button>
-    <button role="tab" data-v="logo" aria-selected="false">☕ اللوجو</button>
-    <button role="tab" data-v="vote" aria-selected="false">🗳️ التصويت</button>
-    <button role="tab" data-v="games" aria-selected="false">🎮 الألعاب</button>
-    <button role="tab" data-v="pos" aria-selected="false" class="owneronly">🔌 POS</button>
-    <button role="tab" data-v="sset" aria-selected="false">⚙️ إعدادات</button>
-    <button role="tab" data-v="set" aria-selected="false">⚙️ إعدادات</button>
+    <button role="tab" data-v="promo" aria-selected="false"><i class="ni">🔥</i><b class="nt">العروضات</b></button>
+    <button role="tab" data-v="logo" aria-selected="false"><i class="ni">☕</i><b class="nt">اللوجو</b></button>
+    <button role="tab" data-v="vote" aria-selected="false"><i class="ni">🗳️</i><b class="nt">التصويت</b></button>
+    <button role="tab" data-v="games" aria-selected="false"><i class="ni">🎮</i><b class="nt">الألعاب</b></button>
+    <button role="tab" data-v="pos" aria-selected="false" class="owneronly"><i class="ni">🔌</i><b class="nt">POS</b></button>
+    <button role="tab" data-v="sset" aria-selected="false"><i class="ni">⚙️</i><b class="nt">إعدادات</b></button>
+    <button role="tab" data-v="set" aria-selected="false"><i class="ni">⚙️</i><b class="nt">إعدادات</b></button>
    </div>
   </nav>
 </div></div>
