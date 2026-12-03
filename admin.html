@@ -308,6 +308,7 @@ nav[role=tablist] .navrow::-webkit-scrollbar{display:none}
 nav[role=tablist] .navrow [role=tab]{flex:0 1 auto!important;width:auto!important;min-width:0;white-space:nowrap;font-size:11.5px!important;padding:6px 5px!important;margin:0!important;min-height:0!important;line-height:1.3}
 nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
 @media(min-width:700px){nav[role=tablist] .navrow [role=tab]{font-size:14px!important;padding:7px 14px!important}}
+nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl{display:inline}}
 </style></head>
 <body>
 
@@ -337,9 +338,9 @@ nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
 <div class="navbar"><div class="wrap">
   <nav role="tablist">
    <div class="navrow">
-    <button role="tab" data-v="res" aria-selected="true">🗓️ حجز<span class="badge num" id="bRes"></span></button>
+    <button role="tab" data-v="res" aria-selected="true">🗓️ حجز<span class="nl"> طاولات</span><span class="badge num" id="bRes"></span></button>
     <button role="tab" data-v="ta" aria-selected="false">🥡 تيك أواي<span class="badge num" id="bTa"></span></button>
-    <button role="tab" data-v="self" aria-selected="false">🪑 بنفسك<span class="badge num" id="bSelf"></span></button>
+    <button role="tab" data-v="self" aria-selected="false">🪑 <span class="nl">اطلب </span>بنفسك<span class="badge num" id="bSelf"></span></button>
     <button role="tab" data-v="day" aria-selected="false">🧾 الفواتير</button>
     <button role="tab" data-v="menu" aria-selected="false">المنيو</button>
    </div>
@@ -460,6 +461,8 @@ nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
   <div class="tadbox outbox" data-ss="out"><div><b>⏱️ بعد ما يبعت الطلبية</b><span class="mut">بيطلعلو رقم الحجز، وبعد هالوقت بيرجع لحالو عالصفحة الرئيسية.</span></div><div class="row" style="gap:6px"><input id="selfOutX" type="number" min="10" max="600" class="num" style="max-width:90px" placeholder="60"><span class="mut">ثانية</span><button type="button" class="btn sm pri" id="selfOutSave">💾 احفظ</button></div></div>
   <h3 id="srH" data-ss="sr">🙋 طاولات بدّا موافقة لتطلب أوردر <span class="badge num" id="srN"></span></h3>
   <div class="srbox" id="srBox" data-ss="sr"></div>
+  <h3 data-ss="list">🪑 الطلبات</h3>
+  <div id="selfListSlot" data-ss="list"></div>
   <h3 id="stH" data-ss="st">🧾 الطاولات المفتوحة (الحسابات) <span class="badge num" id="stN"></span></h3>
   <div id="stBox" data-ss="st"></div>
   <h3 id="shH" data-ss="sh">🗂️ كل الطاولات اللي انحجزت (الأرشيف)</h3>
@@ -476,8 +479,6 @@ nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
   <div id="selfSumSlot" data-ss="sum"></div>
   <h3 data-ss="bills">🧾 الفواتير المسكّرة</h3>
   <div id="selfBillSlot" data-ss="bills"></div>
-  <h3 data-ss="list">🪑 الطلبات</h3>
-  <div id="selfListSlot" data-ss="list"></div>
 </section>
 
 <section id="v-promo" hidden>
@@ -897,6 +898,15 @@ function loadGA(then){call("adminLoad",TOK).then(r=>{fromServer(r);then&&then(r)
 setInterval(()=>{if(!GA||!TOK||syncing||$("app").hidden||(document.getElementById("dlg")||{}).open||document.querySelector(".cxr"))return;
   const ae=document.activeElement;if((view==="set"||view==="sset"||view==="menu")&&(setDirty||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))))return;   // never wipe what is being typed
   call("adminLoad",TOK).then(r=>{if(syncing)return;const keep=DB.users;fromServer(r);if(keep)DB.users=keep;render()}).catch(()=>{})},30000);
+
+/* ⚡ «anything new?» every 2 s (a tiny cache read on the server): a new order, a change on the POS, a booking… → reload at once */
+let ADMV="",pinging=false;
+setInterval(()=>{if(!GA||!TOK||syncing||pinging||$("app").hidden||document.hidden)return;pinging=true;
+  call("adminPing",TOK).then(r=>{pinging=false;if(!r||!r.v)return;const was=ADMV;ADMV=r.v;if(!was||was===r.v)return;
+    if((document.getElementById("dlg")||{}).open||document.querySelector(".cxr"))return;const ae=document.activeElement;if((view==="set"||view==="sset"||view==="menu")&&(setDirty||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))))return;
+    call("adminLoad",TOK).then(x=>{if(syncing)return;const keep=DB.users;fromServer(x);if(keep)DB.users=keep;render()}).catch(()=>{});
+    if(perm("ta"))call("adminSelfList",TOK).then(x=>{if(x&&x.reqs){SRQ=x.reqs;if(Array.isArray(x.games)){GMS=x.games;renderGm()}if(x.tabs)STABS=x.tabs;renderSR();renderTabs()}}).catch(()=>{})
+  }).catch(()=>{pinging=false})},2000);
 
 /* ---------- login ---------- */
 // two kinds of user: owner = everything; staff = bookings only (confirm / cancel / left), no settings, menu or take-away
