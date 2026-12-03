@@ -284,6 +284,21 @@ nav[role=tablist] .navbr{flex-basis:100%;height:0;margin:0;padding:0}nav[role=ta
 .pvbar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin:0 0 6px;border-radius:10px;background:#1a120b;overflow:hidden}.pvbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,201,60,.35),rgba(255,106,26,.25));border-radius:10px}.pvbar span,.pvbar b{position:relative}
 .pvdraw{margin:12px 0;padding:10px;border:1px dashed #FFC93C;border-radius:12px}.pvdraw select{flex:1}.pvwin{margin-top:8px;padding:10px;border-radius:12px;background:#24170c;border:2px solid #FFC93C;font-size:16px}.pvwin small{display:block;color:#d9b9a0}.pvtab{width:100%;margin-top:10px}.pvtab td,.pvtab th{padding:6px;text-align:center;white-space:nowrap}
 #v-vote label{display:block;margin:8px 0 4px}#v-vote input:not([type=file]),#v-vote select{width:100%}
+.lghint,.lghero{position:relative;padding-top:30px}.lgsavebar{margin:4px 0 16px}
+/* every numbered section in its own frame, each frame its own colour, a gap between them */
+.pmcard{border:2px solid var(--cc,#3a2a20)!important;border-radius:18px;margin:0 0 26px!important;box-shadow:0 0 16px color-mix(in srgb,var(--cc,#000) 22%,transparent),inset 0 0 0 1px rgba(0,0,0,.35)}
+.pmcard>.pmt .pmn{background:var(--cc,var(--yel));color:#140a02}.pmcard>.pmt>b{color:var(--cc,var(--yel))}
+.lghint,.lghero{padding-top:0}.lghint .pmcard:last-child,.lghero .pmcard:last-child{margin-bottom:26px!important}
+.pmcard>.pmt{cursor:pointer;user-select:none;flex-wrap:wrap;margin:0}.pmcard:not(.shut)>.pmt{margin-bottom:12px}
+.pmcard>.pmt::after{content:"▾";margin-inline-start:auto;font-size:20px;color:var(--cc,var(--yel));transition:transform .2s}.pmcard.shut>.pmt::after{transform:rotate(90deg)}
+.pmcard.shut>:not(.pmt){display:none!important}
+.pmcard>.pmt>h3,.pmcard>.pmt>h4,.pmcard>.pmt>.aft{margin:0!important;padding:0!important;border:0!important;background:none!important;font:800 16px Cairo,sans-serif;color:var(--cc,var(--yel));display:inline;flex:1}
+.pmcard>.pmt>h3::after{display:none!important}.pmcard>.pmt .sseye{position:static!important;margin-inline-start:6px}
+.afsum{display:none!important}.afb>details>.rep,.afb>*{margin-top:0}.afb>details{border:0!important;padding:0!important;background:none!important}
+h3.frsub{margin:14px 0 8px;color:#fff;opacity:.85;cursor:default}h3.frsub::after{display:none!important}
+section[data-framed] [data-num]::before{display:none!important}.sspg[data-num]::before{display:none!important}
+.afb{min-width:0;max-width:100%;overflow-x:auto}.pmcard{min-width:0;max-width:100%;box-sizing:border-box}
+.pmcard.frempty{display:none!important}
 </style></head>
 <body>
 
@@ -460,27 +475,27 @@ nav[role=tablist] .navbr{flex-basis:100%;height:0;margin:0;padding:0}nav[role=ta
       <button type="button" data-bn="text"><i>✍️</i><b>جملة</b><small>كلام إنت بتكتبو</small></button></div>
       <p class="mut" id="bnHint" style="margin:8px 0 0"></p></div></div>
 
-  <div class="pmcard" data-ss="pm_scroll"><div class="pmt"><span class="pmn">↔️</span><b>الزبون بيقدر يحرّك البانر بإصبعو؟</b></div>
+  <div class="pmcard" data-ss="pm_scroll"><div class="pmt"><span class="pmn">2</span><b>↔️ الزبون بيقدر يحرّك البانر بإصبعو؟</b></div>
     <div class="seg3" id="bnScroll" style="grid-template-columns:1fr 1fr">
       <button type="button" data-bsc="1"><i>👆</i><b>إيه، بيحرّكو</b><small>بيسحب يمين وشمال يشوف الصور، وبعدين بيرجع يبرم لحالو</small></button>
       <button type="button" data-bsc="0"><i>🔒</i><b>لا، ثابت</b><small>بيبرم لحالو بس، ما حدا بيقدر يحرّكو</small></button></div></div>
 
-  <div class="pmcard pm-photos" data-pm="photos"><div class="pmt"><span class="pmn">2</span><b>📸 صور المطعم</b></div>
+  <div class="pmcard pm-photos" data-pm="photos"><div class="pmt"><span class="pmn">3</span><b>📸 صور المطعم</b></div>
     <p class="mut" style="margin:0 0 8px">صور صغيرة عن المحل، بيبرموا بالبانر. الزبون بيكبس ع الصورة بتكبر. لحدّ 30 صورة. ✕ للمسح، → لتقدّم الصورة.</p>
     <div class="galg" id="galG"></div>
     <label class="btn pri" style="margin-top:10px">📷 زيد صور<input type="file" accept="image/*" id="galF" multiple hidden></label></div>
 
-  <div class="pmcard pm-offers" data-pm="offers"><div class="pmt"><span class="pmn">2</span><b>🔥 العروض</b></div>
+  <div class="pmcard pm-offers" data-pm="offers"><div class="pmt"><span class="pmn">3</span><b>🔥 العروض</b></div>
     <p class="mut" style="margin:0 0 10px">كل عرض: صورة بترفعها إنت + عنوان + سطر صغير + وين بياخد الزبون + من إيمتى لإيمتى. بيطلع بس بوقتو.</p>
     <div id="prList"></div>
     <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn" id="prAdd">➕ زيد عرض</button><span class="sp"></span><button type="button" class="btn pri" id="prSave">💾 احفظ العروض</button></div></div>
 
-  <div class="pmcard pm-text" data-pm="text"><div class="pmt"><span class="pmn">2</span><b>✍️ الجمل</b></div>
+  <div class="pmcard pm-text" data-pm="text"><div class="pmt"><span class="pmn">3</span><b>✍️ الجمل</b></div>
     <p class="mut" style="margin:0 0 10px">اكتب جملة أو كذا جملة، وبيبرموا ورا بعض جوّا البانر. الإنكليزي بيترجم لحالو.</p>
     <div id="btList"></div>
     <div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn" id="btAdd">➕ زيد جملة</button><span class="sp"></span><button type="button" class="btn pri" id="btSave">💾 احفظ الجمل</button></div></div>
 
-  <div class="pmcard pmmus"><div class="pmt"><span class="pmn">🎵</span><b>موسيقى الصفحة الرئيسية</b></div>
+  <div class="pmcard pmmus"><div class="pmt"><span class="pmn">4</span><b>🎵 موسيقى الصفحة الرئيسية</b></div>
     <p class="mut" style="margin:0 0 8px">بتحطّ موسيقى إلك (mp3 أو m4a، لحدّ 8MB). بيطلع للزبون زر 🔊 فوق حدّ زرّ EN بالصفحة الرئيسية، بيكبس عليه بتشتغل، وما بتشتغل لحالها أبداً.</p>
     <div id="prMus"></div>
     <label class="btn" style="margin-top:8px">🎵 حطّ موسيقى<input type="file" accept="audio/*" id="prMusF" hidden></label></div>
@@ -490,24 +505,30 @@ nav[role=tablist] .navbr{flex-basis:100%;height:0;margin:0;padding:0}nav[role=ta
 <section id="v-logo" hidden>
   <div class="sspg owneronly" data-ss="p_logo"><b>📄 صفحة «اللوجو» كلّها</b></div>
   <div class="pmhead"><b>☕ اللوجو</b><span>شو بيصير لمّا الزبون يكبس على لوجو قهوتنا بنص الساعة</span></div>
-  <div class="pmcard" id="lgCard"><div class="pmt"><span class="pmn">☕</span><b>الكبسة على اللوجو (بالساعة)</b></div>
+  <div class="pmcard" id="lgCard"><div class="pmt"><span class="pmn">1</span><b>☕ الكبسة على اللوجو (بالساعة)</b></div>
     <p class="mut" style="margin:0 0 8px">الزبون بيكبس على لوجو قهوتنا بنص الساعة: بيطلع ضو وقلوب وجملة. الساعة بتضلّ ثابتة.</p>
-    <div class="resgate" style="margin-bottom:8px"><div><b>شغّالة؟</b></div><button type="button" class="gate" id="lgOn"></button></div>
-    <label>📝 الجمل — كل سطر جملة. إذا بدّك إنكليزي، حطّو بعد «|» (مثلاً: منحبّكن ❤️ | We love you ❤️)</label>
+    <div class="resgate"><div><b>شغّالة؟</b></div><button type="button" class="gate" id="lgOn"></button></div></div>
+  <div class="pmcard"><div class="pmt"><span class="pmn">2</span><b>📝 الجمل اللي بتطلع</b></div>
+    <label>كل سطر جملة. إذا بدّك إنكليزي، حطّو بعد «|» (مثلاً: منحبّكن ❤️ | We love you ❤️)</label>
     <textarea id="lgMsgs" rows="7" placeholder="أهلا وسهلا فيكن 🤍 | Welcome 🤍&#10;منحبّكن ❤️ | We love you ❤️&#10;صار وقت القهوة ☕"></textarea>
-    <div class="seg3" style="grid-template-columns:1fr 1fr;margin:8px 0"><button type="button" data-lgo="seq"><b>➡️ بالترتيب</b></button><button type="button" data-lgo="rand"><b>🎲 عشوائي</b></button></div>
-    <label>👆 الخط الرفيع على جناب الساعة (بيقول للزبون يكبس)</label>
-    <div class="row" style="gap:6px"><input id="lgHintAr" maxlength="60" placeholder="اضغط على اللوجو"><input id="lgHintEn" maxlength="60" placeholder="Tap the logo" dir="ltr"></div>
-    <div class="lghero"><div class="pmt" style="margin-top:12px"><span class="pmn">🏆</span><b>بطل قهوتنا (صورة الزبون)</b></div>
+    <label style="margin-top:8px">بأيّا ترتيب بيطلعوا؟</label>
+    <div class="seg3" style="grid-template-columns:1fr 1fr;margin:4px 0 0"><button type="button" data-lgo="seq"><b>➡️ بالترتيب</b></button><button type="button" data-lgo="rand"><b>🎲 عشوائي</b></button></div></div>
+  <div class="lghint">
+  <div class="pmcard" data-ss="lg_hint"><div class="pmt"><span class="pmn">3</span><b>👆 «اضغط على اللوجو» حوالين الساعة</b></div><label>اكتب اللي بدك ياه</label>
+    <div class="row" style="gap:6px"><input id="lgHintAr" maxlength="60" placeholder="اضغط على اللوجو"><input id="lgHintEn" maxlength="60" placeholder="Tap the logo" dir="ltr"></div></div>
+  <div class="pmcard" data-ss="lg_hint"><div class="pmt"><span class="pmn">4</span><b>🎨 لون «اضغط على اللوجو»</b></div>
+    <div class="seg3" style="grid-template-columns:1fr 1fr 1fr;margin:4px 0 8px"><button type="button" data-lgc="cat"><b>🌈 ملوّنة</b><small>حسب ألوان الساعة</small></button><button type="button" data-lgc="fix"><b>🎨 لون واحد</b><small>إنت بتنقّيه</small></button><button type="button" data-lgc="off"><b>🚫 خفيها</b><small>ما بتطلع</small></button></div>
+    <div class="row" id="lgColRow" style="gap:8px;align-items:center"><input type="color" id="lgCol" value="#FFC93C" style="width:56px;height:40px;padding:2px;border-radius:10px"><span class="mut">اللون اللي بدك ياه</span><span id="lgColPrev" style="font:900 18px Cairo;color:#FFC93C;text-shadow:0 0 6px currentColor">اضغط على اللوجو</span></div></div>
+  </div>
+  <div class="lghero"><div class="pmcard" data-ss="lg_hero"><div class="pmt"><span class="pmn">5</span><b>🏆 بطل قهوتنا (صورة الزبون)</b></div>
       <div class="resgate" style="margin-bottom:8px"><div><b>بيطلع؟</b><span class="mut">⚠️ خود موافقة الزبون قبل ما تحطّ صورتو.</span></div><button type="button" class="gate" id="lgHOn"></button></div>
       <div class="row" style="gap:10px;align-items:center"><div id="lgHImg" class="lghimg">📷</div><label class="btn">📷 حطّ الصورة<input type="file" accept="image/*" id="lgHF" hidden></label><button type="button" class="btn sm no" id="lgHDel">✕ شيل الصورة</button></div>
       <label>العنوان</label><div class="row" style="gap:6px"><input id="lgHAr" maxlength="60" placeholder="بطل اليوم / رجل قهوتنا"><input id="lgHEn" maxlength="60" placeholder="Winner of the day" dir="ltr"></div>
       <label>الاسم</label><input id="lgHName" maxlength="60" placeholder="مثلاً: جورج حدّاد">
       <label>سطر زغير (اختياري)</label><input id="lgHSub" maxlength="100" placeholder="ربح قهوة ع حسابنا ☕">
       <div class="row" style="gap:6px"><label style="flex:1">من<input type="date" id="lgHFrom"></label><label style="flex:1">لـ<input type="date" id="lgHTo"></label></div>
-      <label>إيمتى بيطلع؟</label><select id="lgHEvery"><option value="first">أوّل كبسة</option><option value="3">كل 3 كبسات</option><option value="all">كل كبسة</option></select></div>
-    <div class="row" style="margin-top:10px"><span class="sp"></span><button type="button" class="btn pri" id="lgSave">💾 احفظ</button></div></div>
-
+      <label>إيمتى بيطلع؟</label><select id="lgHEvery"><option value="first">أوّل كبسة</option><option value="3">كل 3 كبسات</option><option value="all">كل كبسة</option></select></div></div>
+  <div class="row lgsavebar"><span class="sp"></span><button type="button" class="btn pri" id="lgSave">💾 احفظ كل اللوجو</button></div>
 </section>
 
 <section id="v-vote" hidden>
@@ -847,7 +868,7 @@ function syncGA(){clearTimeout(syncT);syncT=setTimeout(async()=>{if(!SNAP||!TOK)
       const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status);
     }else{
       const ch={};if(perm("gate")&&DB.settings.resOpen!==SNAP.settings.resOpen)ch.resOpen=DB.settings.resOpen;if(perm("gate")&&DB.settings.taOpen!==SNAP.settings.taOpen)ch.taOpen=DB.settings.taOpen;if(perm("gate")&&DB.settings.delOpen!==SNAP.settings.delOpen)ch.delOpen=DB.settings.delOpen;if(perm("secs")&&JSON.stringify(DB.settings.closedSecs||[])!==JSON.stringify(SNAP.settings.closedSecs||[]))ch.closedSecs=DB.settings.closedSecs;["ordHide","bkHide"].forEach(k=>{if(JSON.stringify(DB.settings[k]||[])!==JSON.stringify(SNAP.settings[k]||[]))ch[k]=DB.settings[k]});
-      if(ssHas(ME,"p_logo"))["logoOn","logoMsgs","logoOrder","logoHint","logoHero"].forEach(k=>{if(JSON.stringify(DB.settings[k])!==JSON.stringify(SNAP.settings[k]))ch[k]=cp(DB.settings[k])});
+      if(ssHas(ME,"p_logo"))["logoOn","logoMsgs","logoOrder","logoHint","logoHero"].filter(k=>(k!=="logoHint"||ssHas(ME,"lg_hint"))&&(k!=="logoHero"||ssHas(ME,"lg_hero"))).forEach(k=>{if(JSON.stringify(DB.settings[k])!==JSON.stringify(SNAP.settings[k]))ch[k]=cp(DB.settings[k])});
       if(Object.keys(ch).length)await call("adminSaveSettings",TOK,ch,null);
       if(perm("menu")&&JSON.stringify(DB.menu)!==JSON.stringify(SNAP.menu))await call("adminSaveMenu",TOK,cp(DB.menu));
       if(perm("ta")){const om={};(SNAP.orders||[]).forEach(o=>om[o.id]=o.status);for(const o of DB.orders)if(om[o.id]!==undefined&&om[o.id]!==o.status)await call("adminSetOrder",TOK,o.id,o.status)}}
@@ -1835,11 +1856,53 @@ let PRMUS;function renderMus(){const M=$("prMus");if(!M)return;if(PRMUS===undefi
 
 // ☕ the tap on the logo: texts, order, the hint beside the clock and «بطل قهوتنا»
 let LGH=null,LGHS="";
+/* the big 💾 حفظ on top also saves an unsaved vote */
+document.addEventListener("click",e=>{if(!e.target.closest("#topSave"))return;if(typeof PVD!=="undefined"&&PVD&&PV&&String(PV.ar||"").trim()&&$("pvSave"))setTimeout(()=>$("pvSave").click(),300)},true);
+const FRAMEC=["#FFC93C","#FF6A1A","#2EC4B6","#FF4D7A","#9B8CFF","#7BE3A0","#4FC3F7","#F48FB1"];
+function frameColors(){document.querySelectorAll('section[id^="v-"]').forEach(sec=>sec.querySelectorAll(".pmcard").forEach((c,i)=>c.style.setProperty("--cc",FRAMEC[i%FRAMEC.length])))}
+
+/* ▣ every tab: each part in its own numbered, coloured frame; all start closed, a tap on the title opens it */
+const SELFT=".pf,.tadbox,.gmbox,.lnkbox,.spbox,.pdfbox,.statbox,.setsec,.resgate,.secgate,.rqbox,.resn,.split,.rep,.cxpanel,.posbox,.planbox,.wipesec";
+const frTx=n=>{if(!n)return"";const c=n.cloneNode(true);c.querySelectorAll(".sseye").forEach(x=>x.remove());return c.textContent};
+function frTitle(el){if(el.tagName==="DETAILS"){const sm=el.querySelector(":scope>summary");return {t:frTx(sm),node:sm,kind:"sum"}}
+  let h=el.querySelector(":scope>h3,:scope>h4,:scope>.ph")||el.querySelector(":scope>.pane>h3,:scope>.listpane>h3");if(h)return {t:frTx(h),node:h,kind:"move"};
+  h=el.querySelector(":scope>.dayspane .dayhead>h3,:scope .dayhead>h3");if(h)return {t:frTx(h),node:h,kind:"hide"};
+  h=el.querySelector(":scope>.maptog,:scope .maptog");if(h)return {t:frTx(h),node:null,kind:"copy"};
+  h=el.querySelector(":scope>b.tadh,:scope>b.gmft,:scope>b.pft,:scope>.resgate>div>b,:scope>div>b,:scope>b,:scope summary");if(h)return {t:frTx(h),node:null,kind:"copy"};return null}
+/* numbers + colours only over the frames this person can see (the staff never sees a gap like 1, 2, 4) */
+function renumFrames(){document.querySelectorAll('section[id^="v-"]').forEach(sec=>{let i=0;sec.querySelectorAll(".pmcard").forEach(c=>{const fb=c.querySelector(":scope>.afb");if(fb)c.classList.toggle("frempty",!fb.textContent.trim()&&!fb.querySelector("input,button,img,canvas,svg,select,textarea,table"));const vis=!c.classList.contains("ssoff")&&!(c.closest(".ssoff"))&&getComputedStyle(c).display!=="none";if(!vis)return;const n=c.querySelector(":scope>.pmt>.pmn");if(n)n.textContent=i+1;c.style.setProperty("--cc",FRAMEC[i%FRAMEC.length]);i++})})}
+function frameAll(){document.querySelectorAll('section[id^="v-"]').forEach(sec=>{if(sec.dataset.framed)return;sec.dataset.framed="1";
+  const G=[];let cur=null;
+  const expand=k=>k.classList.contains("reports")?[...k.children]:[k];
+  [...sec.children].flatMap(expand).forEach(k=>{
+    if(k.matches(".sspg,.pmhead,#overBox,.lgsavebar,.savebar,.demo,#reset,#logout,script")||k.classList.contains("pmcard")||k.querySelector(":scope>.pmcard")){cur=null;return}
+    if(k.id==="selfBox"){return}
+    if(k.tagName==="H3"){cur={h:k,items:[]};G.push(cur);return}
+    if(k.matches(SELFT)||k.tagName==="DETAILS"){if(cur&&!cur.items.length&&(!frTitle(k)||(cur.h.dataset.ss&&cur.h.dataset.ss===k.dataset.ss))){cur.items.push(k);cur=null;return}cur=null;G.push({h:null,items:[k]});return}
+    if(cur){cur.items.push(k);return}
+    const last=G[G.length-1];if(last&&last.sec===sec&&!frTitle(k)&&last.loose){last.items.push(k);return}
+    G.push({h:null,items:[k],loose:true,sec})});
+  G.forEach(g=>{if(g.h&&!g.items.length){g.h.classList.add("frsub");g.h.classList.remove("fh","folded");g.h.dataset.fold="none";return}
+    const card=document.createElement("div");card.className="pmcard afr";const hd=document.createElement("div");hd.className="pmt afh";hd.innerHTML='<span class="pmn"></span>';
+    const first=g.h||g.items[0];first.parentNode.insertBefore(card,first);card.append(hd);
+    let ss=g.h&&g.h.dataset.ss;if(!ss){const S=new Set(g.items.map(i=>i.dataset.ss).filter(Boolean));if(S.size===1&&g.items.every(i=>i.dataset.ss))ss=[...S][0]}
+    if(g.h){hd.append(g.h);g.h.dataset.fold="frame";g.h.classList.remove("fh")}
+    else{const T=frTitle(g.items[0]);const b=document.createElement("b");b.className="aft";
+      if(T&&T.kind==="move"){hd.append(T.node);T.node.dataset.fold="frame"}else{let tt=(T&&T.t||"").replace(/\s+/g," ").trim();if(!tt){const q=g.items[0].dataset.ss?g.items[0]:g.items[0].querySelector("[data-ss]");const L=q&&typeof SSN!=="undefined"&&SSN.find(x=>x[0]===q.dataset.ss);tt=L?L[1]:(g.items[0].querySelector("#rPlan")?"🗺️ الطاولات":"")}b.textContent=tt||"•";hd.append(b);if(T&&T.kind==="sum"){g.items[0].open=true;T.node.classList.add("afsum")}if(T&&T.kind==="hide")T.node.classList.add("afsum")}}
+    const body=document.createElement("div");body.className="afb";g.items.forEach(i=>body.append(i));card.append(body);
+    if(ss)card.dataset.ss=ss;if(g.items.some(i=>i.classList.contains("owneronly"))&&g.items.every(i=>i.classList.contains("owneronly")))card.classList.add("owneronly");
+    card.classList.add("shut")});
+  sec.querySelectorAll(".pmcard>.pmt .sseye").forEach(b=>b.remove());
+  sec.querySelectorAll(".fhid").forEach(x=>x.classList.remove("fhid"));if(!sec.dataset.shut0)sec.querySelectorAll(".pmcard").forEach(c=>c.classList.add("shut"));sec.dataset.shut0="1"});renumFrames();try{if(typeof ssApply==="function"&&typeof ROLE!=="undefined"&&ROLE)ssApply()}catch(e){}}
+document.addEventListener("click",e=>{const h=e.target.closest(".pmcard>.pmt");if(!h||e.target.closest(".sseye,button:not(.pmt),a,input,select,label"))return;const c=h.parentNode;c.classList.toggle("shut")});
+let LGC=null;/* colour of «اضغط على اللوجو»: cat = the colour of the category it passes, fix = one colour, off = hidden */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lgc]");if(!b)return;LGC=LGC||{color:"#FFC93C"};LGC.mode=b.dataset.lgc;renderLogo()});
+document.addEventListener("input",e=>{if(e.target.id==="lgCol"){LGC=LGC||{mode:"fix"};LGC.color=e.target.value;$("lgColPrev").style.color=LGC.color}});
 function renderLogo(){if(!$("lgCard"))return;const S=DB.settings,on=S.logoOn!==false;if(!LGH||LGHS!==JSON.stringify(S.logoHero||null)){LGHS=JSON.stringify(S.logoHero||null);LGH=Object.assign({on:false,img:"",ar:"",en:"",name:"",sub:"",from:"",to:"",every:"first"},S.logoHero||{})}const H=LGH;
   $("lgOn").textContent=on?"🟢 شغّالة":"⚪ مطفية";$("lgOn").classList.toggle("on",on);
   if(document.activeElement!==$("lgMsgs"))$("lgMsgs").value=(S.logoMsgs||[]).map(x=>x.en&&x.en!==x.ar?x.ar+" | "+x.en:x.ar).join("\n");
   document.querySelectorAll("[data-lgo]").forEach(b=>b.classList.toggle("on",b.dataset.lgo===(S.logoOrder==="rand"?"rand":"seq")));
-  const hi=S.logoHint||{};if(document.activeElement!==$("lgHintAr"))$("lgHintAr").value=hi.ar||"";if(document.activeElement!==$("lgHintEn"))$("lgHintEn").value=hi.en||"";
+  const hi=S.logoHint||{};if(document.activeElement!==$("lgHintAr"))$("lgHintAr").value=hi.ar||"";if(document.activeElement!==$("lgHintEn"))$("lgHintEn").value=hi.en||"";if(!LGC)LGC={mode:hi.mode||"cat",color:hi.color||"#FFC93C"};document.querySelectorAll("[data-lgc]").forEach(b=>b.classList.toggle("on",b.dataset.lgc===LGC.mode));$("lgColRow").style.display=LGC.mode==="fix"?"":"none";if(document.activeElement!==$("lgCol"))$("lgCol").value=LGC.color;$("lgColPrev").style.color=LGC.color;$("lgColPrev").textContent=$("lgHintAr").value.trim()||"اضغط على اللوجو";
   $("lgHOn").textContent=H.on?"🟢 بيطلع":"⚪ مخبّى";$("lgHOn").classList.toggle("on",!!H.on);
   $("lgHImg").innerHTML=H.img?`<img src="https://lh3.googleusercontent.com/d/${esc(H.img)}=w200" alt="">`:"📷";
   [["lgHAr","ar"],["lgHEn","en"],["lgHName","name"],["lgHSub","sub"],["lgHFrom","from"],["lgHTo","to"],["lgHEvery","every"]].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=H[k]||(k==="every"?"first":"")})}
@@ -1849,7 +1912,7 @@ document.addEventListener("click",async e=>{const S=DB.settings;
   if(e.target.closest("#lgHOn")){LGH.on=!LGH.on;renderLogo();return}
   if(e.target.closest("#lgHDel")){LGH.img="";renderLogo();return}
   if(e.target.closest("#lgSave")){S.logoMsgs=$("lgMsgs").value.split("\n").map(l=>l.trim()).filter(Boolean).slice(0,80).map(l=>{const i=l.indexOf("|");return i>0?{ar:l.slice(0,i).trim(),en:l.slice(i+1).trim()}:{ar:l,en:""}});
-    S.logoHint={ar:$("lgHintAr").value.trim(),en:$("lgHintEn").value.trim()};
+    S.logoHint={ar:$("lgHintAr").value.trim(),en:$("lgHintEn").value.trim(),mode:(LGC&&LGC.mode)||"cat",color:(LGC&&LGC.color)||"#FFC93C"};
     [["lgHAr","ar"],["lgHEn","en"],["lgHName","name"],["lgHSub","sub"],["lgHFrom","from"],["lgHTo","to"],["lgHEvery","every"]].forEach(([id,k])=>LGH[k]=$(id).value.trim());
     if(LGH.on&&!LGH.img){toast("⚠️ حطّ صورة للبطل أوّل");return}
     S.logoHero=cp(LGH);LGHS=JSON.stringify(S.logoHero);persist();renderLogo();toast("☕ انحفظ: "+S.logoMsgs.length+" جملة"+(LGH.on?" + 🏆 "+(LGH.name||"البطل"):""));return}});
@@ -1876,7 +1939,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id==="pvFrom"||t.id
 document.addEventListener("change",async e=>{const t=e.target;if(t.dataset.pvimg===undefined||!t.files[0])return;if(!GA||!TOK){toast("بيشتغل بعد ما نطلّع");return}
   toast("📷 عم إرفع الصورة…");try{const b64=await shrinkImg(t.files[0]);const r=await call("adminPromoImg",TOK,b64,"image/jpeg");if(r&&r.id){PV.opts[+t.dataset.pvimg].img=r.id;PVD=true;renderVote();toast("📷 جاهزة، اكبس 💾 احفظ")}else toast((r&&r.error)||"ما زبطت")}catch(err){toast("ما زبط رفع الصورة")}});
 document.addEventListener("click",async e=>{if(!e.target.closest("#v-vote"))return;const P=PV||(PV=pvBlank());
-  if(e.target.closest("#pvOn")){P.on=!P.on;PVD=true;renderVote();return}
+  if(e.target.closest("#pvOn")){P.on=!P.on;PVD=true;renderVote();/* switching on/off saves straight away, so the vote shows on the site */if(P.on&&(!String(P.ar||"").trim()||P.opts.filter(o=>String(o.ar||"").trim()).length<2)){toast("⚠️ اكتب السؤال وخيارين على الأقل، بعدين اكبس 💾 احفظ");return}setTimeout(()=>$("pvSave")&&$("pvSave").click(),50);return}
   if(e.target.closest("#pvShow")){P.show=P.show===false;PVD=true;renderVote();return}
   if(e.target.closest("#pvAdd")){if(P.opts.length>=12)return;P.opts.push({k:"",ar:"",en:"",img:""});PVD=true;renderVote();return}
   const d=e.target.closest("[data-pvdel]");if(d){P.opts.splice(+d.dataset.pvdel,1);PVD=true;renderVote();return}
@@ -2361,31 +2424,33 @@ const foldKey=h=>"a7w-fold:"+h.textContent.replace(/\s+/g," ").trim().slice(0,40
 const inSet=h=>!!h.closest("#v-set");
 function foldGet(h){return true}   // everything starts closed; the owner opens what he needs
 function foldSet(h,v){}
-function foldAllIn(v){const sec=$("v-"+v);if(!sec)return;sec.querySelectorAll("[data-fold]").forEach(h=>foldApply(h,true));sec.querySelectorAll("details").forEach(d=>d.open=false);if(sec.querySelector("#mapBody")){MAPOPEN=false;mapApply()}}
+function foldAllIn(v){const sec=$("v-"+v);if(!sec)return;frameAll();sec.querySelectorAll("[data-fold]").forEach(h=>foldApply(h,true));sec.querySelectorAll(".pmcard").forEach(c=>c.classList.add("shut"));sec.querySelectorAll("details").forEach(d=>{if(!d.closest(".pmcard"))d.open=false});if(sec.querySelector("#mapBody")){MAPOPEN=false;mapApply()}}
 function foldAllSet(){foldAllIn("set")}
 function foldApply(h,v){h.classList.toggle("folded",v);h.setAttribute("aria-expanded",String(!v));
+  if(h.dataset.fold==="none")return;
+  if(h.dataset.fold==="frame"){const c=h.closest(".pmcard");if(c)c.classList.toggle("shut",v);return}
   if(h.dataset.fold==="box"){const c=h.closest(FBOX);if(c)c.classList.toggle("fold",v)}
   else{let n=h.nextElementSibling;while(n&&n.tagName!=="H3"&&!n.matches(".statbox,.lnkbox,.spbox,.pdfbox,.savebar,.ssetmap")){n.classList.toggle("fhid",v);n=n.nextElementSibling}}}
-function foldify(){
-  document.querySelectorAll("#v-set>h3,#v-set>.setsec>h3,#v-ta>h3,#v-self>h3,#rDiscH,#v-menu>h3,#v-sset>h3,#v-pos>h3,#v-games>h3").forEach(h=>{if(h.dataset.fold)return;h.dataset.fold="flat";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;foldApply(h,foldGet(h))});
-  document.querySelectorAll(".lnkbox>h3,.spbox>h3,.pdfbox>h3,.topbox>h4,.discbox .dhd>h4,.tgbox>h4,.dayspane .dayhead>h3,.listpane>h3.ph").forEach(h=>{if(h.dataset.fold||h.closest(".dpanel"))return;const c=h.closest(FBOX);if(!c)return;
+function foldify(){try{frameAll()}catch(e){console.error(e)}
+  document.querySelectorAll("#v-set>h3,#v-set>.setsec>h3,#v-ta>h3,#v-self>h3,#rDiscH,#v-menu>h3,#v-sset>h3,#v-pos>h3,#v-games>h3").forEach(h=>{if(h.dataset.fold)return;if(h.closest(".pmcard"))return;h.dataset.fold="flat";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;foldApply(h,foldGet(h))});
+  document.querySelectorAll(".lnkbox>h3,.spbox>h3,.pdfbox>h3,.topbox>h4,.discbox .dhd>h4,.tgbox>h4,.dayspane .dayhead>h3,.listpane>h3.ph").forEach(h=>{if(h.dataset.fold||h.closest(".dpanel")||h.closest(".pmcard"))return;const c=h.closest(FBOX);if(!c)return;
     h.dataset.fold="box";h.classList.add("fh");h.setAttribute("role","button");h.tabIndex=0;[...c.children].forEach(ch=>{if(ch.contains(h))ch.classList.add("fhead")});foldApply(h,foldGet(h))})}
 document.addEventListener("click",e=>{const h=e.target.closest("[data-fold]");if(!h||e.target.closest("button,a,input,select,label")&&!e.target.closest("[data-fold]>*:not(button)")&&e.target!==h)return;const v=!h.classList.contains("folded");foldApply(h,v);foldSet(h,v)});
 document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("[data-fold]");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
 function moveOrd(){const self=view==="self";const a=$(self?"selfSumSlot":"taSumSlot"),b=$(self?"selfListSlot":"taListSlot");if(a&&$("oSumGrp").parentNode!==a)a.append($("oSumGrp"));if(b&&$("oListGrp").parentNode!==b)b.append($("oListGrp"));const c=$(self?"selfBillSlot":"taBillSlot");if(c&&$("oBillGrp").parentNode!==c)c.append($("oBillGrp"))}
 /* 👁️ the owner decides, section by section, what the staff admin sees — a small «الموظف بيشوفها» button on each one */
-const SSN=[["p_res","📄 صفحة حجز طاولات"],["p_ta","📄 صفحة تيك أواي"],["p_self","📄 صفحة اطلب بنفسك"],["p_games","📄 صفحة الألعاب"],["p_day","📄 صفحة الفواتير"],["p_promo","📄 صفحة العروضات"],["pm_scroll","↔️ تحريك البانر بالإصبع"],["p_logo","📄 صفحة «اللوجو» (الكبسة + بطل قهوتنا)"],["p_vote","📄 صفحة «التصويت» (السؤال، المصوّتين، السحب)"],["p_menu","📄 صفحة المنيو"],["r_req","🙋 طلبات الحجز أونلاين"],["r_gate","🌐 الحجز أونلاين"],["r_secs","الأقسام"],["r_days","📅 حجوزات كل يوم"],["r_daydet","📋 جدول حجوزات النهار (لمّا تكبس عالنهار)"],["r_dayact","✏️ عدّل / ❌ إلغي / ✅ أكّد بجدول النهار"],["r_live","🔴 الخريطة لايف + الصالات"],["r_maptip","📞 تلفون الزبون بكرت الطاولة عالخريطة"],["r_map","🗺️ الطاولات"],["r_list","📋 الحجوزات"],["r_rep","📋 تقرير النهار"],["r_up","📅 الحجوزات الجاية"],["r_arc","🗂 الأرشيف"],["r_cxl","🚫 الملغية"],["r_disc","🎁 حسم الحجز أونلاين"],
+const SSN=[["p_res","📄 صفحة حجز طاولات"],["p_ta","📄 صفحة تيك أواي"],["p_self","📄 صفحة اطلب بنفسك"],["p_games","📄 صفحة الألعاب"],["p_day","📄 صفحة الفواتير"],["p_promo","📄 صفحة العروضات"],["pm_scroll","↔️ تحريك البانر بالإصبع"],["p_logo","📄 صفحة «اللوجو» (الكبسة + بطل قهوتنا)"],["p_vote","📄 صفحة «التصويت» (السؤال، المصوّتين، السحب)"],["lg_hint","☕ «اضغط على اللوجو»: الكلمة واللون"],["lg_hero","☕ بطل قهوتنا"],["p_menu","📄 صفحة المنيو"],["r_req","🙋 طلبات الحجز أونلاين"],["r_gate","🌐 الحجز أونلاين"],["r_secs","الأقسام"],["r_days","📅 حجوزات كل يوم"],["r_daydet","📋 جدول حجوزات النهار (لمّا تكبس عالنهار)"],["r_dayact","✏️ عدّل / ❌ إلغي / ✅ أكّد بجدول النهار"],["r_live","🔴 الخريطة لايف + الصالات"],["r_maptip","📞 تلفون الزبون بكرت الطاولة عالخريطة"],["r_map","🗺️ الطاولات"],["r_list","📋 الحجوزات"],["r_rep","📋 تقرير النهار"],["r_up","📅 الحجوزات الجاية"],["r_arc","🗂 الأرشيف"],["r_cxl","🚫 الملغية"],["r_disc","🎁 حسم الحجز أونلاين"],
   ["t_gate","⚡ أزرار التيك أواي"],["t_tab","📋 جدول طلبات النهار"],["t_disc","🎁 حسم التيك أواي"],["t_sum","📊 حساب النهار"],["t_bills","🧾 الفواتير المسكّرة"],["t_list","🥡🛵 الطلبات"],
   ["sr","🙋 طاولات بدّا موافقة لتطلب أوردر"],["st","🧾 الطاولات المفتوحة"],["gate","⚡ تشغيل وتسكير"],["games","🎮 زاوية الألعاب"],["gmsel","🕹️ شو الألعاب للزباين"],["gcodes","🎮 أكواد الألعاب"],["rst","🧹 فضّي كل الطاولات"],["out","⏱️ عدّاد بعد الطلبية"],["sh","🗂️ الأرشيف"],["disc","🎁 الحسم"],["sum","📊 حساب النهار"],["bills","🧾 الفواتير المسكّرة"],["list","🪑 الطلبات"]];
-const SSOFF=new Set(["p_vote","p_logo","pm_scroll","t_disc","r_disc","p_day","p_promo","t_bills","bills","p_games","gmsel","gate","games","gcodes","rst","out","sh","disc","sum","list"]);   // «اطلب بنفسك»: by default the staff sees only the requests + the open tables
+const SSOFF=new Set(["p_vote","p_logo","lg_hint","lg_hero","pm_scroll","t_disc","r_disc","p_day","p_promo","t_bills","bills","p_games","gmsel","gate","games","gcodes","rst","out","sh","disc","sum","list"]);   // «اطلب بنفسك»: by default the staff sees only the requests + the open tables
 const ssHas=(m,k)=>{const P=(m&&m.perm)||{};if(k==="p_menu")return !!Object.assign({},SP0,P).menu;const v=P.vis||{};if(k in v)return !!v[k];if(Array.isArray(P.ss)&&!k.includes("_"))return P.ss.includes(k);return !SSOFF.has(k)};
-function ssApply(){const st=ROLE==="staff",has=k=>!st||ssHas(ME,k);document.body.classList.toggle("nss-gate",!has("gate"));document.body.classList.toggle("nss-games",!has("games"));document.body.classList.toggle("nss-rdayact",!has("r_dayact"));
+function ssApply(){setTimeout(()=>{try{renumFrames()}catch(e){}},0);const st=ROLE==="staff",has=k=>!st||ssHas(ME,k);document.body.classList.toggle("nss-gate",!has("gate"));document.body.classList.toggle("nss-games",!has("games"));document.body.classList.toggle("nss-rdayact",!has("r_dayact"));
   document.querySelectorAll("[data-ss]").forEach(e=>{if(!e.classList.contains("sspg"))e.classList.toggle("ssoff",!has(e.dataset.ss))});
   $("ssTop").classList.toggle("ssoff",!["gate","rst","out","games","gcodes"].some(has));
   if(st)return;const S=users().staff,seen=new Set();
-  document.querySelectorAll("[data-ss]").forEach(e=>{const k=e.dataset.ss;if(seen.has(k))return;seen.add(k);
-    const host=e.tagName==="DETAILS"?e.querySelector(":scope>summary"):(e.querySelector(":scope>.dayhead>h3")||e.querySelector(":scope>h3")||e);let b=host.querySelector(":scope>.sseye");
-    if(!b){b=document.createElement("button");b.type="button";b.className="sseye owneronly";b.dataset.sse=k;if(host.tagName==="H3"||host.tagName==="SUMMARY"||host.classList.contains("sspg"))host.append(b);else{b.classList.add("ssabs");host.classList.add("sshost");host.prepend(b)}}
+  document.querySelectorAll("[data-ss]").forEach(e=>{const k=e.dataset.ss;const fr=e.classList.contains("pmcard");if(!fr&&(seen.has(k)||e.closest(".pmcard[data-ss]")))return;seen.add(k);
+    const host=fr?e.querySelector(":scope>.pmt"):e.tagName==="DETAILS"?e.querySelector(":scope>summary"):(e.querySelector(":scope>.dayhead>h3")||e.querySelector(":scope>h3")||e);let b=host.querySelector(":scope>.sseye");
+    if(!b){b=document.createElement("button");b.type="button";b.className="sseye owneronly";b.dataset.sse=k;if(host.tagName==="H3"||host.tagName==="SUMMARY"||host.classList.contains("sspg")||host.classList.contains("pmt"))host.append(b);else{b.classList.add("ssabs");host.classList.add("sshost");host.prepend(b)}}
     const on=S.length&&S.every(m=>ssHas(m,k));b.classList.toggle("on",!!on);b.textContent=on?"👁️ الموظف بيشوفها":"🙈 الموظف ما بيشوفها"})}
 document.addEventListener("click",e=>{const c=e.target.closest("[data-sse]");if(!c)return;e.stopPropagation();e.preventDefault();const k=c.dataset.sse,S=users().staff;if(!S.length){toast("ما في موظفين بعد — زيدن من ⚙️ الإعدادات");return}
   const give=!S.every(m=>ssHas(m,k));S.forEach(m=>{m.perm=m.perm||Object.assign({},SP0);if(k==="p_menu")m.perm.menu=give;else{m.perm.vis=Object.assign({},m.perm.vis||{});m.perm.vis[k]=give}});
