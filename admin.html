@@ -280,7 +280,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
     <button role="tab" data-v="day" aria-selected="false">🧾 الفواتير</button>
     <button role="tab" data-v="games" aria-selected="false">🎮 الألعاب</button>
     <button role="tab" data-v="menu" aria-selected="false">المنيو</button>
-    <button role="tab" data-v="pos" aria-selected="false" class="owneronly">🔌 الكاشير</button>
+    <button role="tab" data-v="pos" aria-selected="false" class="owneronly">🔌 الـ POS</button>
     <button role="tab" data-v="sset" aria-selected="false">⚙️ الإعدادات</button>
     <button role="tab" data-v="set" aria-selected="false">الإعدادات</button>
   </nav>
@@ -428,18 +428,18 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
 </section>
 
 <section id="v-pos" hidden>
-  <h3>🔌 ربط الكاشير (Soft Station)</h3>
-  <div class="posbox pf"><p class="mut" style="margin:0">برنامج صغير على كمبيوتر الكاشير بيسحب الطلبات وبينزّلها عالـ Soft Station لحالها: «اطلب بنفسك» بتنزل عالطاولة تبعها، والتيك أواي والدليفري على طاولة فاضية.</p></div>
-  <div class="pf"><div class="resgate"><div><b id="pfT1">🔌 نزّل الطلبات عالكاشير</b><span class="mut">إذا مسكّر، ولا طلب بينزل. بس تشغّلها، بينزلوا الطلبات الجديدة بس (مش القديمة).</span></div><button type="button" class="gate" id="posG"></button></div>
-    <p class="mut" style="margin:8px 0 0">🔁 إذا سكّرت أو لغيت طاولة عالكاشير، بتتسكّر أو بتنلغى هون كمان لحالها.</p></div>
+  <h3>🔌 ربط الـ POS (Soft Station)</h3>
+  <div class="posbox pf"><p class="mut" style="margin:0">برنامج صغير على كمبيوتر الـ POS بيسحب الطلبات وبينزّلها عالـ Soft Station لحالها: «اطلب بنفسك» بتنزل عالطاولة تبعها، والتيك أواي والدليفري على طاولة فاضية.</p></div>
+  <div class="pf"><div class="resgate"><div><b id="pfT1">🔌 نزّل الطلبات عالـ POS</b><span class="mut">إذا مسكّر، ولا طلب بينزل. بس تشغّلها، بينزلوا الطلبات الجديدة بس (مش القديمة).</span></div><button type="button" class="gate" id="posG"></button></div>
+    <p class="mut" style="margin:8px 0 0">🔁 إذا سكّرت أو لغيت طاولة عالـ POS، بتتسكّر أو بتنلغى هون كمان لحالها.</p></div>
   <div class="pf"><b class="pft" id="pfT2">⏰ إيمتى ينزل الطلب، وكل قدّيش يتطلّع</b>
-    <label for="posWhen">إيمتى بينزل الطلب عالكاشير؟</label><select id="posWhen"><option value="conf">بس أكّد عليه (✅ أكّد الطلب)</option><option value="new">فوراً، أوّل ما يوصل</option></select>
+    <label for="posWhen">إيمتى بينزل الطلب عالـ POS؟</label><select id="posWhen"><option value="conf">بس أكّد عليه (✅ أكّد الطلب)</option><option value="new">فوراً، أوّل ما يوصل</option></select>
     <label for="posEvery">⏱️ كل قدّيش البرنامج بيتطلّع عالطلبات الجديدة؟</label><select id="posEvery"><option value="3">كل 3 ثواني</option><option value="5">كل 5 ثواني</option><option value="10">كل 10 ثواني</option><option value="15">كل 15 ثانية</option><option value="30">كل 30 ثانية</option><option value="60">كل دقيقة</option></select></div>
   <div class="pf"><b class="pft" id="pfT3">🥡🛵 طاولات التيك أواي والدليفري</b>
     <label>بينزلوا على أوّل طاولة فاضية بين:</label>
     <div class="otbar"><span>من طاولة</span><input id="posTaFrom" type="number" min="1" max="999" inputmode="numeric" style="width:90px"><span>لطاولة</span><input id="posTaTo" type="number" min="1" max="999" inputmode="numeric" style="width:90px"></div>
-    <p class="mut" style="margin:2px 0 0">الشباب بيفتحوا الطاولة عالكاشير وبيضغطوا «إرسال طلبية» لتطلع عالمطبخ. بس يخلص، بتطبعوا الفاتورة من السيستم متل العادة.</p></div>
-  <div class="pf"><div class="resgate"><div><b id="pfT4">🧾 ورقة تقسيم الحساب</b><span class="mut">بس تسكّر طاولة «اطلب بنفسك» عالكاشير، بتطلع ورا الفاتورة ورقة فيها كل شخص شو عليه (إذا أكتر من شخص).</span></div><button type="button" class="gate" id="posSplitG"></button></div></div>
+    <p class="mut" style="margin:2px 0 0">الشباب بيفتحوا الطاولة عالـ POS وبيضغطوا «إرسال طلبية» لتطلع عالمطبخ. بس يخلص، بتطبعوا الفاتورة من السيستم متل العادة.</p></div>
+  <div class="pf"><div class="resgate"><div><b id="pfT4">🧾 ورقة تقسيم الحساب</b><span class="mut">بس تسكّر طاولة «اطلب بنفسك» عالـ POS، بتطلع ورا الفاتورة ورقة فيها كل شخص شو عليه (إذا أكتر من شخص).</span></div><button type="button" class="gate" id="posSplitG"></button></div></div>
   <div class="pf"><b class="pft" id="pfT5">🔑 المفتاح وحالة البرنامج</b>
     <div id="posInfo" class="posinfo mut"></div>
     <div class="otbar" style="margin-top:8px"><button type="button" class="btn sm" id="posKey">🔑 فرجيني المفتاح والحالة</button><button type="button" class="btn sm no" id="posRegen">🔄 اعمل مفتاح جديد</button></div></div>
@@ -582,16 +582,16 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   </div>
   <div class="setsec">
   <h3>🖨️ أوراق المطبخ</h3>
-  <div class="topbox kbox"><p class="mut" style="margin:0 0 8px">بس تضغط «🍳 للمطبخ» على طلبية، بتطلع ورقة لكل شخص (ريسيت 80mm ورا بعض)، عليها بس الأصناف اللي هوّي بيعملها. التقسيم جايي من الكاشير (SoftDataBacha2026).</p>
+  <div class="topbox kbox"><p class="mut" style="margin:0 0 8px">بس تضغط «🍳 للمطبخ» على طلبية، بتطلع ورقة لكل شخص (ريسيت 80mm ورا بعض)، عليها بس الأصناف اللي هوّي بيعملها. التقسيم جايي من الـ POS (SoftDataBacha2026).</p>
     <div class="resgate"><div><b>🖨️ قسّم ورقة المطبخ</b><span class="mut">إذا مسكّر، بتطلع ورقة وحدة فيها كل شي.</span></div><button type="button" class="gate" id="kSplitG"></button></div>
     <div id="kNames"></div>
     <details class="kitems"><summary>🍽️ مين بيعمل كل صنف؟ (اضغط لتغيّر)</summary><div id="kItems"></div></details></div>
   </div>
   <div class="setsec">
   <h3>📜 الهيستوري</h3>
-  <div class="topbox hbox"><p class="mut" style="margin:0 0 8px">كل حدا فات: الزباين، الموظفين، إنت، وبرنامج الكاشير. إيمتى فات، إيمتى طلع، وشو عمل.</p>
+  <div class="topbox hbox"><p class="mut" style="margin:0 0 8px">كل حدا فات: الزباين، الموظفين، إنت، وبرنامج الـ POS. إيمتى فات، إيمتى طلع، وشو عمل.</p>
     <div class="otbar"><input type="date" id="hDay" style="max-width:170px"><button type="button" class="btn sm" id="hGo">↻ جيب</button></div>
-    <div class="chips" id="hKinds" style="margin:8px 0"><button type="button" class="chip" data-hk="" aria-pressed="true">الكل</button><button type="button" class="chip" data-hk="زبون" aria-pressed="false">🙋 الزباين</button><button type="button" class="chip" data-hk="أدمن" aria-pressed="false">👑 إنت</button><button type="button" class="chip" data-hk="موظف" aria-pressed="false">👤 الموظفين</button><button type="button" class="chip" data-hk="الكاشير" aria-pressed="false">🖥️ الكاشير</button><button type="button" class="chip" data-hk="⚠️" aria-pressed="false">⚠️ محاولات دخول غلط</button></div>
+    <div class="chips" id="hKinds" style="margin:8px 0"><button type="button" class="chip" data-hk="" aria-pressed="true">الكل</button><button type="button" class="chip" data-hk="زبون" aria-pressed="false">🙋 الزباين</button><button type="button" class="chip" data-hk="أدمن" aria-pressed="false">👑 إنت</button><button type="button" class="chip" data-hk="موظف" aria-pressed="false">👤 الموظفين</button><button type="button" class="chip" data-hk="الـ POS" aria-pressed="false">🖥️ الـ POS</button><button type="button" class="chip" data-hk="⚠️" aria-pressed="false">⚠️ محاولات دخول غلط</button></div>
     <input type="search" id="hQ" placeholder="🔍 فتّش (اسم، تلفون، طاولة…)">
     <div id="hTab" class="tscroll" style="margin-top:8px"><p class="mut">اضغط «↻ جيب».</p></div></div>
   </div>
@@ -604,7 +604,7 @@ textarea.grow{resize:vertical;line-height:1.6;padding:8px 12px;min-height:64px;o
   </details>
   <div class="setsec owneronly wipesec">
   <h3>🧨 امسح كل الداتا (بلّش من جديد)</h3>
-  <div class="topbox"><p class="mut" style="margin:0 0 8px">بيمسح: كل الحجوزات، طلبات التيك أواي والدليفري، «اطلب بنفسك» (الطاولات والأرشيف وأكواد الألعاب)، الهيستوري، و«مين فات عالموقع».<br>ما بيمسح: الإعدادات، المنيو، الموظفين، كلمات السر ومفتاح الكاشير.<br>قبل ما يمسح، بيعمل نسخة كاملة من الشيت عالـ Drive (إذا بدّك ترجع شي).</p>
+  <div class="topbox"><p class="mut" style="margin:0 0 8px">بيمسح: كل الحجوزات، طلبات التيك أواي والدليفري، «اطلب بنفسك» (الطاولات والأرشيف وأكواد الألعاب)، الهيستوري، و«مين فات عالموقع».<br>ما بيمسح: الإعدادات، المنيو، الموظفين، كلمات السر ومفتاح الـ POS.<br>قبل ما يمسح، بيعمل نسخة كاملة من الشيت عالـ Drive (إذا بدّك ترجع شي).</p>
     <button type="button" class="btn no" id="wipeGo">🧨 امسح كل شي</button>
     <div id="wipeAsk" class="wipeask" hidden><b>⚠️ هل تريد أن تمسح كل الداتا؟ هل أنت متأكد؟</b><div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn no" id="wipeYes">✓ إيه، امسح كل شي</button><button type="button" class="btn" id="wipeNo">لا</button></div></div>
     <div id="wipeRes" class="mut" style="margin-top:8px"></div></div>
@@ -1061,7 +1061,7 @@ $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!co
 function pills(){const s=DB.settings;gateBtn();
   // 🟢 everything that can be open / closed, each with its name
   const L=[["🗓️ الحجز",s.resOpen,"مفتوح","مسكّر"],["🥡 التيك أواي",s.taOpen,"مفتوح","مسكّر"],["🛵 الدليفري",s.delOpen!==false,"مفتوح","مسكّر"],["🪑 اطلب بنفسك",s.selfOpen===true,"مفتوح","مسكّر"],["🎮 الألعاب",s.gamesOn!==false,"مفتوحة","مسكّرة"]];
-  if(ROLE!=="staff")L.push(["🔌 الكاشير",s.posOn===true,"شغّال","مطفّى"]);
+  if(ROLE!=="staff")L.push(["🔌 الـ POS",s.posOn===true,"شغّال","مطفّى"]);
   const hol=DB.settings.todayHoliday===ymd(new Date());
   $("livePills").innerHTML=L.map(([n,on,a,b],i)=>`<span class="pill ${on?"on":"off"}">${n}: ${on?a:b}${i===0&&hol?" · 🎉 عيد":""}</span>`).join("");
   const today=ymd(new Date());
@@ -1530,7 +1530,7 @@ function kOf(i){const R=Object.assign({},KR0,DB.settings.kRoute||{});let en=i.en
   if(R[en])return R[en];const k=Object.keys(R).find(x=>kNorm(x)===kNorm(en));return k?R[k]:"?"}
 function renderKSet(){kSync();if(!$("kNames"))return;const s=DB.settings,on=s.kSplit!==false;$("kSplitG").textContent=on?"🟢 مقسّمة":"⚪ ورقة وحدة";$("kSplitG").classList.toggle("on",on);
   $("kNames").innerHTML=`<p class="mut" style="margin:10px 0 4px">أسامي الأوراق (بتنطبع فوق كل ورقة):</p>`+KST.map(k=>`<div class="knrow"><label class="kn">${KIC[k]} <small dir="ltr">${esc(k)}</small><input data-kn="${esc(k)}" value="${esc(kName(k))}" maxlength="30"></label>${KST.length>1?`<button type="button" class="btn sm no" data-kdel="${esc(k)}" title="شيل هالورقة">🗑️</button>`:""}</div>`).join("")+
-    `<div class="kadd"><p class="mut" style="margin:12px 0 4px">➕ زيد ورقة جديدة: اكتب اسم الطابعة / القسم <b>متل ما هو بالسيستم (الكاشير)</b>، وبعدين الاسم اللي بينطبع فوق الورقة.</p><div class="row" style="gap:8px;flex-wrap:wrap"><input id="kAddC" dir="ltr" placeholder="بالسيستم (متل Grill)" maxlength="30" style="max-width:200px"><input id="kAddN" placeholder="الاسم عالورقة (متل 🔥 المشاوي)" maxlength="30" style="max-width:220px"><button type="button" class="btn pri" id="kAdd">➕ زيد</button></div><p class="err" id="kAddErr"></p></div>`;
+    `<div class="kadd"><p class="mut" style="margin:12px 0 4px">➕ زيد ورقة جديدة: اكتب اسم الطابعة / القسم <b>متل ما هو بالسيستم (الـ POS)</b>، وبعدين الاسم اللي بينطبع فوق الورقة.</p><div class="row" style="gap:8px;flex-wrap:wrap"><input id="kAddC" dir="ltr" placeholder="بالسيستم (متل Grill)" maxlength="30" style="max-width:200px"><input id="kAddN" placeholder="الاسم عالورقة (متل 🔥 المشاوي)" maxlength="30" style="max-width:220px"><button type="button" class="btn pri" id="kAdd">➕ زيد</button></div><p class="err" id="kAddErr"></p></div>`;
   const R=Object.assign({},KR0,s.kRoute||{});
   if($("kItems").closest("details").open)$("kItems").innerHTML=(DB.menu||[]).map(c=>`<div class="kcat"><b>${esc((typeof AR!=="undefined"&&AR[c.en])||c.ar||c.en)}</b>${c.items.map(it=>{const ie=it.en??it[0],ia=it.ar??it[1];return `<label class="kit"><span>${esc(ia||ie)}</span><select data-kr="${esc(ie)}">${KST.concat(["Mafi"]).map(k=>`<option value="${k}"${(R[ie]||"")===k?" selected":""}>${k==="Mafi"?"ما بيروح عالمطبخ":esc(kName(k))}</option>`).join("")}${R[ie]?"":`<option selected value="">؟ مش محدّد</option>`}</select></label>`}).join("")}</div>`).join("")}
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("kitems")&&e.target.open)renderKSet()},true);
@@ -1569,22 +1569,22 @@ function renderPos(){if(!$("posG"))return;const s=DB.settings,on=s.posOn===true;
 const agoTxt=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"هلّق":m<60?"من "+m+" دقيقة":"من "+Math.round(m/60)+" ساعة"};
 document.addEventListener("click",e=>{const b=e.target.closest("#posG,#posKey,#posRegen,#posSplitG");if(!b)return;const s=DB.settings;
   if(b.id==="posSplitG"){s.posSplit=s.posSplit===false;persist();renderPos();return}
-  if(b.id==="posG"){s.posOn=!(s.posOn===true);if(s.posOn)s.posSince=Date.now();persist();renderPos();toast(s.posOn?"🔌 الطلبات الجاية رح تنزل عالكاشير":"⚪ وقّفنا التنزيل عالكاشير");return}
+  if(b.id==="posG"){s.posOn=!(s.posOn===true);if(s.posOn)s.posSince=Date.now();persist();renderPos();toast(s.posOn?"🔌 الطلبات الجاية رح تنزل عالـ POS":"⚪ وقّفنا التنزيل عالـ POS");return}
   if(b.id==="posRegen"&&!confirmInline(b,"🔄 أكيد؟ البرنامج القديم بيوقف"))return;
   if(!GA){toast("بيشتغل بعد ما نطلّع على جوجل");return}
   call("adminPos",TOK,b.id==="posRegen").then(r=>{if(!r||!r.ok)return;const sn=r.seen;
-    $("posInfo").innerHTML=`<div>🔑 المفتاح (حطّو بالبرنامج على كمبيوتر الكاشير، وما تعطيه لحدا):</div><code class="poskey" dir="ltr">${esc(r.key)}</code><div>${sn?`🟢 البرنامج حكانا ${agoTxt(sn.at)}${sn.info?` · <span dir="ltr">${esc(sn.info)}</span>`:""}`:"⚪ البرنامج ما حكانا بعد (أو صرلو أكتر من 6 ساعات)."}</div>`;
+    $("posInfo").innerHTML=`<div>🔑 المفتاح (حطّو بالبرنامج على كمبيوتر الـ POS، وما تعطيه لحدا):</div><code class="poskey" dir="ltr">${esc(r.key)}</code><div>${sn?`🟢 البرنامج حكانا ${agoTxt(sn.at)}${sn.info?` · <span dir="ltr">${esc(sn.info)}</span>`:""}`:"⚪ البرنامج ما حكانا بعد (أو صرلو أكتر من 6 ساعات)."}</div>`;
     if(b.id==="posRegen")toast("🔄 صار في مفتاح جديد، غيّرو بالبرنامج")}).catch(()=>{})});
 document.addEventListener("change",e=>{const id=e.target.id;if(id==="posWhen"){DB.settings.posWhen=e.target.value;persist();toast("✓ انحفظ");return}
   if(id==="posEvery"){DB.settings.posEvery=+e.target.value;persist();toast("✓ البرنامج رح يتطلّع كل "+e.target.value+" ثانية");return}
   if(id!=="posTaFrom"&&id!=="posTaTo")return;const a=Math.round(+$("posTaFrom").value),b=Math.round(+$("posTaTo").value);
   if(!(a>=1&&b>=a&&b<=999)){toast("⚠️ لازم «من» تكون أصغر من «لـ»");renderPos();return}DB.settings.posTaFrom=a;DB.settings.posTaTo=b;persist();toast("✓ التيك أواي والدليفري عالطاولات "+a+" لـ "+b)});
 // 🧾 where the order stands in the cashier
-function posBadge(o){const p=String(o.pos||"");if(p.startsWith("✓"))return `<span class="posb ok" title="نزل عالكاشير">🧾 بالكاشير ${esc(p.slice(1).trim())}</span>`;
-  if(p.startsWith("✗"))return `<span class="posb bad">⚠️ الكاشير ما قبلو: ${esc(p.slice(1).trim())}</span><button type="button" class="btn sm" data-posre="${o.id}">↻ ابعتو مرّة تانية</button>`;
-  if(DB.settings.posOn===true&&o.status!=="cancel"&&(DB.settings.posWhen==="new"||o.status!=="new")&&o.at>=(+DB.settings.posSince||0))return `<span class="posb wait">⏳ ناطر الكاشير</span>`;return ""}
+function posBadge(o){const p=String(o.pos||"");if(p.startsWith("✓"))return `<span class="posb ok" title="نزل عالـ POS">🧾 بالـ POS ${esc(p.slice(1).trim())}</span>`;
+  if(p.startsWith("✗"))return `<span class="posb bad">⚠️ الـ POS ما قبلو: ${esc(p.slice(1).trim())}</span><button type="button" class="btn sm" data-posre="${o.id}">↻ ابعتو مرّة تانية</button>`;
+  if(DB.settings.posOn===true&&o.status!=="cancel"&&(DB.settings.posWhen==="new"||o.status!=="new")&&o.at>=(+DB.settings.posSince||0))return `<span class="posb wait">⏳ ناطر الـ POS</span>`;return ""}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-posre]");if(!b)return;if(!confirmInline(b))return;if(!GA){toast("بيشتغل بعد ما نطلّع على جوجل");return}
-  call("adminPosRetry",TOK,b.dataset.posre).then(r=>{if(r&&r.ok){const o=DB.orders.find(x=>String(x.id)===b.dataset.posre);if(o)o.pos="";renderTa();toast("↻ رح ينزل عالكاشير بعد شوي")}else toast("⚠️ "+((r&&r.error)||"ما زبط"))}).catch(()=>{})});
+  call("adminPosRetry",TOK,b.dataset.posre).then(r=>{if(r&&r.ok){const o=DB.orders.find(x=>String(x.id)===b.dataset.posre);if(o)o.pos="";renderTa();toast("↻ رح ينزل عالـ POS بعد شوي")}else toast("⚠️ "+((r&&r.error)||"ما زبط"))}).catch(()=>{})});
 document.addEventListener("click",e=>{if(e.target.id!=="kSplitG")return;const s=DB.settings;s.kSplit=s.kSplit===false;persist();renderKSet()});
 function ticketTxt(o,kind){const P=parseOrd(o);return (kind==="k"?`🍳 المطبخ — طلب #${o.id}\n${o.name} · استلام ${o.pick||""}\n\n`:`🧾 قهوتنا — سند طلب #${o.id}\n${o.name} · ${o.phone}\n\n`)+P.items.map(i=>`${i.q} × ${i.ar}`+(kind==="k"?"":` — $${(+i.p).toFixed(2)}`)+(i.note?`\n   📝 ${i.note}`:"")).join("\n")+(kind==="k"?(o.note?`\n📝 ${o.note}`:""):`\n\nالمجموع: $${(+P.total).toFixed(2)}`)}
 let PRO=null;
@@ -1819,7 +1819,7 @@ document.addEventListener("click",e=>{
   const pr=e.target.closest("[data-pr]");if(pr){const[id,k]=pr.dataset.pr.split(":");const o=OLIST.find(x=>String(x.id)===id)||DB.orders.find(x=>String(x.id)===id);if(o)openPrint(o,k);return}
   const s=e.target.closest("[data-os]");if(s){const[id,st]=s.dataset.os.split(":");
     if(st==="conf"){const o=DB.orders.find(o=>o.id==id);if(o&&oKind(o)==="self"){setOS(id,"conf");return}if(o)openEta(o);return}
-    if(st==="cancel"){const o=DB.orders.find(o=>o.id==id);if(o&&String(o.pos||"").startsWith("✓")&&!s.dataset.sure)toast("⚠️ هيدا الطلب نزل عالكاشير، لغيه كمان من الـ Soft Station")}
+    if(st==="cancel"){const o=DB.orders.find(o=>o.id==id);if(o&&String(o.pos||"").startsWith("✓")&&!s.dataset.sure)toast("⚠️ هيدا الطلب نزل عالـ POS، لغيه كمان من الـ Soft Station")}
     if(!confirmInline(s))return;setOS(id,st)}});
 // 🗑️ rows the owner (or a staff member he allows) removed from the tables — kept in the settings, the sheet keeps everything
 const HID=k=>new Set((DB.settings[k]||[]).map(String));
@@ -1860,7 +1860,7 @@ function renderOTab(ALL,live){const B=$("oTab");if(!B)return;const L=ALL.slice()
   const dl=canDel("ord");
   B.innerHTML=`<div class="otbar">${sdelBtn("ord")}${dl?`<button type="button" class="btn sm no" data-odelall>🗑️ امسح كل طلبيات هالنهار (${L.length})</button>`:""}</div><div class="pthead">${DTXT(ODAY)} · طلبيات: <b class="num">${L.length}</b> · 🥡 <b class="num">${L.filter(o=>oKind(o)!=="del").length}</b> · 🛵 <b class="num">${L.filter(o=>oKind(o)==="del").length}</b> · اتاخدوا/وصلوا: <b class="num">${n("done")}</b> · ملغية: <b class="num">${n("cancel")}</b>${n("new")?` · <span class="warn">ناطرين تأكيد: ${n("new")}</span>`:""} · المجموع: <b class="num">$${sum.toFixed(2)}</b></div>
   <div class="tscroll"><table class="ptab otab"><thead><tr><th>الساعة</th><th>الاسم</th><th>الحالة</th><th></th><th>المجموع</th><th>النوع</th><th>التلفون</th></tr></thead><tbody>${L.map(o=>{const d=new Date(o.at),k=oKind(o),act=live&&!["done","cancel"].includes(o.status);
-    return `<tr class="${o.status}"><td class="num">${hhmm(o.at)}</td><td>${esc(o.name)}</td><td><span class="st ${o.status}">${OSTK(o,o.status)}</span>${String(o.pos||"").startsWith("✓")?`<br><small class="posb ok">🧾 ${esc(String(o.pos).slice(1).trim())}</small>`:String(o.pos||"").startsWith("✗")?`<br><small class="posb bad">⚠️ الكاشير</small>`:""}</td>
+    return `<tr class="${o.status}"><td class="num">${hhmm(o.at)}</td><td>${esc(o.name)}</td><td><span class="st ${o.status}">${OSTK(o,o.status)}</span>${String(o.pos||"").startsWith("✓")?`<br><small class="posb ok">🧾 ${esc(String(o.pos).slice(1).trim())}</small>`:String(o.pos||"").startsWith("✗")?`<br><small class="posb bad">⚠️ الـ POS</small>`:""}</td>
       <td class="oacts"><button class="btn sm" data-pr="${o.id}:r" title="الفاتورة">🧾</button><button class="btn sm" data-wao="${o.id}" title="الفاتورة واتساب">📲</button>${dl?`<button class="btn sm odel" data-odel="${o.id}" title="امسحها من الجدول">🗑️</button>`:""}${act&&o.status==="new"?`<button class="btn sm ok" data-os="${o.id}:conf">✅ أكّد 📲</button><button class="btn sm ok" data-onw="${o.id}">✅ أكّد 🔕 بلا واتساب</button>`:""}${act?`<button class="btn sm no" data-os="${o.id}:cancel">إلغي</button>`:""}</td><td class="num">$${(+parseOrd(o).total||0).toFixed(2)}</td><td style="white-space:nowrap">${k==="del"?"🛵 دليفري":"🥡 تيك أواي"}</td><td class="num" dir="ltr">${esc(o.phone)}</td></tr>`}).join("")}</tbody></table></div>`}
 document.addEventListener("click",e=>{const one=e.target.closest("[data-odel]"),all=e.target.closest("[data-odelall]");if(!one&&!all)return;if(!canDel("ord"))return;
   if(!confirmInline(one||all,one?"🗑️ أكيد؟":"🗑️ أكيد؟ بيمسح الكل"))return;
