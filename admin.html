@@ -543,7 +543,8 @@ nav[role=tablist] .navrow [role=tab] .badge{transform:scale(.85)}
       <label>الاسم</label><input id="lgHName" maxlength="60" placeholder="مثلاً: جورج حدّاد">
       <label>سطر زغير (اختياري)</label><input id="lgHSub" maxlength="100" placeholder="ربح قهوة ع حسابنا ☕">
       <div class="row" style="gap:6px"><label style="flex:1">من<input type="date" id="lgHFrom"></label><label style="flex:1">لـ<input type="date" id="lgHTo"></label></div>
-      <label>إيمتى بيطلع؟</label><select id="lgHEvery"><option value="first">أوّل كبسة</option><option value="3">كل 3 كبسات</option><option value="all">كل كبسة</option></select></div></div>
+      <div class="resgate" style="margin:10px 0 6px"><div><b>👆 بيطلع لمّا الزبون يكبس على «It's time for A7WETNA»؟</b><span class="mut">كبسة بتطلّعو، وكبسة تانية بتخبّيه.</span></div><button type="button" class="gate" id="lgHTap"></button></div>
+      <label>إيمتى بيطلع بكبسة اللوجو؟</label><select id="lgHEvery"><option value="first">أوّل كبسة</option><option value="3">كل 3 كبسات</option><option value="all">كل كبسة</option></select></div></div>
   <div class="row lgsavebar"><span class="sp"></span><button type="button" class="btn pri" id="lgSave">💾 احفظ كل اللوجو</button></div>
 </section>
 
@@ -1873,7 +1874,7 @@ let PRMUS;function renderMus(){const M=$("prMus");if(!M)return;if(PRMUS===undefi
 // ☕ the tap on the logo: texts, order, the hint beside the clock and «بطل قهوتنا»
 let LGH=null,LGHS="";
 /* the big 💾 حفظ on top also saves an unsaved vote */
-document.addEventListener("click",e=>{if(!e.target.closest("#topSave"))return;if(typeof PVD!=="undefined"&&PVD&&PV&&String(PV.ar||"").trim()&&$("pvSave"))setTimeout(()=>$("pvSave").click(),300)},true);
+document.addEventListener("click",e=>{if(!e.target.closest("#topSave"))return;if(typeof PVD!=="undefined"&&PVD&&$("pvSave"))setTimeout(()=>$("pvSave").click(),300)},true);
 const FRAMEC=["#FFC93C","#FF6A1A","#2EC4B6","#FF4D7A","#9B8CFF","#7BE3A0","#4FC3F7","#F48FB1"];
 function frameColors(){document.querySelectorAll('section[id^="v-"]').forEach(sec=>sec.querySelectorAll(".pmcard").forEach((c,i)=>c.style.setProperty("--cc",FRAMEC[i%FRAMEC.length])))}
 
@@ -1914,15 +1915,16 @@ document.addEventListener("click",e=>{const h=e.target.closest(".pmcard>.pmt");i
 let LGC=null;/* colour of «اضغط على اللوجو»: cat = the colour of the category it passes, fix = one colour, off = hidden */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lgc]");if(!b)return;LGC=LGC||{color:"#FFC93C"};LGC.mode=b.dataset.lgc;renderLogo()});
 document.addEventListener("input",e=>{if(e.target.id==="lgCol"){LGC=LGC||{mode:"fix"};LGC.color=e.target.value;$("lgColPrev").style.color=LGC.color}});
-function renderLogo(){if(!$("lgCard"))return;const S=DB.settings,on=S.logoOn!==false;if(!LGH||LGHS!==JSON.stringify(S.logoHero||null)){LGHS=JSON.stringify(S.logoHero||null);LGH=Object.assign({on:false,img:"",ar:"",en:"",name:"",sub:"",from:"",to:"",every:"first"},S.logoHero||{})}const H=LGH;
+function renderLogo(){if(!$("lgCard"))return;const S=DB.settings,on=S.logoOn!==false;if(!LGH||LGHS!==JSON.stringify(S.logoHero||null)){LGHS=JSON.stringify(S.logoHero||null);LGH=Object.assign({on:false,img:"",ar:"",en:"",name:"",sub:"",from:"",to:"",every:"first",tap:true},S.logoHero||{})}const H=LGH;
   $("lgOn").textContent=on?"🟢 شغّالة":"⚪ مطفية";$("lgOn").classList.toggle("on",on);
   if(document.activeElement!==$("lgMsgs"))$("lgMsgs").value=(S.logoMsgs||[]).map(x=>x.en&&x.en!==x.ar?x.ar+" | "+x.en:x.ar).join("\n");
   document.querySelectorAll("[data-lgo]").forEach(b=>b.classList.toggle("on",b.dataset.lgo===(S.logoOrder==="rand"?"rand":"seq")));
   const hi=S.logoHint||{};if(document.activeElement!==$("lgHintAr"))$("lgHintAr").value=hi.ar||"";if(document.activeElement!==$("lgHintEn"))$("lgHintEn").value=hi.en||"";if(!LGC)LGC={mode:hi.mode||"cat",color:hi.color||"#FFC93C"};document.querySelectorAll("[data-lgc]").forEach(b=>b.classList.toggle("on",b.dataset.lgc===LGC.mode));$("lgColRow").style.display=LGC.mode==="fix"?"":"none";if(document.activeElement!==$("lgCol"))$("lgCol").value=LGC.color;$("lgColPrev").style.color=LGC.color;$("lgColPrev").textContent=$("lgHintAr").value.trim()||"اضغط على اللوجو";
-  $("lgHOn").textContent=H.on?"🟢 بيطلع":"⚪ مخبّى";$("lgHOn").classList.toggle("on",!!H.on);
+  $("lgHOn").textContent=H.on?"🟢 بيطلع":"⚪ مخبّى";$("lgHOn").classList.toggle("on",!!H.on);$("lgHTap").textContent=H.tap!==false?"🟢 إيه":"⚪ لأ";$("lgHTap").classList.toggle("on",H.tap!==false);
   $("lgHImg").innerHTML=H.img?`<img src="https://lh3.googleusercontent.com/d/${esc(H.img)}=w200" alt="">`:"📷";
   [["lgHAr","ar"],["lgHEn","en"],["lgHName","name"],["lgHSub","sub"],["lgHFrom","from"],["lgHTo","to"],["lgHEvery","every"]].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=H[k]||(k==="every"?"first":"")})}
 document.addEventListener("click",async e=>{const S=DB.settings;
+  if(e.target.closest("#lgHTap")&&LGH){LGH.tap=LGH.tap===false;renderLogo();return}
   if(e.target.closest("#lgOn")){S.logoOn=S.logoOn===false;persist();renderLogo();toast(S.logoOn!==false?"☕ الكبسة على اللوجو شغّالة":"⚪ مطفية");return}
   const o=e.target.closest("[data-lgo]");if(o){S.logoOrder=o.dataset.lgo;persist();renderLogo();return}
   if(e.target.closest("#lgHOn")){LGH.on=!LGH.on;renderLogo();return}
@@ -1955,7 +1957,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id==="pvFrom"||t.id
 document.addEventListener("change",async e=>{const t=e.target;if(t.dataset.pvimg===undefined||!t.files[0])return;if(!GA||!TOK){toast("بيشتغل بعد ما نطلّع");return}
   toast("📷 عم إرفع الصورة…");try{const b64=await shrinkImg(t.files[0]);const r=await call("adminPromoImg",TOK,b64,"image/jpeg");if(r&&r.id){PV.opts[+t.dataset.pvimg].img=r.id;PVD=true;renderVote();toast("📷 جاهزة، اكبس 💾 احفظ")}else toast((r&&r.error)||"ما زبطت")}catch(err){toast("ما زبط رفع الصورة")}});
 document.addEventListener("click",async e=>{if(!e.target.closest("#v-vote"))return;const P=PV||(PV=pvBlank());
-  if(e.target.closest("#pvOn")){P.on=!P.on;PVD=true;renderVote();/* switching on/off saves straight away, so the vote shows on the site */if(P.on&&(!String(P.ar||"").trim()||P.opts.filter(o=>String(o.ar||"").trim()).length<2)){toast("⚠️ اكتب السؤال وخيارين على الأقل، بعدين اكبس 💾 احفظ");return}setTimeout(()=>$("pvSave")&&$("pvSave").click(),50);return}
+  if(e.target.closest("#pvOn")){P.on=!P.on;PVD=true;renderVote();/* switching on/off saves straight away, so the vote shows on the site */setTimeout(()=>$("pvSave")&&$("pvSave").click(),50);return}
   if(e.target.closest("#pvShow")){P.show=P.show===false;PVD=true;renderVote();return}
   if(e.target.closest("#pvAdd")){if(P.opts.length>=12)return;P.opts.push({k:"",ar:"",en:"",img:""});PVD=true;renderVote();return}
   const d=e.target.closest("[data-pvdel]");if(d){P.opts.splice(+d.dataset.pvdel,1);PVD=true;renderVote();return}
