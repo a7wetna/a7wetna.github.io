@@ -322,6 +322,7 @@ nav[role=tablist] .ni{font-style:normal;margin-inline-end:5px}nav[role=tablist] 
  body:not(.staff) nav[role=tablist] button[data-v=sset],body.staff nav[role=tablist] button[data-v=set],body.staff:not(.p-ta) nav[role=tablist] button[data-v=ta],body.staff:not(.p-ta) nav[role=tablist] button[data-v=self],body.staff:not(.p-menu) nav[role=tablist] button[data-v=menu],body.staff nav[role=tablist] .owneronly{display:none!important}
 }
 nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl{display:inline}}
+.onsite .osdur{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.onsite .seg{display:flex;gap:6px;flex-wrap:wrap}.onsite .seg button{padding:7px 12px;border-radius:12px;border:1px solid #6b5638;background:#120e0a;color:#e9dcc3;font:inherit;font-weight:700;cursor:pointer}.onsite .seg button[aria-pressed=true]{background:#FFC93C;color:#1b1200;border-color:#FFC93C}.ossec{margin:8px 0}.ossec>b{display:block;margin:0 0 6px;color:#c9a86a}.osgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ost{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid #2f6b47;background:#0e1f15;color:#bff0d2;font:inherit;cursor:pointer;min-height:58px}.ost b{font-size:19px}.ost small{font-size:10.5px;opacity:.85;line-height:1.2;text-align:center}.ost.on{border-color:#e4572e;background:#2a120c;color:#ffcfc2;box-shadow:0 0 12px #e4572e44}.ost.sure{outline:2px solid #FFC93C}
 </style></head>
 <body>
 
@@ -352,8 +353,8 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
   <nav role="tablist">
    <div class="navrow">
     <button role="tab" data-v="res" aria-selected="true"><i class="ni">🗓️</i><b class="nt">حجز <span class="n2">طاولة</span></b><span class="badge num" id="bRes"></span></button>
-    <button role="tab" data-v="ta" aria-selected="false"><i class="ni">🥡</i><b class="nt">تيك أواي</b><span class="badge num" id="bTa"></span></button>
-    <button role="tab" data-v="self" aria-selected="false"><i class="ni">🪑</i><b class="nt"><span class="nl">اطلب </span>بنفسك</b><span class="badge num" id="bSelf"></span></button>
+    <button role="tab" data-v="ta" aria-selected="false"><i class="ni">🥡</i><b class="nt">اطلب <span class="n2">طلبيتك</span></b><span class="badge num" id="bTa"></span></button>
+    <button role="tab" data-v="self" aria-selected="false"><i class="ni">🪑</i><b class="nt">اطلب <span class="n2">بنفسك</span></b><span class="badge num" id="bSelf"></span></button>
     <button role="tab" data-v="day" aria-selected="false"><i class="ni">🧾</i><b class="nt">الفواتير</b></button>
     <button role="tab" data-v="menu" aria-selected="false"><i class="ni">📖</i><b class="nt">المنيو</b></button>
    </div>
@@ -361,7 +362,7 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
     <button role="tab" data-v="promo" aria-selected="false"><i class="ni">🔥</i><b class="nt">العروضات</b></button>
     <button role="tab" data-v="logo" aria-selected="false"><i class="ni">☕</i><b class="nt">اللوجو</b></button>
     <button role="tab" data-v="vote" aria-selected="false"><i class="ni">🗳️</i><b class="nt">التصويت</b></button>
-    <button role="tab" data-v="games" aria-selected="false"><i class="ni">🎮</i><b class="nt">الألعاب</b></button>
+    <button role="tab" data-v="games" aria-selected="false"><i class="ni">🎮</i><b class="nt">العب <span class="n2">معنا</span></b></button>
     <button role="tab" data-v="pos" aria-selected="false" class="owneronly"><i class="ni">🔌</i><b class="nt">POS</b></button>
     <button role="tab" data-v="sset" aria-selected="false"><i class="ni">⚙️</i><b class="nt">إعدادات</b></button>
     <button role="tab" data-v="set" aria-selected="false"><i class="ni">⚙️</i><b class="nt">إعدادات</b></button>
@@ -372,11 +373,15 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
 <main class="wrap">
 <!-- bookings -->
 <section id="v-res">
-  <div class="sspg owneronly" data-ss="p_res"><b>📄 صفحة «حجز طاولات» كلّها</b></div>
+  <div class="sspg owneronly" data-ss="p_res"><b>📄 صفحة «حجز طاولة» كلّها</b></div>
   <div id="overBox" class="overbox" hidden></div>
   <div class="resgate" data-ss="r_gate"><div><b>🌐 الحجز أونلاين</b><span class="mut">الزباين بيقدروا يحجزوا من الموقع؟</span></div><button type="button" id="resGate" class="gate"></button></div>
   <div class="secgate" id="secGate" data-ss="r_secs"></div>
   <div class="rqbox" data-ss="r_req"><h3 id="rqH" class="rqh">🙋 طلبات الحجز أونلاين <span class="badge num" id="rqN"></span></h3><div id="rqBody"></div></div>
+  <div class="onsite" data-ss="r_onsite"><h3>🪑 قاعدين بالمحل هلّق (On-site) <span class="badge num" id="osN"></span></h3>
+   <p class="mut" style="margin:0 0 8px">فات زبون وقعد؟ كبوس رقم الطاولة. أونلاين بتبيّن <b>محجوزة</b> وما حدا بيقدر يحجزها لحتّى يفلّوا. لمّا يفلّوا، كبوس عليها كمان مرّة.</p>
+   <div class="osdur"><span>قاعدين لـ:</span><div class="seg" id="osDur"><button type="button" data-h="1">ساعة</button><button type="button" data-h="2" aria-pressed="true">ساعتين</button><button type="button" data-h="3">3 ساعات</button><button type="button" data-h="0">لآخر النهار</button></div></div>
+   <div id="osSecs"></div><p class="mut" id="osNote" style="margin:6px 0 0"></p></div>
   <div class="resn" data-n="2">
   <section class="dayspane" data-ss="r_days"><div class="dayhead"><h3 class="ph" style="border:0;margin:0;padding:0">📅 حجوزات كل يوم بيومو</h3><span class="dayrng" id="dayRngBox" hidden><label>من <input type="date" id="dayFrom"></label><label>لـ <input type="date" id="dayTo"></label></span><button type="button" class="btn sm" id="dayView">📋 جدول</button></div><div class="days" id="dayNav"><button class="btn" id="dPrev" aria-label="النهار يلي قبل">→</button>
     <div class="d" id="dLbl"></div>
@@ -444,7 +449,7 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
   <p class="empty" id="ssetEmpty" hidden>ما في إعدادات مسموحلك فيها. إذا بدك شي، احكي صاحب المحل.</p>
 </section>
 <section id="v-ta" hidden>
-  <div class="sspg owneronly" data-ss="p_ta"><b>📄 صفحة «تيك أواي ودليفري» كلّها</b></div>
+  <div class="sspg owneronly" data-ss="p_ta"><b>📄 صفحة «اطلب طلبيتك» كلّها</b></div>
   <h3 data-ss="t_gate">⚡ الأزرار: تيك أواي ودليفري</h3>
   <div class="tadbox" data-ss="t_gate"><b class="tadh">🥡🛵 التيك أواي والدليفري</b><div class="resgate tagate"><div><b>🥡 التيك أواي</b><span class="mut taGateHint"></span></div><button type="button" class="gate taGate"></button></div><div class="resgate tagate"><div><b>🛵 الدليفري</b><span class="mut delGateHint"></span></div><button type="button" class="gate delGate"></button></div></div>
   <h3 data-ss="t_disc">🎁 الحسم</h3>
@@ -588,9 +593,9 @@ nav[role=tablist] .nl{display:none}@media(min-width:480px){nav[role=tablist] .nl
   <div id="dList" class="bills"></div>
 </section>
 <section id="v-games" hidden>
-  <div class="sspg owneronly" data-ss="p_games"><b>📄 صفحة «الألعاب» كلّها</b></div>
-  <h3>🎮 الألعاب</h3>
-  <div class="tadbox gmframe" data-ss="games"><div class="resgate tagate"><div><b id="gmCornT">🎮 زاوية الألعاب</b><span class="mut">بتشتغل بس جوّا المحل: لحالها للطاولة اللي عليها حساب مفتوح، أو بكود الطاولة.</span></div><button type="button" class="gate gmGate"></button></div></div>
+  <div class="sspg owneronly" data-ss="p_games"><b>📄 صفحة «العب معنا» كلّها</b></div>
+  <h3>🎮 العب معنا</h3>
+  <div class="tadbox gmframe" data-ss="games"><div class="resgate tagate"><div><b id="gmCornT">🎮 العب معنا</b><span class="mut">بتشتغل بس جوّا المحل: لحالها للطاولة اللي عليها حساب مفتوح، أو بكود الطاولة.</span></div><button type="button" class="gate gmGate"></button></div></div>
   <div class="tadbox gmframe" data-ss="gmsel"><b class="gmft" id="gmSelT">🕹️ شو الألعاب اللي بتطلع للزباين؟</b><small class="mut">اضغط على لعبة لتسكّرها أو تفتحها.</small><div class="gmoff"><div id="gmOff"></div></div></div>
   <div class="gmbox gmframe" data-ss="gcodes"><b class="gmft" id="gmCodeT">🔑 أكواد الألعاب للطاولات</b><small class="mut">كل طاولة إلها كود. بيضلّ شغّال طول ما الطاولة مفتوحة، وبس تسكّرها بيبطل يمشي. طاولات «اطلب بنفسك» بياخدوا كود لحالن.</small>
    <div class="gmnew"><input id="gmT" type="tel" inputmode="numeric" maxlength="3" placeholder="رقم الطاولة"><button type="button" class="btn sm pri" id="gmGo">🎮 أعطي كود</button></div>
@@ -887,7 +892,7 @@ const GA=(typeof google!=="undefined"&&google.script&&google.script.run)?google.
 let TOK=null,SNAP=null,syncT=0,syncing=0;
 const cp=o=>JSON.parse(JSON.stringify(o));
 const call=(fn,...args)=>new Promise((ok,no)=>GA.withSuccessHandler(ok).withFailureHandler(e=>{const m=String(e&&e.message||e);if(/LOGIN/.test(m)){try{sessionStorage.removeItem("a7w-tok");localStorage.removeItem("a7w-tok")}catch(_){}toast("انتهت الجلسة، فوت من جديد");setTimeout(()=>location.reload(),1500)}else toast("⚠️ ما انحفظ: "+m.slice(0,80));no(e)})[fn](...args));
-function fromServer(r){const base=seed();if(r&&Array.isArray(r.selfReqs))SRQ=r.selfReqs;if(r&&Array.isArray(r.selfTabs))STABS=r.selfTabs;GURL=r.url||"";IMGS=r.imgs||IMGS||{};
+function fromServer(r){const base=seed();if(r&&Array.isArray(r.selfReqs))SRQ=r.selfReqs;if(r&&Array.isArray(r.selfTabs))STABS=r.selfTabs;GURL=r.url||"";ONSITE=r.onsite||{};IMGS=r.imgs||IMGS||{};
   const s=Object.assign({},base.settings,r.settings||{});if(r.tgOn&&!s.tgToken)s.tgToken="…محفوظ";
   DB={pw:"",settings:s,menu:r.menu&&r.menu.length?r.menu:base.menu,bookings:r.bookings||[],orders:r.orders||[],users:r.users?{owner:{u:r.users.owner.u,pw:""},staff:(r.users.staff||[]).map(m=>({id:m.id,name:m.name||"",u:m.u,pw:"",has:true,perm:Object.assign({},SP0,m.perm||{})}))}:null};ME=r.me||null;SNAP=cp(DB)}
 function syncGA(){clearTimeout(syncT);syncT=setTimeout(async()=>{if(!SNAP||!TOK)return;syncing++;
@@ -925,7 +930,7 @@ setInterval(()=>{if(!GA||!TOK||syncing||pinging||$("app").hidden||document.hidde
 // two kinds of user: owner = everything; staff = bookings only (confirm / cancel / left), no settings, menu or take-away
 let ROLE="owner";
 // what the staff may do: the owner decides (settings → «شو بيقدر يعمل الموظف؟»); the server checks it too
-const SP=[["حجز طاولات",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي والدليفري أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
+const SP=[["حجز طاولة",[["confirm","✅ تأكيد طلبات الحجز"],["cancel","❌ إلغاء حجز (ورجّعو)"],["edit","✏️ تعديل الحجز (طاولة، ساعة، أشخاص…)"],["phone","☎ زيادة حجز تلفون"],["left","🚶 «فلّو هلّق» وتنبيه «خلص وقتها»"],["gate","🌐 يفتح ويسكّر الحجز والتيك أواي والدليفري أونلاين"],["secs","🏠 يفتح ويسكّر الصالات (التراس، الـ VIP…)"],["reports","📅 يشوف الحجوزات كل يوم بيومو، الأرشيف والملغية"]]],
   ["غير أقسام",[["ta","🥡 تاب التيك أواي (يشوف الطلبات ويغيّر حالتها)"],["menu","📖 تاب المنيو (بس يطفّي ويشغّل «متوفّر»)"]]]];
 const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,secs:false,reports:true,ta:true,menu:false};let ME=null;
 const perm=k=>ROLE==="owner"||!!Object.assign({},SP0,(ME&&ME.perm)||{})[k];
@@ -1121,7 +1126,7 @@ document.addEventListener("click",e=>{if(e.target.id==="gmGo"){const t=($("gmT")
   const x=e.target.closest("[data-gmx]");if(x){if(!confirmInline(x))return;call("adminGameClose",TOK,x.dataset.gmx).then(r=>{if(r&&r.ok){GMS=r.games||[];renderGm();toast("الكود تسكّر ✓")}}).catch(()=>toast("ما زبط، جرّب كمان مرّة"))}});
 function gmGateBtn(){const on=DB.settings.gamesOn!==false;document.querySelectorAll(".gmGate").forEach(g=>{g.className="gate gmGate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوحة<small>اضغط لتسكّرها</small>":"🔴 مسكّرة<small>اضغط لتفتحها</small>"})}
 function gateBtn(){taGateBtn();selfGateBtn();gmGateBtn();const on=DB.settings.resOpen,g=$("resGate");if(!g)return;g.className="gate "+(on?"on":"off");delete g.dataset.sure;g.innerHTML=on?"🟢 مفتوح<small>اضغط لتسكّرو</small>":"🔴 مسكّر<small>اضغط لتفتحو</small>"}
-// 🎁 the discounts live in their own tabs now (booking → «حجز طاولات», take-away → «تيك أواي»), each with its own save
+// 🎁 the discounts live in their own tabs now (booking → «حجز طاولة», take-away → «اطلب طلبيتك»), each with its own save
 let DISCED=false;
 function renderDiscs(force){const s=DB.settings;if(!$("rDiscSave"))return;
   const on=s.discOn!==false,g=$("sDiscOn");g.className="gate "+(on?"on":"off");g.innerHTML=on?"🟢 مفعّل<small>اضغط لتشيلو</small>":"🔴 مطفي<small>اضغط لتحطّو</small>";$("sDisc").classList.toggle("off",!on);
@@ -1245,7 +1250,7 @@ document.querySelectorAll(".delGate").forEach(b=>b.onclick=e=>{const g=e.current
 $("resGate").onclick=e=>{const g=e.currentTarget,s=DB.settings;if(s.resOpen&&!confirmInline(g))return;s.resOpen=!s.resOpen;persist();pills();toast(s.resOpen?"الحجز أونلاين انفتح ✓":"الحجز أونلاين تسكّر — الزباين ما بيقدروا يحجزوا من الموقع")};
 function pills(){const s=DB.settings;gateBtn();
   // 🟢 everything that can be open / closed, each with its name
-  const L=[["🗓️ الحجز",s.resOpen,"مفتوح","مسكّر"],["🥡 التيك أواي",s.taOpen,"مفتوح","مسكّر"],["🛵 الدليفري",s.delOpen!==false,"مفتوح","مسكّر"],["🪑 اطلب بنفسك",s.selfOpen===true,"مفتوح","مسكّر"],["🎮 الألعاب",s.gamesOn!==false,"مفتوحة","مسكّرة"]];
+  const L=[["🗓️ حجز طاولة",s.resOpen,"مفتوح","مسكّر"],["🥡 التيك أواي",s.taOpen,"مفتوح","مسكّر"],["🛵 الدليفري",s.delOpen!==false,"مفتوح","مسكّر"],["🪑 اطلب بنفسك",s.selfOpen===true,"مفتوح","مسكّر"],["🎮 العب معنا",s.gamesOn!==false,"مفتوح","مسكّر"]];
   if(ROLE!=="staff")L.push(["🔌 الـ POS",s.posOn===true,"شغّال","مطفّى"]);
   const hol=DB.settings.todayHoliday===ymd(new Date());
   $("livePills").innerHTML=L.map(([n,on,a,b],i)=>`<span class="pill ${on?"on":"off"}">${n}: ${on?a:b}${i===0&&hol?" · 🎉 عيد":""}</span>`).join("");
@@ -1579,7 +1584,24 @@ function renderReq(){const B=$("rqBody");if(!B)return;const t0=ymd(new Date()),B
       ${b.pay?`<span>💳 ${esc(b.pay)}</span>`:""}${b.notes?`<span class="full">📝 ${esc(b.notes)}</span>`:""}${b.at&&!isNaN(new Date(b.at))?`<span class="full mut">وصل الطلب: ${DTXT(ymd(new Date(b.at)))} · ${T12A(String(new Date(b.at).getHours())+":"+String(new Date(b.at).getMinutes()).padStart(2,"0"))}</span>`:""}
     </div></td></tr>`:"")}).join("")}</tbody></table><p class="mut" style="margin:6px 0 0">كبوس عالسطر لتشوف كل التفاصيل.</p>`}
 document.addEventListener("click",e=>{const r=e.target.closest("tr.rqrow");if(!r||e.target.closest("button,a"))return;RQOPEN=RQOPEN==r.dataset.rq?null:r.dataset.rq;renderReq()});
-function renderRes(){renderSecGate();mapApply();
+// 🪑 قاعدين بالمحل (on-site): the staff ticks the tables people sit at → online they show taken (server: ONSITE)
+let ONSITE={},OSH=2;
+const osHM=t=>{const d=new Date(t);return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
+function renderOnsite(){const B=$("osSecs");if(!B)return;const now=Date.now(),O=ONSITE||{};
+  Object.keys(O).forEach(k=>{if(O[k].until&&O[k].until<=now)delete O[k]});
+  const live=Object.keys(O).length;$("osN").textContent=live||"";
+  const all=Object.keys(SPOTS).map(Number).filter(n=>!SPOTS[n].off);
+  B.innerHTML=SECTIONS.filter(sec=>all.some(n=>SPOTS[n].sec===sec.id)).map(sec=>`<div class="ossec"><b>${esc(SEC_NAME[sec.id]||sec.name)}</b><div class="osgrid">${all.filter(n=>SPOTS[n].sec===sec.id).sort((a,b)=>a-b).map(n=>{const x=O[n];
+    return`<button type="button" class="ost${x?" on":""}" data-ost="${n}" title="${x?"قاعدين من "+osHM(x.at)+(x.by?" · "+esc(x.by):""):"فاضية"}"><b>${n}</b><small>${x?`🪑 <span dir="ltr">${osHM(x.at)}–${x.until?osHM(x.until):""}</span>${x.until?"":"آخر النهار"}`:"فاضية"}</small></button>`}).join("")}</div></div>`).join("");
+  $("osNote").textContent=live?`${live} طاولة قاعدين عليها هلّق: بتبيّن «محجوزة» عالموقع.`:"ما في حدا مسجّل قاعد هلّق."}
+$("osDur").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;OSH=+b.dataset.h;$("osDur").querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))};
+$("osSecs").onclick=e=>{const b=e.target.closest("[data-ost]");if(!b)return;const n=+b.dataset.ost,on=!!(ONSITE||{})[n];
+  if(on&&!confirmInline(b,"✓ فلّوا؟"))return;
+  const apply=O=>{ONSITE=O||{};renderOnsite();try{mapApply()}catch(_){}};
+  if(!GA){const O=Object.assign({},ONSITE);if(on)delete O[n];else O[n]={at:Date.now(),until:OSH?Date.now()+OSH*36e5:0,by:""};apply(O);toast(on?`✓ طاولة ${n} فضيت`:`🪑 طاولة ${n}: قاعدين`);return}
+  b.disabled=true;call("adminOnsite",TOK,on?{free:true,tables:[n]}:{tables:[n],hrs:OSH}).then(r=>{apply(r.onsite);toast(on?`✓ طاولة ${n} فضيت`:`🪑 طاولة ${n}: قاعدين، أونلاين محجوزة`)}).catch(()=>{b.disabled=false})};
+setInterval(()=>{if(document.querySelector("#v-res.on, #v-res:not([hidden])"))try{renderOnsite()}catch(_){}},60000);
+function renderRes(){renderSecGate();try{renderOnsite()}catch(_){}mapApply();
   const d=new Date(day+"T12:00"),today=ymd(new Date());
   const rel=day===today?"اليوم":day===addDays(today,1)?"بكرا":day===addDays(today,-1)?"مبارح":"";
   $("dLbl").innerHTML=`${esc(DTXT(day))}<small>${rel}${DB.settings.closedDays.includes(day)?" · النهار مسكّر":""}${(()=>{const s=DB.settings,wd=new Date(day+"T12:00").getDay(),h=(s.holidays||[]).includes(day)||s.todayHoliday===day||(s.weekendHoliday&&(wd===0||wd===6));return h?` · 🎉 عيد (الحجز من الموقع ${(s.rules||RULES0).holiday.min}+)`:""})()}</small>`;
@@ -1880,7 +1902,7 @@ document.addEventListener("click",e=>{if(!OED||!$("oeOv")||$("oeOv").hidden)retu
       window.open(`https://api.whatsapp.com/send?phone=${intl}&text=${encodeURIComponent(`مرحبا ${o.name} 👋\nعدّلنا طلبيتك من قهوتنا متل ما حكينا ✅\n\n${P.items.map(i=>`• ${i.q} × ${i.ar}`+(i.note?` (${i.note})`:"")).join("\n")}\n${waTot(P)}\n\nشكراً 🙏`)}`,"_blank")}}});
 // 🔥 offers (banner on the home page): picture, title, short line, where it goes, from … to
 let PROMOS=null,PRDIRTY=false;
-const PRGO=[["","— ما بياخد لمطرح —"],["book","🗓️ احجز طاولة"],["ta","🥡 تيك أواي ودليفري"],["self","🪑 اطلب بنفسك"],["games","🎮 الألعاب"]];
+const PRGO=[["","— ما بياخد لمطرح —"],["book","🗓️ احجز طاولة"],["ta","🥡 اطلب طلبيتك"],["self","🪑 اطلب بنفسك"],["games","🎮 الألعاب"]];
 const nowLocal=()=>{const d=new Date();return ymd(d)+"T"+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 function prState(p){const n=nowLocal();if(p.on===false)return["off","⏸️ مطفي"];if(p.from&&p.from>n)return["wait","⏳ بعدو ما بلّش"];if(p.to&&p.to<n)return["end","⌛ خلص"];return["live","🟢 طالع هلّق"]}
 let BNM,BSC=true;const BNH={photos:"✓ البانر عم يبرّم صور المطعم يلّي تحت.",offers:"✓ البانر عم يبرّم العروض الشغّالة هلّق.",text:"✓ البانر عم يبرّم الجمل يلّي بتكتبها تحت."};let BTX=[];
@@ -2114,7 +2136,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-wap]");if(
   const wt=e.target.closest("[data-wat]");if(wt){const t=STABS.find(x=>x.sid===wt.dataset.wat);if(t)waSend(billOf(tabOrders(t.sid),t.sid,t.tname||("طاولة "+t.table),"self"),wt);return}});
 // 📊 «اليومية»: every closed bill of one day, from where it came (booked table / take-away / delivery / «اطلب بنفسك»), totals per kind + all together
 let DDAY=ymd(new Date()),DFILT="",DOPEN="",DBILLS=[];
-const DSRC={res:["🗓️","حجز طاولات"],pick:["🥡","تيك أواي"],del:["🛵","دليفري"],self:["🪑","اطلب بنفسك"]};
+const DSRC={res:["🗓️","حجز طاولة"],pick:["🥡","تيك أواي"],del:["🛵","دليفري"],self:["🪑","اطلب بنفسك"]};
 const hm2m=t=>{const m=/(\d{1,2}):(\d{2})/.exec(String(t||""));return m?(+m[1])*60+(+m[2]):null};
 function dayBills(d){const L0=ordersOf(d);if(L0===null)return null;const OH=HID("ordHide"),BH=HID("bkHide"),L=L0.filter(o=>!OH.has(String(o.id))&&o.status!=="cancel"),out=[];
   L.filter(o=>oKind(o)!=="self").forEach(o=>{const F=bFin([o]);out.push({key:"o:"+o.id,src:oKind(o),no:"#"+o.id,name:o.name||"",kind:oKind(o),at:o.at,from:o.at,os:[o],total:F.gross,net:F.net,disc:F.disc,done:o.status==="done",st:o.status})});
@@ -2137,7 +2159,7 @@ function renderDay(){const today=ymd(new Date());$("dDayPick").value=DDAY;$("dDa
   DBILLS=B;const $$=v=>"$"+(+v).toFixed(2),net=b=>b.net,sum=a=>a.reduce((x,b)=>x+net(b),0),C=B.filter(b=>b.done),O=B.filter(b=>!b.done),by=(A,k)=>A.filter(b=>b.src===k);
   $("dSum").innerHTML=`<div class="g dsum">${["res","pick","del","self"].map(k=>`<div class="c"><small>${DSRC[k][0]} ${DSRC[k][1]} (${by(C,k).length})</small><b class="num">${$$(sum(by(C,k)))}</b></div>`).join("")}
     <div class="c big"><small>💰 التوتال كلّو · المسكّرة (${C.length} فاتورة)</small><b class="num">${$$(sum(C))}</b></div>${O.length?`<div class="c wait" style="grid-column:1/-1"><small>⏳ لسّا مفتوحة (${O.length}) · مش محسوبة بالتوتال</small><b class="num">${$$(sum(O))}</b></div>`:""}</div>`;
-  $("dFilt").innerHTML=[["","الكل"],["res","🗓️ حجز طاولات"],["pick","🥡 تيك أواي"],["del","🛵 دليفري"],["self","🪑 اطلب بنفسك"]].map(([k,l])=>`<button type="button" class="chip" data-df="${k}" aria-pressed="${DFILT===k}">${l}</button>`).join("");
+  $("dFilt").innerHTML=[["","الكل"],["res","🗓️ حجز طاولة"],["pick","🥡 تيك أواي"],["del","🛵 دليفري"],["self","🪑 اطلب بنفسك"]].map(([k,l])=>`<button type="button" class="chip" data-df="${k}" aria-pressed="${DFILT===k}">${l}</button>`).join("");
   const f=A=>DFILT?A.filter(b=>b.src===DFILT):A,VC=f(C),VO=f(O),dl=canDel("inv");
   $("dList").innerHTML=`<div class="otbar">${sdelBtn("inv")}<button type="button" class="btn sm pri" id="dPrint">📄 حوّل النهار كلّو لـ PDF / اطبعو</button></div>
     <div class="dcols"><div class="dcol"><h4 class="dch ok">✅ الفواتير المسكّرة <span class="num">(${VC.length}) · ${$$(sum(VC))}</span>${dl&&VC.length?`<button type="button" class="btn sm no" data-dxall="c">🗑️ امسح الكل</button>`:""}</h4>${invTable(VC,true,dl)}</div>
@@ -2331,7 +2353,7 @@ function copyTxt(t){const ok=()=>toast("انسخ اللينك ✓");if(navigator
 const PUB="https://a7wetna.com";   // our own page: logo when shared, works on phones with 2 Google accounts
 function renderLinks(){if(!$("lnkRows"))return;const alt=(DB.settings.linkAlt||"").trim(),res=PUB+"/book",ta=PUB+"/ta";
   const row=(t,u)=>`<div class="lnkrow"><b>${t}</b>${u?`<code>${esc(u)}</code>`:`<span class="mut" style="flex:1">رح يطلع بعد الربط على Google</span>`}${u?`<button class="btn sm" type="button" data-copy="${esc(u)}">📋 نسخ</button>`:""}</div>`;
-  $("lnkRows").innerHTML=(alt?row("🌐 الدومين",alt):"")+row("🏠 الصفحة الرئيسية",PUB)+row("🪑 حجز طاولات",res)+row("🥡 تيك أواي",ta)+row("👑 الأدمن",PUB+"/admin")+(GURL?`<details style="margin-top:6px"><summary class="mut" style="cursor:pointer;font-size:12.5px">لينكات Google (احتياط)</summary>${row("حجز",GURL+"?p=res")}${row("أدمن",GURL+"?page=admin")}</details>`:"");
+  $("lnkRows").innerHTML=(alt?row("🌐 الدومين",alt):"")+row("🏠 الصفحة الرئيسية",PUB)+row("🗓️ حجز طاولة",res)+row("🥡 اطلب طلبيتك",ta)+row("👑 الأدمن",PUB+"/admin")+(GURL?`<details style="margin-top:6px"><summary class="mut" style="cursor:pointer;font-size:12.5px">لينكات Google (احتياط)</summary>${row("حجز",GURL+"?p=res")}${row("أدمن",GURL+"?page=admin")}</details>`:"");
   if(document.activeElement!==$("lnkAlt"))$("lnkAlt").value=alt;
   const u=res||"https://example.com/qahwetna?p=res",draw=()=>{const F=getComputedStyle(document.body).fontFamily;const a=document.createElement("canvas");const w=String(DB.settings.wa||"").replace(/\D/g,"");let ph=w.replace(/^961/,"");if(ph.length===7)ph="0"+ph;ph=ph.length===8?ph.replace(/(\d{2})(\d{3})(\d{3})/,"$1 $2 $3"):ph;QR.poster(a,u,qrLogo,{font:F,phone:ph});$("qrImg").src=a.toDataURL("image/png");
     const b=document.createElement("canvas");QR.draw(b,u,qrLogo,1024);$("qrImg").dataset.plain=b.toDataURL("image/png")};
@@ -2353,7 +2375,7 @@ function renderMenu(){
       <button class="btn sm" data-cres="${ci}" type="button">${offRes===c.items.length?"رجّع الكل لحجز الطاولات":"شيل الكل من حجز الطاولات"}</button><button class="btn sm" data-cta="${ci}" type="button">${offTa===c.items.length?"رجّع الكل للتيك أواي":"شيل الكل من التيك أواي"}</button><button class="btn sm" data-cav="${ci}" type="button">${offAv===c.items.length?"رجّع الكل متوفّر":"شيل الكل متوفّر"}</button></summary>
       ${rows.map(([it,ii])=>`<div class="it ${it.av?"":"off"}"><div><div class="a">${esc(it.ar)}</div><div class="e">${esc(it.en)}</div></div>
         <input class="pr" inputmode="decimal" value="${it.p}" data-pr="${ci}:${ii}" aria-label="سعر ${esc(it.ar)} بالدولار">
-        <button class="tg res" role="switch" aria-checked="${it.res}" data-tg="${ci}:${ii}:res"><span class="sw"></span>حجز طاولات</button>
+        <button class="tg res" role="switch" aria-checked="${it.res}" data-tg="${ci}:${ii}:res"><span class="sw"></span>حجز طاولة</button>
         <button class="tg ta" role="switch" aria-checked="${it.ta}" data-tg="${ci}:${ii}:ta"><span class="sw"></span>تيك أواي</button>
         <button class="tg av" role="switch" aria-checked="${it.av}" data-tg="${ci}:${ii}:av"><span class="sw"></span>متوفّر</button>${(()=>{const id=(IMGS||{})[String(it.en).toLowerCase().trim()];return `<span class="picw">${id?`<img class="pth" src="https://lh3.googleusercontent.com/d/${id}=w160" alt="" data-pview="${id}"><button type="button" class="btn sm" data-pdel="${esc(it.en)}">✕</button>`:""}<label class="btn sm picup">📷${id?" غيّر":" صورة"}<input type="file" accept="image/*" hidden data-pup="${esc(it.en)}"></label></span>`})()}</div>`).join("")}
     </details>`}).join("")||`<p class="empty">ما في شي بهالاسم.</p>`;
@@ -2480,9 +2502,9 @@ document.addEventListener("click",e=>{const h=e.target.closest("[data-fold]");if
 document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("[data-fold]");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
 function moveOrd(){const self=view==="self";const a=$(self?"selfSumSlot":"taSumSlot"),b=$(self?"selfListSlot":"taListSlot");if(a&&$("oSumGrp").parentNode!==a)a.append($("oSumGrp"));if(b&&$("oListGrp").parentNode!==b)b.append($("oListGrp"));const c=$(self?"selfBillSlot":"taBillSlot");if(c&&$("oBillGrp").parentNode!==c)c.append($("oBillGrp"))}
 /* 👁️ the owner decides, section by section, what the staff admin sees — a small «الموظف بيشوفها» button on each one */
-const SSN=[["p_res","📄 صفحة حجز طاولات"],["p_ta","📄 صفحة تيك أواي"],["p_self","📄 صفحة اطلب بنفسك"],["p_games","📄 صفحة الألعاب"],["p_day","📄 صفحة الفواتير"],["p_promo","📄 صفحة العروضات"],["pm_scroll","↔️ تحريك البانر بالإصبع"],["p_logo","📄 صفحة «اللوجو» (الكبسة + بطل قهوتنا)"],["p_vote","📄 صفحة «التصويت» (السؤال، المصوّتين، السحب)"],["lg_hint","☕ «اضغط على اللوجو»: الكلمة واللون"],["lg_hero","☕ بطل قهوتنا"],["p_menu","📄 صفحة المنيو"],["r_req","🙋 طلبات الحجز أونلاين"],["r_gate","🌐 الحجز أونلاين"],["r_secs","الأقسام"],["r_days","📅 حجوزات كل يوم"],["r_daydet","📋 جدول حجوزات النهار (لمّا تكبس عالنهار)"],["r_dayact","✏️ عدّل / ❌ إلغي / ✅ أكّد بجدول النهار"],["r_live","🔴 الخريطة لايف + الصالات"],["r_maptip","📞 تلفون الزبون بكرت الطاولة عالخريطة"],["r_map","🗺️ الطاولات"],["r_list","📋 الحجوزات"],["r_rep","📋 تقرير النهار"],["r_up","📅 الحجوزات الجاية"],["r_arc","🗂 الأرشيف"],["r_cxl","🚫 الملغية"],["r_disc","🎁 حسم الحجز أونلاين"],
+const SSN=[["p_res","📄 صفحة «حجز طاولة»"],["p_ta","📄 صفحة «اطلب طلبيتك»"],["p_self","📄 صفحة «اطلب بنفسك»"],["p_games","📄 صفحة «العب معنا»"],["p_day","📄 صفحة الفواتير"],["p_promo","📄 صفحة العروضات"],["pm_scroll","↔️ تحريك البانر بالإصبع"],["p_logo","📄 صفحة «اللوجو» (الكبسة + بطل قهوتنا)"],["p_vote","📄 صفحة «التصويت» (السؤال، المصوّتين، السحب)"],["lg_hint","☕ «اضغط على اللوجو»: الكلمة واللون"],["lg_hero","☕ بطل قهوتنا"],["p_menu","📄 صفحة المنيو"],["r_req","🙋 طلبات الحجز أونلاين"],["r_onsite","🪑 قاعدين بالمحل (On-site)"],["r_gate","🌐 الحجز أونلاين"],["r_secs","الأقسام"],["r_days","📅 حجوزات كل يوم"],["r_daydet","📋 جدول حجوزات النهار (لمّا تكبس عالنهار)"],["r_dayact","✏️ عدّل / ❌ إلغي / ✅ أكّد بجدول النهار"],["r_live","🔴 الخريطة لايف + الصالات"],["r_maptip","📞 تلفون الزبون بكرت الطاولة عالخريطة"],["r_map","🗺️ الطاولات"],["r_list","📋 الحجوزات"],["r_rep","📋 تقرير النهار"],["r_up","📅 الحجوزات الجاية"],["r_arc","🗂 الأرشيف"],["r_cxl","🚫 الملغية"],["r_disc","🎁 حسم الحجز أونلاين"],
   ["t_gate","⚡ أزرار التيك أواي"],["t_tab","📋 جدول طلبات النهار"],["t_disc","🎁 حسم التيك أواي"],["t_sum","📊 حساب النهار"],["t_bills","🧾 الفواتير المسكّرة"],["t_list","🥡🛵 الطلبات"],
-  ["sr","🙋 طاولات بدّا موافقة لتطلب أوردر"],["st","🧾 الطاولات المفتوحة"],["gate","⚡ تشغيل وتسكير"],["games","🎮 زاوية الألعاب"],["gmsel","🕹️ شو الألعاب للزباين"],["gcodes","🎮 أكواد الألعاب"],["rst","🧹 فضّي كل الطاولات"],["out","⏱️ عدّاد بعد الطلبية"],["sh","🗂️ الأرشيف"],["disc","🎁 الحسم"],["sum","📊 حساب النهار"],["bills","🧾 الفواتير المسكّرة"],["list","🪑 الطلبات"]];
+  ["sr","🙋 طاولات بدّا موافقة لتطلب أوردر"],["st","🧾 الطاولات المفتوحة"],["gate","⚡ تشغيل وتسكير"],["games","🎮 العب معنا"],["gmsel","🕹️ شو الألعاب للزباين"],["gcodes","🎮 أكواد الألعاب"],["rst","🧹 فضّي كل الطاولات"],["out","⏱️ عدّاد بعد الطلبية"],["sh","🗂️ الأرشيف"],["disc","🎁 الحسم"],["sum","📊 حساب النهار"],["bills","🧾 الفواتير المسكّرة"],["list","🪑 الطلبات"]];
 const SSOFF=new Set(["p_vote","p_logo","lg_hint","lg_hero","pm_scroll","t_disc","r_disc","p_day","p_promo","t_bills","bills","p_games","gmsel","gate","games","gcodes","rst","out","sh","disc","sum","list"]);   // «اطلب بنفسك»: by default the staff sees only the requests + the open tables
 const ssHas=(m,k)=>{const P=(m&&m.perm)||{};if(k==="p_menu")return !!Object.assign({},SP0,P).menu;const v=P.vis||{};if(k in v)return !!v[k];if(Array.isArray(P.ss)&&!k.includes("_"))return P.ss.includes(k);return !SSOFF.has(k)};
 function ssApply(){setTimeout(()=>{try{renumFrames()}catch(e){}},0);const st=ROLE==="staff",has=k=>!st||ssHas(ME,k);document.body.classList.toggle("nss-gate",!has("gate"));document.body.classList.toggle("nss-games",!has("games"));document.body.classList.toggle("nss-rdayact",!has("r_dayact"));

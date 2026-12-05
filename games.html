@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>قهوتنا — زاوية الألعاب</title><meta name="robots" content="noindex">
+<title>قهوتنا — العب معنا</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +117,7 @@ function creds_old(){const c=[];const g=(k,s)=>{try{return JSON.parse((s?session
 let UNL=null;
 async function verify(list){for(const c of list){try{const r=await call("gameCheck",{table:c.table||QT,code:c.code||"",token:c.token||""});if(r&&r.ok){UNL={table:r.table||c.table||"",code:c.code||"",token:c.token||"",by:r.by,day:DAY,off:r.off||[]};return true}if(r&&r.error==="off")return "off"}catch(e){}}return false}
 function lock(state){UNL=null;try{localStorage.removeItem("a7w-game")}catch(e){}$("play").hidden=true;const L=$("lock");L.hidden=false;
-  if(state==="off"){L.innerHTML=`<div class="ic">🎮</div><b>${E("زاوية الألعاب مسكّرة هلّق","The games corner is closed right now")}</b><p>${E("رجعوا جرّبوا بعدين 🌷","Please try again later 🌷")}</p>`;return}
+  if(state==="off"){L.innerHTML=`<div class="ic">🎮</div><b>${E("«العب معنا» مسكّر هلّق","«Play with us» is closed right now")}</b><p>${E("رجعوا جرّبوا بعدين 🌷","Please try again later 🌷")}</p>`;return}
   if(state==="wait"){L.innerHTML=`<div class="ic">⏳</div><b>${E("لحظة…","One moment…")}</b>`;return}
   L.innerHTML=`<div class="ic">🎮</div><b>${E("الألعاب بس جوّا قهوتنا","Games are for our guests inside A7wetna")}</b><p>${E("اكتب كود الألعاب تبع طاولتك، بيعطيك ياه الماتر","Enter your table’s games code from your waiter")}.</p>
   <div class="row"><input id="gc" type="tel" inputmode="numeric" maxlength="4" placeholder="• • • •" autocomplete="off"><button class="btn" id="go">${E("يلا نلعب","Let’s play")}</button></div><p class="err" id="ge"></p>
@@ -510,7 +510,7 @@ let QS2=null;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b){const S=QS2;if(S.ans>=0)return;S.ans=+b.dataset.q;if(S.q[S.i].o[S.ans]===S.q[S.i].q[2])S.ok++;qz();setTimeout(()=>{S.i++;S.ans=-1;if(CUR==="qz")qz()},1100);return}
   if(e.target.id==="qzA"){qzNew();qz()}});
 
-function texts(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="en"?"ltr":"rtl";$("lang").textContent=LANG==="en"?"ع":"EN";$("ttl").textContent=E("🎮 زاوية الألعاب","🎮 Games Corner");$("ttlS").textContent=E("تسلّوا وإنتو ناطرين أكلكن","Have fun while your food is on its way")}
+function texts(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="en"?"ltr":"rtl";$("lang").textContent=LANG==="en"?"ع":"EN";$("ttl").textContent=E("🎮 العب معنا","🎮 Play with us");$("ttlS").textContent=E("تسلّوا وإنتو ناطرين أكلكن","Have fun while your food is on its way")}
 $("lang").onclick=()=>{LANG=LANG==="en"?"ar":"en";try{localStorage.setItem("a7w-lang",LANG)}catch(e){}texts();if(UNL)open();else lock()};
 texts();lock("wait");
 try{localStorage.removeItem("a7w-game")}catch(e){}
