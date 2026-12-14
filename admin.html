@@ -373,6 +373,40 @@ body.acc #accList.focus>.acci.open>button.acch{border-bottom:4px solid #F29E00!i
 #accList.focus .accback{display:block}
 
 
+
+/* ☀️ white view v2: one row of numbered tabs on top (scroll left/right); inside a tab every frame is one row with its own black outline, tap → it opens */
+nav[role=tablist] [role=tab] .tn{display:none}
+body.acc .navbar{display:block!important;background:#fff!important;border-bottom:1px solid #e6dccd;box-shadow:0 3px 10px #0000000f}
+body.acc #accList{display:none!important}
+body.acc nav[role=tablist]{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;justify-content:flex-start!important;gap:8px!important;padding:8px 10px 10px!important;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+body.acc nav[role=tablist]::-webkit-scrollbar{display:none}
+body.acc nav[role=tablist] .navrow{display:contents!important}
+body.acc nav[role=tablist] [role=tab]{flex:0 0 auto!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:78px;padding:8px 10px 7px!important;border-radius:14px!important;border:1.5px solid #e2cf9f!important;background:#fff!important;color:#2a1d12!important;scroll-snap-align:center;position:relative}
+body.acc nav[role=tablist] [role=tab] .ni{font-size:20px;margin:0}
+body.acc nav[role=tablist] [role=tab] .nt{font-size:12.5px;white-space:nowrap;font-weight:800}
+body.acc nav[role=tablist] [role=tab] .n2{display:inline!important}
+body.acc nav[role=tablist] [role=tab][aria-selected=true]{background:#FFC93C!important;border-color:#e0a400!important;color:#1C0F0A!important;box-shadow:0 3px 10px #ffc93c66}
+body.acc nav[role=tablist] [role=tab] .tn{display:block;position:absolute;top:3px;inset-inline-start:5px;min-width:16px;height:16px;border-radius:8px;background:#1C0F0A;color:#FFC93C;font:800 10px/16px system-ui;text-align:center;padding:0 3px}
+body.acc nav[role=tablist] [role=tab] .badge{position:absolute;top:2px;inset-inline-end:4px;transform:scale(.8);margin:0}
+/* every frame inside a tab: its own black outline */
+body.acc .pmcard,body.acc .sspg{border:2.5px solid #1C0F0A!important;border-radius:18px!important;margin:0 0 14px!important}
+body.acc .pmcard.shut{border-width:2px!important}
+body.acc nav[role=tablist]{flex-direction:row!important;grid-template-columns:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+body.acc nav[role=tablist] [role=tab]{width:auto!important;max-width:none!important;flex-basis:auto!important}
+/* inside a tab: every frame = one row; tap the row → it opens under it */
+body.acc .pmcard{margin:0 0 8px!important;border-width:2px!important;border-radius:14px!important;padding:0!important}
+body.acc .pmcard>.pmt,body.acc .pmcard>.afh{min-height:0!important;padding:10px 12px!important;display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
+body.acc .pmcard>.pmt>h3{margin:0!important;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px!important;line-height:1.3!important}
+body.acc .pmcard .pmn{width:28px!important;height:28px!important;min-width:28px!important;font-size:14px!important}
+body.acc .pmcard>.pmt .sseye{flex:none;width:36px!important;height:30px;overflow:hidden!important;white-space:nowrap!important;padding:0 0 0 0!important;text-indent:0;font-size:15px!important;border-radius:999px!important;text-align:center;line-height:30px!important;direction:rtl;text-align:right!important;padding-right:7px!important}
+body.acc .pmcard:not(.shut){border-width:3px!important}
+body.acc .pmcard:not(.shut)>.pmt,body.acc .pmcard:not(.shut)>.afh{background:#fff4d6;border-bottom:2px solid #1C0F0A}
+body.acc .pmcard:not(.shut)>:not(.pmt):not(.afh){padding-left:12px;padding-right:12px}
+body.acc .sspg{padding:8px 12px!important;margin-bottom:10px!important}
+body.acc .pmcard>.pmt::after{flex:none}
+body.acc .pmhead{background:#fff8e6!important;border:2.5px solid #1C0F0A!important;border-radius:18px!important;box-shadow:none!important}
+body.acc .pmhead *{color:#3a2414!important;text-shadow:none!important;filter:none!important}
+body.acc .pmcard>.pmt>h3{color:inherit}
 </style></head>
 <body>
 
@@ -1058,7 +1092,8 @@ document.querySelectorAll("nav [role=tab]").forEach(b=>b.onclick=()=>{if(!pageOk
 const ACCV=["res","ta","self","day","menu","promo","logo","vote","games","pos","sset","set"];
 function accOn(){return document.body.classList.contains("acc")}
 function accTabs(){return[...document.querySelectorAll("nav[role=tablist] [role=tab]")].filter(b=>getComputedStyle(b).display!=="none")}
-function accBuild(){const L=$("accList");if(!L||!accOn())return;const tabs=accTabs(),have=[...L.querySelectorAll(".acci")].map(x=>x.dataset.v).join(","),want=tabs.map(b=>b.dataset.v).join(",");
+function tabNums(){const t=[...document.querySelectorAll("nav[role=tablist] [role=tab]")].filter(b=>getComputedStyle(b).display!=="none");t.forEach((b,i)=>{let s=b.querySelector(".tn");if(!s){s=document.createElement("span");s.className="tn";b.appendChild(s)}s.textContent=i+1})}
+function accBuild(){tabNums();return;const L=$("accList");if(!L||!accOn())return;const tabs=accTabs(),have=[...L.querySelectorAll(".acci")].map(x=>x.dataset.v).join(","),want=tabs.map(b=>b.dataset.v).join(",");
   if(have!==want){ACCV.forEach(v=>{const sec=$("v-"+v);if(sec&&sec.closest("#accList")){L.after(sec);sec.hidden=true}});
     L.innerHTML=`<button type="button" class="accback">↩︎ رجوع لكل الكبسات</button>`+tabs.map((b,i)=>`<div class="acci" data-v="${b.dataset.v}"><button type="button" class="acch" aria-expanded="false"><span class="accn">${i+1}</span><i class="acci-e">${(b.querySelector(".ni")||{}).textContent||""}</i><span class="acct">${(b.querySelector(".nt")||b).textContent.replace(/\s+/g," ").trim()}</span><span class="accb"></span></button><div class="accbody" hidden></div></div>`).join("")}
   tabs.forEach(b=>{const it=L.querySelector(`.acci[data-v="${b.dataset.v}"] .accb`);const bd=b.querySelector(".badge");if(it)it.textContent=bd&&getComputedStyle(bd).display!=="none"?bd.textContent.trim():""})}
@@ -1069,7 +1104,7 @@ function accOpen(v){const L=$("accList"),it=L.querySelector(`.acci[data-v="${v}"
   setTimeout(()=>{const y=it.getBoundingClientRect().top+scrollY-(document.querySelector(".top")?document.querySelector(".top").offsetHeight*0:0)-8;scrollTo({top:y,behavior:"smooth"})},60)}
 function setVMode(acc){document.body.classList.toggle("acc",acc);try{localStorage.setItem("a7w-view",acc?"new":"old")}catch(_){}
   $("vMode").textContent=acc?"🌙 أسود":"☀️ أبيض";const L=$("accList");L.hidden=!acc;L.classList.remove("focus");
-  if(acc){L.innerHTML="";accBuild();ACCV.forEach(v=>{const x=$("v-"+v);if(x)x.hidden=true})}
+  if(acc){L.innerHTML="";ACCV.forEach(v=>{const x=$("v-"+v);if(x)x.hidden=v!==view});tabNums()}
   else{ACCV.forEach(v=>{const sec=$("v-"+v);if(sec&&sec.closest("#accList"))L.after(sec)});
     const main=L.parentElement;ACCV.slice().reverse().forEach(v=>{const x=$("v-"+v);if(x&&x.parentElement===main)main.appendChild(x)});
     L.innerHTML="";ACCV.forEach(v=>{const x=$("v-"+v);if(x)x.hidden=v!==view});document.querySelectorAll("nav [role=tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===view)))}
