@@ -404,6 +404,8 @@ body.acc .pmcard:not(.shut)>.pmt,body.acc .pmcard:not(.shut)>.afh{background:#ff
 body.acc .pmcard:not(.shut)>:not(.pmt):not(.afh){padding-left:12px;padding-right:12px}
 body.acc .sspg{padding:8px 12px!important;margin-bottom:10px!important}
 body.acc .pmcard>.pmt::after{flex:none}
+body.acc .pmcard>.pmt .sseye{align-self:center!important;margin:0!important}
+body.acc .pmcard>.pmt::after{order:-9;margin:0 0 0 2px!important;font-size:18px}
 body.acc .pmhead{background:#fff8e6!important;border:2.5px solid #1C0F0A!important;border-radius:18px!important;box-shadow:none!important}
 body.acc .pmhead *{color:#3a2414!important;text-shadow:none!important;filter:none!important}
 body.acc .pmcard>.pmt>h3{color:inherit}
@@ -1021,7 +1023,7 @@ const SP0={confirm:true,cancel:true,edit:true,phone:true,left:true,gate:true,sec
 const perm=k=>ROLE==="owner"||!!Object.assign({},SP0,(ME&&ME.perm)||{})[k];
 function applyPerms(){const st=ROLE==="staff";Object.keys(SP0).forEach(k=>{document.body.classList.toggle("np-"+k,st&&!perm(k));document.body.classList.toggle("p-"+k,st&&perm(k))});
   ["res","ta","self","games","day","promo","logo","vote"].forEach(v=>document.body.classList.toggle("nsp-"+v,st&&!ssHas(ME,"p_"+v)));
-  if(!pageOk(view)){view=["res","ta","self","games","menu","pos","sset","set"].find(pageOk)||"res";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===view)))}}
+  if(!pageOk(view)){view=["res","ta","self","games","menu","pos","sset","set"].find(pageOk)||"res";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===view)))}try{tabNums()}catch(_){}}
 // which pages this login may open: the owner everything but the staff settings; the staff what the owner gave him (permissions + 👁️ page switches)
 function pageOk(v){if(ROLE!=="staff")return v!=="sset";if(v==="set"||v==="pos")return false;if(v==="sset")return true;if(v==="menu")return perm("menu");
   if(v==="ta"||v==="self"||v==="games"||v==="day")return perm("ta")&&ssHas(ME,"p_"+v);return ssHas(ME,"p_"+v)}
@@ -1092,7 +1094,7 @@ document.querySelectorAll("nav [role=tab]").forEach(b=>b.onclick=()=>{if(!pageOk
 const ACCV=["res","ta","self","day","menu","promo","logo","vote","games","pos","sset","set"];
 function accOn(){return document.body.classList.contains("acc")}
 function accTabs(){return[...document.querySelectorAll("nav[role=tablist] [role=tab]")].filter(b=>getComputedStyle(b).display!=="none")}
-function tabNums(){const t=[...document.querySelectorAll("nav[role=tablist] [role=tab]")].filter(b=>getComputedStyle(b).display!=="none");t.forEach((b,i)=>{let s=b.querySelector(".tn");if(!s){s=document.createElement("span");s.className="tn";b.appendChild(s)}s.textContent=i+1})}
+function tabNums(){document.querySelectorAll("nav[role=tablist] [role=tab]").forEach(b=>{try{if(pageOk(b.dataset.v))b.style.removeProperty("display");else b.style.setProperty("display","none","important")}catch(_){}});const t=[...document.querySelectorAll("nav[role=tablist] [role=tab]")].filter(b=>getComputedStyle(b).display!=="none");t.forEach((b,i)=>{let s=b.querySelector(".tn");if(!s){s=document.createElement("span");s.className="tn";b.appendChild(s)}s.textContent=i+1})}
 function accBuild(){tabNums();return;const L=$("accList");if(!L||!accOn())return;const tabs=accTabs(),have=[...L.querySelectorAll(".acci")].map(x=>x.dataset.v).join(","),want=tabs.map(b=>b.dataset.v).join(",");
   if(have!==want){ACCV.forEach(v=>{const sec=$("v-"+v);if(sec&&sec.closest("#accList")){L.after(sec);sec.hidden=true}});
     L.innerHTML=`<button type="button" class="accback">↩︎ رجوع لكل الكبسات</button>`+tabs.map((b,i)=>`<div class="acci" data-v="${b.dataset.v}"><button type="button" class="acch" aria-expanded="false"><span class="accn">${i+1}</span><i class="acci-e">${(b.querySelector(".ni")||{}).textContent||""}</i><span class="acct">${(b.querySelector(".nt")||b).textContent.replace(/\s+/g," ").trim()}</span><span class="accb"></span></button><div class="accbody" hidden></div></div>`).join("")}
