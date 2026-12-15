@@ -405,6 +405,7 @@ body.acc .pmcard:not(.shut)>:not(.pmt):not(.afh){padding-left:12px;padding-right
 body.acc .sspg{padding:8px 12px!important;margin-bottom:10px!important}
 body.acc .pmcard>.pmt::after{flex:none}
 body.acc .pmcard>.pmt .sseye{align-self:center!important;margin:0!important}
+body.acc input,body.acc select,body.acc textarea{color-scheme:light}
 body.acc .pmcard>.pmt::after{order:-9;margin:0 0 0 2px!important;font-size:18px}
 body.acc .pmhead{background:#fff8e6!important;border:2.5px solid #1C0F0A!important;border-radius:18px!important;box-shadow:none!important}
 body.acc .pmhead *{color:#3a2414!important;text-shadow:none!important;filter:none!important}
@@ -1115,7 +1116,12 @@ $("vMode").onclick=()=>setVMode(!accOn());
 $("accList").addEventListener("click",e=>{if(e.target.closest(".accback")){const o=$("accList").querySelector(".acci.open");if(o)accOpen(o.dataset.v);return}const h=e.target.closest(".acch");if(!h)return;accOpen(h.parentElement.dataset.v)});
 // light text that was made for the black page → darker on white (only in the new view)
 const lumC=c=>{const m=String(c).match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);return m?{L:(+m[1]*0.3+ +m[2]*0.59+ +m[3]*0.11),a:m[4]===undefined?1:+m[4]}:null};
-function liteFix(){document.querySelectorAll("[data-lf]").forEach(e=>{e.style.removeProperty("filter");e.removeAttribute("data-lf")});if(!accOn())return;
+function liteFix(){document.querySelectorAll("[data-lf]").forEach(e=>{e.style.removeProperty("filter");e.removeAttribute("data-lf")});
+  document.querySelectorAll("[data-lb]").forEach(e=>{e.style.removeProperty("background");e.style.removeProperty("background-color");e.style.removeProperty("color");e.style.removeProperty("border-color");e.removeAttribute("data-lb")});if(!accOn())return;
+  // dark boxes left over from the black page (bills, day columns, cells…) → white with dark text
+  document.querySelectorAll("main.wrap *").forEach(e=>{if(!e.offsetParent||e.closest(".pmn,.tn,.badge,.accn,nav"))return;const cs=getComputedStyle(e),b=lumC(cs.backgroundColor);let dark=b&&b.a>.12&&b.L<90;
+    if(!dark&&/gradient/.test(cs.backgroundImage)&&/rgba?\((\d|[1-7]\d), ?(\d|[1-7]\d), ?(\d|[1-7]\d)/.test(cs.backgroundImage))dark=true;if(!dark)return;
+    e.style.setProperty("background",e.tagName==="SPAN"||e.tagName==="B"?"#f3ece2":"#ffffff","important");e.style.setProperty("color","#2a1d12","important");e.style.setProperty("border-color","#d9cdbd","important");e.setAttribute("data-lb","1")});
   document.querySelectorAll("main.wrap *, .top *").forEach(e=>{if(!e.offsetParent)return;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const t=lumC(getComputedStyle(e).color);if(!t||t.L<=165)return;
     let p=e,bg=null;while(p&&p!==document.documentElement){const x=lumC(getComputedStyle(p).backgroundColor);if(x&&x.a>.5){bg=x;break}p=p.parentElement}if(!bg||bg.L<200)return;
     e.style.setProperty("filter","brightness(.55) saturate(1.6)");e.setAttribute("data-lf","1")})}
